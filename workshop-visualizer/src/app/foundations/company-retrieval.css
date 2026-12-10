@@ -73,3 +73,24 @@
  .company-files,.company-delivery{grid-template-columns:1fr;gap:12px}.company-file,.company-paper,.company-reply{padding:12px}.company-file li{padding:.18em .4em}.company-transfer{display:flex;gap:.5em;align-items:center;justify-content:center}.company-transfer img{height:54px;width:54px}.company-transfer span{position:static;transform:rotate(90deg);animation:none}
 }
 @media(prefers-reduced-motion:reduce){ .company-file li::before {display:none}.company-file .company-hit{animation:none!important;background:#abdfb6;box-shadow:inset 4px 0 #27744e} }
+.guide-handoff { display:grid; grid-template-columns:minmax(0,1fr) minmax(9em,.55fr) minmax(0,1fr); align-items:center; gap:clamp(14px,2vw,40px); }
+.guide-handoff section { padding:clamp(18px,2.5vw,42px); border-radius:14px; background:#193233; border:1px solid #557671; }
+.guide-handoff section > img,.guide-file-icon { height:clamp(44px,5vw,96px); }
+.guide-file-icon { display:inline-grid; place-items:center; aspect-ratio:.79; background:#f8dcad; color:#533929; clip-path:polygon(0 0,69% 0,100% 24%,100% 100%,0 100%); font:700 clamp(12px,1.2vw,25px) monospace; }
+.guide-handoff h2 { margin:.6em 0 .25em; font-size:clamp(23px,2.5vw,50px); line-height:1.12; }
+.guide-handoff p { margin:0; font-size:clamp(18px,1.7vw,35px); line-height:1.3; }
+.guide-handoff-link { text-align:center; color:#f9cd94; }
+.guide-handoff-link small { font-size:clamp(13px,1.1vw,24px); }
+.guide-handoff-link i { display:block; position:relative; height:2px; background:#ad9781; margin-top:.7em; }
+.guide-handoff-link i::after { content:''; position:absolute; right:0; top:-4px; width:10px; height:10px; border:solid #f9cd94; border-width:2px 2px 0 0; transform:rotate(45deg); }
+.guide-handoff-link i::before { content:''; position:absolute; left:96%; top:-4px; width:12px; height:9px; border-radius:2px; background:#ffdea9; animation:guide-to-model 1.2s ease-out both; }
+@keyframes guide-to-model { from {left:0} }
+@media(max-width:700px) {
+  .guide-handoff { grid-template-columns:1fr; gap:12px; }
+  .guide-handoff section { display:grid; grid-template-columns:50px 1fr; align-items:center; gap:4px 12px; }
+  .guide-handoff section > :first-child { grid-row:span 2; width:auto; max-width:100%; }
+  .guide-handoff h2 { margin:0; }
+  .guide-handoff-link { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .guide-handoff-link i { width:25px; transform:rotate(90deg); margin:0; }
+}
+@media(prefers-reduced-motion:reduce) { .guide-handoff-link i::before { animation:none; } }

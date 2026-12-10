@@ -30,6 +30,17 @@ export default function CompanyRetrieval({step, practice = false}:{step:number; 
   const attaching = !practice && step === 2;
   const heading = (practice ? practiceHeadings : introHeadings)[step];
 
+  if (!practice && step === 5) {
+    return <article className="beat company-lesson">
+      <header><small>LLM + knowledge base</small><h1>Where did the answer come from?</h1></header>
+      <div className="guide-handoff">
+        <section><span className="guide-file-icon" aria-hidden="true">PDF</span><h2>The knowledge base holds the facts.</h2><p>Here, it’s the Cedar Works order guide.</p></section>
+        <div className="guide-handoff-link"><small>RAG finds the passage</small><i aria-hidden="true"/></div>
+        <section><img src="/logos/openai.svg" alt=""/><h2>The LLM writes the answer.</h2><p>It uses that passage to explain when your desk will be built.</p></section>
+      </div>
+    </article>;
+  }
+
   return <article className="beat company-lesson">
     <header><small>{practice || step === 4 ? 'RAG · Retrieval-augmented generation' : 'Cedar Works · Fictional furniture company'}</small><h1>{heading}</h1></header>
     {explore && <Picks label="Choose a company question" options={examples.map(item => item.label)} choice={choice} onPick={setChoice}/>}
