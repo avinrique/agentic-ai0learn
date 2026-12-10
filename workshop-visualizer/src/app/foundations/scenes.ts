@@ -8,6 +8,14 @@ export const makerGroups = [
   [['ibm', 'IBM', 'Granite'], ['aws', 'Amazon', 'Nova Micro'], ['ai21', 'AI21 Labs', 'Jamba']],
 ] as const;
 
+export const learningBeats = [
+  ['Text goes into the model.', 'Books, code and web pages supply practice text. Let’s follow one line from a book.'],
+  ['Can it guess the covered word?', 'The model sees “She poured a cup of”. Coffee would fit. What did the author actually write?'],
+  ['The book gives it feedback.', 'The book says “tea”. Training adjusts numbers inside the model to make “tea” more likely after these words.'],
+  ['How big can a model be?', 'Huge collections of text supply the practice. The numbers adjusted during practice are called parameters. A large model can have billions of them.'],
+  ['What comes next?', 'After training, the model uses what it learned to predict the next piece of text. That piece is called a token.'],
+] as const;
+
 export const topics: Topic[] = [
   { id: 'what-is-llm', name: 'What is an LLM?', frames: [
     { title: 'What is an LLM?', caption: '', label: '', items: [] },
@@ -16,9 +24,9 @@ export const topics: Topic[] = [
     { title: 'Model', caption: 'Put the three words together. A large language model uses what it learned from text to predict what comes next. Try finishing the last line.', label: '', items: [] },
     { title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
     { title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
+    { title: learningBeats[0][0], reveals: learningBeats.length, caption: '', label: '', items: [] },
     { title: 'The grinder cuts text into tokens.', caption: '', label: '', items: [] },
     { title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
-    { title: 'The next word teaches the model.', caption: '', label: '', items: [] },
     { title: 'Predict the missing piece.', caption: '', label: '', items: [] },
     { title: 'Feed the new token back in.', caption: '', label: '', items: [] },
     { title: 'When does my train actually leave?', caption: '', label: '', items: [] },
