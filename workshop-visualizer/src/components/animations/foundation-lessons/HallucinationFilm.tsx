@@ -1,31 +1,32 @@
 'use client';
 import { useState } from 'react';
 import LessonFilm, { scene, Switches } from './LessonFilm';
+import { citationSets } from './citations';
 
 const steps=[
-  scene('Would you walk to platform 7?', 'A passenger asks for the platform. The model can generate a plausible station announcement even when it has no platform information.'),
-  scene('Check the claim against the board.', 'The board confirms a departure time. It lists the platform as pending. Giving a specific platform here is an invented detail.'),
-  scene('Which part can you verify?', 'Compare each claim with the same board. A missing fact and a conflicting fact require different explanations.'),
-  scene('Write an answer the board supports.', 'Keep the confirmed time, say which detail is missing, and tell the passenger where to check. Lowering temperature cannot supply a missing platform number.'),
+  scene('Would you cite this paper?', 'A title, two authors, a journal, and a year make a convincing reference. The model can generate all four from familiar patterns.'),
+  scene('Open the issue it claims to cite.', 'The reference points to a particular journal issue. Compare the claimed title with that issue’s complete contents in this fictional workshop example.'),
+  scene('Which claim does the source support?', 'Use the supplied issue to check each claim. A title missing from a complete contents list and a citation count the issue never reports are different findings.'),
+  scene('What should the answer say now?', 'When the cited source fails the check, retract the reference. A trustworthy correction says what was checked and what remains unknown.'),
 ];
+const paper=citationSets[0].items[0];
+const contents=['Listening in Noisy Rooms','Learning Word Boundaries'];
 const claims=[
-  {name:'Platform 7',text:'Your train leaves from platform 7.',verdict:1,field:'Platform',reason:'The platform is pending. The board gives no number.'},
-  {name:'14:20 departure',text:'Your train leaves at 14:20.',verdict:0,field:'Departure',reason:'The departure field says 14:20.'},
-  {name:'15:20 departure',text:'Your train leaves at 15:20.',verdict:2,field:'Departure',reason:'The board lists 14:20, one hour earlier.'},
+  {label:'Claimed paper',text:'This issue contains “'+paper.title+'”.',answer:2,why:'The complete contents list has two articles. Neither has that title.'},
+  {label:'Listed paper',text:'This issue contains “Listening in Noisy Rooms”.',answer:0,why:'That title appears in the contents.'},
+  {label:'Citation count',text:'“Listening in Noisy Rooms” has 80 citations.',answer:1,why:'The issue lists titles. It gives no citation counts.'},
 ];
-const verdicts=['Supported','Missing evidence','Contradicted'];
-function DepartureBoard({field}:{field:string}){return <div className="departure-board"><small>River Express · station board</small>{[['Departure','14:20'],['Platform','Pending']].map(([key,value])=>
-  <div key={key} className={field===key?'read-field':''}><span>{key}</span><strong>{value}</strong></div>)}</div>;}
 function Verify({step}:{step:number}){
-  const [claim,setClaim]=useState(0),[guess,setGuess]=useState<number|null>(null),[checked,setChecked]=useState(false);
+  const [claim,setClaim]=useState(0),[guess,setGuess]=useState<number|null>(null),[corrected,setCorrected]=useState(false);
   const item=claims[claim];
-  return <>{step===2&&<Switches label="Claim to check" items={claims.map(c=>c.name)} value={claim} choose={n=>{setClaim(n);setGuess(null);}}/>}
-    <div className="ex-grid"><div className="claim-card" key={item.name+checked}><img src="/logos/openai.svg" alt=""/><small>Example assistant reply</small>
-      <blockquote>{step===3&&checked?'The River Express leaves at 14:20. The platform is pending. Check the station board before boarding.':item.text}</blockquote></div>
-      {step===0?<div className="prop-scene rail-platform"><span className="platform-sign" aria-label="Platform unknown">?</span><img src="/foundations/mini-train.webp" alt="Train arriving at the station"/></div>:
-        <DepartureBoard field={step===2&&guess===null?'':item.field}/>}</div>
-    {step===2&&<div className="source-check"><Switches label="Your verdict" items={verdicts} value={guess??-1} choose={setGuess}/>
-      {guess!==null&&<p aria-live="polite">{guess===item.verdict?'Correct. ':'Look again. '}{item.reason}</p>}</div>}
-    {step===3&&<div className="film-buttons"><button aria-pressed={checked} onClick={()=>setChecked(v=>!v)}>{checked?'Show original reply':'Answer from the board →'}</button></div>}</>;
+  return <>{step===2&&<Switches label="Claim to check" items={claims.map(c=>c.label)} value={claim} choose={i=>{setClaim(i);setGuess(null);}}/>}
+    <div className="ex-grid"><div className="claim-card" key={claim+'-'+corrected}><img src="/logos/openai.svg" alt=""/><small>{step===2?'Claim':'Example assistant reply'}</small>
+      <blockquote>{step===2?item.text:corrected?'I withdraw that citation. The named issue contains two articles, and neither has the title I gave. I need a verified source for the original claim.':paper.author+' ('+paper.year+'). '+paper.title+'. '+paper.journal+'.'}</blockquote></div>
+      {step===0?<div className="prop-scene"><img src="/foundations/sampling-open-book.webp" alt="Open journal"/><small>Fictional research citation</small></div>:
+      <div className="ex-paper guide-scan"><small>Workshop journal · complete issue contents</small><p>{paper.journal} ({paper.year})</p>
+        {contents.map((t,i)=><section key={t}><b>Article {i+1}</b><span className={step===2&&guess!==null&&claim===1&&i===0?'matched':''}>{t}</span></section>)}</div>}</div>
+    {step===2&&<div className="source-check"><Switches label="Your verdict" items={['Supported','Missing evidence','Contradicted']} value={guess??-1} choose={setGuess}/>
+      {guess!==null&&<p role="status">{guess===item.answer?'Correct. ':'Look again. '}{item.why}</p>}</div>}
+    {step===3&&<div className="film-buttons"><button aria-pressed={corrected} onClick={()=>setCorrected(!corrected)}>{corrected?'Show original citation':'Correct the answer →'}</button></div>}</>;
 }
-export default function HallucinationFilm(){return <LessonFilm id="hallucination" title="Hallucination" description="Test a confident answer against a source." steps={steps}>{step=><Verify step={step}/>}</LessonFilm>;}
+export default function HallucinationFilm(){return <LessonFilm id="hallucination" title="Hallucination" description="Check a convincing research citation against the issue it names." steps={steps}>{step=><Verify step={step}/>}</LessonFilm>;}

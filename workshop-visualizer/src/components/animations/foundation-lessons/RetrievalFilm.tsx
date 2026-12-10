@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ragExamples } from './companyReports';
 import guide from '@/app/foundations/company-guide.json';
 import LessonFilm, { ModelPath, scene, Switches } from './LessonFilm';
 
@@ -9,6 +10,7 @@ const steps=[
   scene('Find the passage that matters.', 'The app retrieves the relevant passage. Follow the highlight from the guide to the excerpt included in the request.'),
   scene('The same model can now answer.', 'The app sends the question and the excerpt together. The LLM writes the reply using the facts in that excerpt.'),
   scene('Try a different company question.', 'Retrieval-augmented generation gives the model access to a knowledge base at answer time. Check the cited page, then try asking about a fee the guide never mentions.'),
+  scene('Which company document answers this?', 'Keep the same model and switch the question. Retrieval selects a different company document for sales, vacation policy, or the product launch.'),
 ];
 const guidePath='/foundations/cedar-works-order-guide.pdf';
 const questions=[
@@ -19,6 +21,14 @@ const questions=[
 ];
 // This workshop uses prepared keyword queries over the actual companion PDF text.
 const passages=guide.pages.flatMap((p,i)=>p.rows.map(text=>({page:i+1,text})));
+function Reports(){
+  const [index,setIndex]=useState(0);
+  const item=ragExamples[index];
+  return <><Switches label="Company question" items={ragExamples.map(x=>x.chip)} value={index} choose={setIndex}/>
+    <div className="customer-question"><small>You</small><strong>{item.question}</strong></div>
+    <div className="ex-route" key={index}><div className="ex-paper guide-scan"><small>Retrieved · {item.source}</small><blockquote>{item.context}</blockquote></div><ModelPath label="Context"/>
+    <article className="claim-card model-result"><small>Example reply</small><blockquote>{item.rag.map(x=>x.t).join('')}</blockquote><small>Source · {item.source}</small></article></div></>;
+}
 function Guide({step}:{step:number}){
   const [attached,setAttached]=useState(false),[question,setQuestion]=useState(0);
   const q=questions[question];
@@ -38,4 +48,4 @@ function Guide({step}:{step:number}){
       <a className="source-link" href={guidePath+(passage?'#page='+passage.page:'')} target="_blank" rel="noreferrer">Open the company PDF ↗</a></div>
       <ModelPath label="Context"/><div className="claim-card model-result" aria-live="polite"><small>Example assistant reply</small><blockquote>{answer}</blockquote></div></div>}</>;
 }
-export default function RetrievalFilm(){return <LessonFilm id="rag" title="RAG" description="Watch a company PDF become evidence for an answer." steps={steps}>{step=><Guide step={step}/>}</LessonFilm>;}
+export default function RetrievalFilm(){return <LessonFilm id="rag" title="RAG" description="Watch a company PDF become evidence for an answer." steps={steps}>{step=>step===5?<Reports/>:<Guide step={step}/>}</LessonFilm>;}

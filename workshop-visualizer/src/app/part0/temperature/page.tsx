@@ -5,7 +5,7 @@ import { temperatureSteps } from '@/data/concept-steps';
 
 export default function TemperaturePage() {
   return (
-    <ConceptLayout
+    <ConceptLayout illustrated
       title="Temperature"
       description="Why we adjust sampling, and how it changes the next token."
       steps={temperatureSteps}

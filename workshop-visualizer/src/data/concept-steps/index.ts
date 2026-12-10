@@ -180,78 +180,18 @@ export const temperatureSteps: ConceptStep[] = [
     animationTrigger: 'probDistribution',
     subtitle: 'The model always makes a list of chances first.',
   },
-  // Step 2: "The Math: Softmax Scaling"
-  {
-    explanation: 'Each next token has a score, or logit zᵢ. For T > 0, divide each logit by T and normalize with softmax. Raising T narrows the differences between the resulting probabilities.',
-    animationTrigger: 'softmax',
-    subtitle: 'P(i) = exp(zᵢ / T) / Σⱼ exp(zⱼ / T)',
-  },
-  // Step 3: "Temperature = 0: The Robot"
-  {
-    explanation: 'At T = 0 this simulator uses greedy decoding and selects the highest-scoring token. A model can still rank an incorrect answer first.',
-    animationTrigger: 'temp0',
-    subtitle: 'Temperature 0 = predictable and consistent.',
-  },
-  // Step 4: "Temperature = 0.7: The Sweet Spot"
-  {
-    explanation: 'Around 0.7, the model usually picks likely words but sometimes surprises you. Many apps choose a value like this for everyday chat: creative, but still sensible.',
-    animationTrigger: 'temp07',
-    subtitle: 'A middle setting: creative but controlled.',
-  },
-  // Step 5: "Temperature = 1.5: The Wild Card"
-  {
-    explanation: 'At 1.5, unlikely words get a real chance, so the text can wander off. Good for brainstorming; bad when you need correct answers.',
-    animationTrigger: 'temp15',
-    subtitle: 'High temperature = surprising, sometimes nonsense.',
-  },
-  // Step 6: "Side-by-Side"
-  {
-    explanation: 'Here is the same prompt at three temperatures. The model and the question are identical; only one number changed, and the answers feel completely different.',
-    animationTrigger: 'sideBySide',
-    subtitle: 'One prompt, three personalities.',
-  },
-  // Step 7: "Top-P Sampling"
-  {
-    explanation: 'Top-P is another dial. Instead of reshaping the chances, it keeps only the most likely words and throws the rest away, like a shortlist.',
-    animationTrigger: 'topP',
-    subtitle: 'Top-P = only pick from a shortlist of likely words.',
-  },
-  // Step 8: "Temperature ≠ Quality"
-  {
-    explanation: 'Temperature cannot fix a bad prompt. A vague prompt at temperature 0 is still confidently vague. A clear prompt matters more than the dial.',
-    animationTrigger: 'tempNotQuality',
-    subtitle: 'A good prompt matters more than temperature.',
-  },
-  // Step 9: "Guess the Temperature"
-  {
-    explanation: 'Try it: three haikus about coding, from the same prompt. Can you tell which came from temperature 0, 0.7, and 1.5? Hint: the plainest one is 0.',
-    animationTrigger: 'guessTemp',
-    subtitle: 'Which temperature wrote which?',
-  },
-  // Step 10: "API Differences"
-  {
-    explanation: "Each provider uses its own scale. OpenAI's goes from 0 to 2 and Anthropic's from 0 to 1; both default to 1.0. Always check the docs for the API you use.",
-    animationTrigger: 'apiDifferences',
-    subtitle: 'Same idea, different scales. Check the docs.',
-  },
-  // Step 11: "When to Use Which"
-  {
-    explanation: 'Match the dial to the job: low for code and facts, medium for chat and summaries, high for stories and brainstorming.',
-    animationTrigger: 'whenToUse',
-    subtitle: 'Pick the temperature that fits your task.',
-  },
-  // Step 12: "Try it yourself" playground
-  {
-    explanation: 'Your turn: pick a prompt, drag the temperature and top-p sliders, and watch the chances reshape. Then press "Sample 10 times" and compare T = 0 with T = 1.5.',
-    animationTrigger: 'playground',
-    subtitle: 'Low temperature repeats itself; high temperature explores.',
-  },
-  // Step 13: "Key Takeaways"
-  {
-    explanation: 'What you learned: (1) Temperature controls how boldly the next word is picked. (2) Low = consistent, high = creative. (3) A clear prompt matters more than the setting.',
-    animationTrigger: 'takeaways',
-    subtitle: 'One number, a big change in output.',
-  },
+  { explanation: "For positive temperatures, divide each token score by T, then apply softmax so the probabilities sum to one. Watch the same scores produce different odds.", animationTrigger: 'softmax' },
+  { explanation: "At zero this sampler takes the top token on every draw. A repeatable answer still needs a fact-check.", animationTrigger: 'temp0' },
+  { explanation: "At 0.7 the leading token gains probability relative to T = 1. Draw several times and look for the occasional alternative.", animationTrigger: 'temp07' },
+  { explanation: "At 1.5 the smaller probabilities grow. Try the story prompt to see how often a less likely ending appears.", animationTrigger: 'temp15' },
+  { explanation: "These hand-written examples illustrate possible replies. A single reply cannot tell you the temperature that produced it.", animationTrigger: 'sideBySide' },
+  { explanation: "Top-p keeps the smallest group that reaches the cutoff, then rescales its probabilities to total 100%. Move the cutoff and sample from the shortlist.", animationTrigger: 'topP' },
+  { explanation: "Both requests use zero. Giving the model the actual list and a clear task makes the second request answerable.", animationTrigger: 'tempNotQuality' },
+  { explanation: "These are repeated draws for one fixed prompt. In this simulator, greedy decoding must pick the highest-scoring token each time.", animationTrigger: 'guessTemp' },
+  { explanation: "An app can send temperature alongside the prompt when its model supports the setting. Accepted ranges and defaults depend on the model and API.", animationTrigger: 'apiDifferences' },
+  { explanation: "Choose a starting point for the job. Test several outputs and check them against what the user needs.", animationTrigger: 'whenToUse' },
+  { explanation: "The starting probabilities are illustrative. Each draw uses the probabilities shown after temperature scaling and the top-p cutoff.", animationTrigger: 'playground' },
+  { explanation: "The model scores possible next tokens. Temperature reshapes their odds, one token is selected, and generation repeats with the longer text.", animationTrigger: 'takeaways' },
 ];
 
 export const contextMemorySteps: ConceptStep[] = [

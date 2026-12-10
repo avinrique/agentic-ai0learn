@@ -1,4 +1,5 @@
 'use client';
+import { ragExamples } from './foundation-lessons/companyReports';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useConceptStore } from '@/stores/conceptStore';
@@ -23,53 +24,6 @@ const documents = [
 ];
 
 // Example questions used by the Retrieve, Augment and RAG-vs-No-RAG scenes (made-up example data)
-const ragExamples = [
-  {
-    chip: 'Q3 sales',
-    question: 'What were Q3 sales?',
-    short: 'Q3 sales?',
-    matches: ['Q3 Report.pdf', 'Sales Data.csv', 'Meeting Notes'],
-    context: 'Q3 revenue was $4.2M, up 18% YoY, driven by enterprise...',
-    noRag: 'Revenue was approximately $3M based on typical industry averages...',
-    noRagVerdict: 'Hallucinated, no source',
-    rag: [
-      { t: '$4.2M, up 18% YoY', b: true },
-      { t: ', driven by enterprise contracts.', b: false },
-    ],
-    source: 'Q3 Report',
-  },
-  {
-    chip: 'Vacation days',
-    question: 'How many vacation days do I get?',
-    short: 'My vacation days?',
-    matches: ['HR Policy.pdf'],
-    context: 'Full-time staff get 20 paid vacation days per year; up to 5 unused days carry over...',
-    noRag: 'Most companies give around 10 to 15 days, but it depends on your employer...',
-    noRagVerdict: 'Generic guess, not your policy',
-    rag: [
-      { t: 'You get ', b: false },
-      { t: '20 paid vacation days', b: true },
-      { t: ' a year, and up to 5 unused days carry over.', b: false },
-    ],
-    source: 'HR Policy',
-  },
-  {
-    chip: 'App launch date',
-    question: 'When does our new app launch?',
-    short: 'App launch date?',
-    matches: ['Product Spec', 'Meeting Notes'],
-    context: 'Launch of the mobile app moved to 14 November after beta testing...',
-    noRag: 'I don\'t have information about your company\'s product plans.',
-    noRagVerdict: 'Can\'t answer: never saw your data',
-    rag: [
-      { t: 'The app launches on ', b: false },
-      { t: '14 November', b: true },
-      { t: ', after beta testing.', b: false },
-    ],
-    source: 'Product Spec, Meeting Notes',
-  },
-];
-
 function ExampleChips({ active, idx, onPick }: { active: boolean; idx: number; onPick: (i: number) => void }) {
   return (
     <div

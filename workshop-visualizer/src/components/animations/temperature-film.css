@@ -1,0 +1,36 @@
+.temp-spread,.temp-triptych{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2cqw,30px)}
+.temp-triptych{grid-template-columns:repeat(3,minmax(0,1fr))}
+.temp-postcard,.temp-console,.temp-print{position:relative;min-width:0;overflow:hidden;border-radius:12px;animation:issue-slip .45s backwards}
+.temp-postcard{background:radial-gradient(at 70% 22%,#768774,#344a41 80%);min-height:220px;display:flex;align-items:end}
+.temp-postcard img{position:absolute;width:100%;height:75%;inset:2% 0 auto;object-fit:contain;animation:postcard-focus 1.6s ease-out both}
+.temp-postcard img.full-photo{height:100%;inset:0;object-fit:cover}
+.temp-postcard>.temp-photo-caption{z-index:1;width:100%;padding:14% 6% 5%;background:linear-gradient(transparent,#172a25 75%)}
+.temp-console,.temp-print{padding:clamp(16px,2.2cqw,38px);display:grid;align-content:center;justify-items:start;gap:clamp(10px,1.4cqw,23px)}
+.temp-console{background:#203b34;border:1px solid #76918290}.temp-print{background:#f8ead0;color:#273e33;box-shadow:3px 4px 0 #acaa876b}
+.temp-print small{color:#496655}.temp-print pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(15px,1.65cqw,26px)}
+.temp-spread h3,.temp-prompt,.temp-triptych p,.temp-console h3,.temp-print p{font:520 clamp(23px,2.65cqw,43px)/1.18 Georgia,serif;letter-spacing:-.035em}
+.temp-console p,.temp-outcome{font-size:clamp(16px,1.5cqw,24px)}.temp-equation{color:#ffe4a5;font-family:ui-monospace,monospace}
+.temp-bars{display:grid;width:100%;gap:.55em}.temp-bars>div{display:grid;align-items:center;grid-template-columns:minmax(6ch,auto) minmax(15%,1fr) 6ch;gap:.55em;font:650 clamp(13px,1.25cqw,20px)/1.35 ui-monospace,monospace}
+.temp-bars>div>span{height:.7em;background:#506159;border-radius:4px;overflow:hidden}.temp-bars i{height:100%;display:block;transition:width .65s cubic-bezier(.2,.75,.2,1);transform-origin:left;animation:grow-odds .65s both}
+.temp-bars output{text-align:right}.temp-bars [data-kept=false] b{opacity:.75;text-decoration:line-through}
+.temp-slips,.temp-sequence{display:flex;flex-wrap:wrap;gap:.4em}.temp-slips span,.temp-sequence b{background:#f8e8c9;color:#294333;padding:.3em .65em;border-radius:4px;animation:issue-slip .38s backwards}.temp-sequence b{background:#3b564a;color:#e8eade}.temp-sequence b[data-active=true]{background:#ffd397;color:#293c33}
+.temp-slider{width:100%;display:block}.temp-slider output{float:right;color:#ffd397}.temp-slider input{width:100%;display:block;accent-color:#8ce4c2;margin-top:.55em}.temp-outcome{border-left:3px solid var(--gold);padding-left:1em}
+@keyframes grow-odds{from{transform:scaleX(0)}}
+@container(max-width:680px){.temp-spread,.temp-triptych{grid-template-columns:1fr}.temp-postcard{min-height:180px}.temp-print,.temp-console{padding:15px}.temp-print pre{font-size:14px}}
+
+.temp-wheel-station{position:absolute;right:4%;top:5%;display:grid;justify-items:center;gap:.4em}
+.temp-wheel{width:clamp(70px,10cqw,160px);aspect-ratio:1;border-radius:50%;border:4px solid #fbeac9;box-shadow:0 4px 14px #13271d80;position:relative}
+.temp-wheel i{position:absolute;width:4px;height:43%;bottom:50%;left:calc(50% - 2px);border-radius:2px;background:#162c21;transform-origin:bottom;transform:rotate(var(--finish));animation:choose-sector .85s cubic-bezier(.12,.74,.18,1) backwards}
+.temp-wheel i::after{content:'';position:absolute;bottom:-4px;left:-3px;width:10px;height:10px;border-radius:50%;background:#f8ead2;border:2px solid #263c30}
+.temp-wheel-station>span{font:600 clamp(11px,1cqw,17px) ui-monospace,monospace;color:#f8ead2;background:#18342c;padding:.35em .6em;border-radius:3px}
+.temp-recap-odds{width:100%;display:flex;overflow:hidden;border-radius:6px}.temp-recap-odds span{text-align:center;padding:.8em 0;color:#14231c;font:600 clamp(11px,1.35cqw,23px) ui-monospace,monospace;flex-basis:0;animation:grow-odds .6s backwards}
+@keyframes choose-sector{from{transform:rotate(calc(var(--finish) - 350deg))}}
+@media(max-height:820px){
+  @container(min-width:681px){
+    .temperature-film .film-inner{padding-block:16px;gap:14px}
+    .temperature-film .film-heading h2{font-size:clamp(34px,4.4cqw,64px)}
+    .temperature-film .temp-console,.temperature-film .temp-print{padding:18px;gap:10px}
+    .temperature-film .film-footer{padding-top:10px}
+    .temperature-film .film-footer p{font-size:clamp(16px,1.4cqw,21px)}
+  }
+}
