@@ -1,0 +1,38 @@
+.beat.lunch-lesson { gap:clamp(12px,2.6vh,32px); color:#fff2d8; background:radial-gradient(ellipse at 78% 72%,#35504b,#192d32 72%); }
+.lunch-lesson header h1 { font-size:clamp(36px,4.9vw,102px); margin:.15em 0 0; }
+.lunch-lesson header small { color:#f9c780; }
+.beat.lunch-lesson > p { margin:0; font-size:clamp(19px,1.78vw,38px); max-width:59em; }
+.lunch-opening { display:flex; gap:5vw; align-items:center; }
+.lunch-opening blockquote,.lunch-reply strong,.lunch-paper q { font:500 clamp(24px,3vw,60px)/1.14 Georgia,serif; margin:.3em 0; display:block; }
+.lunch-opening blockquote { font-size:clamp(30px,4.3vw,90px); }
+.lunch-tray { position:relative; flex:0 0 34%; aspect-ratio:1.7; background:linear-gradient(145deg,#e5ab7e,#b8795c); border:7px ridge #d39974; border-radius:22px; transform:rotate(-5deg); box-shadow:2px 8px 0 #17292a; }
+.lunch-plate { position:absolute; width:57%; height:80%; top:10%; left:6%; border-radius:50%; background:#fff1cf; border:8px double #dbcdab; }
+.lunch-plate img:first-child { position:absolute; width:87%; top:0; left:-1%; transform:rotate(-12deg); }
+.lunch-plate img+img { position:absolute; width:45%; bottom:2%; right:0; }
+.lunch-cup { position:absolute; width:36%; right:0; top:20%; }
+.lunch-question { display:flex; align-items:center; gap:1em; border-left:4px solid #ffce82; padding-left:.8em; }
+.lunch-question strong { font:500 clamp(21px,2.5vw,52px)/1.2 Georgia,serif; }
+.lunch-files { display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; }
+.lunch-file,.lunch-paper { color:#332c29; background:linear-gradient(125deg,#fff3d9,#eddec3); border-radius:4px 14px 6px 4px; padding:clamp(15px,2vw,40px); box-shadow:3px 5px 0 #918572; }
+.lunch-file small,.lunch-paper small { color:#694d3f; font-size:clamp(12px,1.1vw,24px); }
+.lunch-file h2 { font-size:clamp(21px,2.3vw,48px); margin:.25em 0; }
+.lunch-file ul { margin:0; padding:0; list-style:none; }
+.lunch-file li { position:relative; padding:.3em .5em; border-top:1px solid #a6967b80; font-size:clamp(17px,1.75vw,36px); isolation:isolate; }
+.lunch-file li::before { content:''; position:absolute; inset:0; background:#efbf70; z-index:-1; opacity:0; animation:lunch-scan .52s both; animation-delay:var(--scan-delay); transform-origin:left; }
+.lunch-file .lunch-hit { color:#214b3d; font-weight:750; animation:lunch-found .45s 1.95s both!important; }
+@keyframes lunch-scan { 0%{transform:scaleX(0);opacity:0} 45%{transform:scaleX(1);opacity:.85} 100%{opacity:0} }
+@keyframes lunch-found { from{background:transparent} to{background:#abdfb6;box-shadow:inset 4px 0 #27744e} }
+.lunch-delivery { display:grid; grid-template-columns:1fr .48fr 1fr; align-items:center; gap:2vw; }
+.lunch-paper q { font-size:clamp(22px,2.35vw,52px); }
+.lunch-transfer { display:grid; text-align:center; justify-items:center; position:relative; }
+.lunch-transfer img { width:75%; max-height:16vh; object-fit:contain; }
+.lunch-transfer span { position:absolute; left:-13%; top:35%; color:#f3be79; font-size:1.8em; animation:lunch-pass 1s ease both; }
+.lunch-transfer strong,.lunch-reply span { font-size:clamp(14px,1.3vw,30px); }
+.lunch-reply { border-left:4px solid #9be4b9; padding:1em; background:#24433f; animation:rise .65s .72s both; }
+.lunch-reply small { color:#9be4b9; }
+@keyframes lunch-pass { from {opacity:0;transform:translateX(-60%)} }
+@media(max-width:700px){
+ .beat.lunch-lesson { padding:18px;gap:12px; }.lunch-lesson header h1{font-size:34px}.lunch-opening{flex-direction:column;align-items:stretch}.lunch-tray{width:65%;align-self:center;flex:auto}.lunch-question{flex-wrap:wrap;gap:5px 14px}
+ .lunch-files,.lunch-delivery{grid-template-columns:1fr;gap:12px}.lunch-file,.lunch-paper,.lunch-reply{padding:12px}.lunch-file li{padding:.18em .4em}.lunch-transfer{display:flex;gap:.5em;align-items:center;justify-content:center}.lunch-transfer img{height:54px;width:54px}.lunch-transfer span{position:static;transform:rotate(90deg);animation:none}
+}
+@media(prefers-reduced-motion:reduce){ .lunch-file li::before {display:none}.lunch-file .lunch-hit{animation:none!important;background:#abdfb6;box-shadow:inset 4px 0 #27744e} }

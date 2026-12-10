@@ -37,7 +37,7 @@ export const topics: Topic[] = [
     { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
     { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 4, title: 'Who builds these models?', reveals: 2, caption: '', label: '', items: [] },
-    { openingStep: 13, title: 'What is RAG?', reveals: 3, caption: '', label: '', items: [] },
+    { openingStep: 13, title: 'What is RAG?', reveals: 5, caption: '', label: '', items: [] },
     { openingStep: 14, title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
   ] },
   { id: 'next-token', name: 'Next-token prediction', frames: [
@@ -47,9 +47,12 @@ export const topics: Topic[] = [
     { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
   ] },
   { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
-    { title: 'What is RAG?', caption: 'A railway can give an assistant access to its handbook. A question starts a search for a relevant passage.', label: 'Passenger question', items: ['Can I bring a folding bike on board?'] },
-    { title: 'Open the handbook to the right page.', caption: 'Two sections mention luggage. The bicycle question needs section 4. The app sends that passage to the model along with the question.', label: 'Example handbook · §4', items: ['Can I bring a folding bike?', '§8 · Report lost luggage at the service desk.', '§4 · Folded bicycles may travel in the luggage area.'] },
-    { title: 'Where did that answer come from?', caption: 'Choose a question and follow its section number into the answer. Searching first and using what was found to write the reply is called RAG.', label: 'Grounded response', items: ['Yes. Fold it and use the luggage area.', 'Source: handbook §4'] }
+    { title: 'Which page gives the time?', caption: '', label: '', items: [] },
+    { title: 'Search the timetable and rules.', caption: '', label: '', items: [] },
+    { title: 'The timetable gives us the time.', caption: '', label: '', items: [] },
+    { title: 'Where can I eat lunch?', caption: '', label: '', items: [] },
+    { title: 'The rule gives us the place.', caption: '', label: '', items: [] },
+    { title: 'Try another lunch question.', caption: '', label: '', items: [] },
   ] },
   { id: 'agents', name: 'Agents & Tools', frames: [
     { title: 'What is an AI agent?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },

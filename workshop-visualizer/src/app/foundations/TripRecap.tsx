@@ -1,13 +1,13 @@
 export const tripExamples = [
   { tool: 'Language model', question: 'Finish my message', input: 'I’m on the train. See you', result: 'soon!', detail: 'Adds a likely next piece of text.' },
-  { tool: 'Retrieval + model', question: 'Can my bike come along?', input: 'Bike policy · §4', result: 'Fold it and use the luggage area.', detail: 'Finds the relevant passage and answers from it.' },
+  { tool: 'Retrieval + model', question: 'What time is lunch?', input: 'Updated timetable · p. 1', result: 'Lunch starts at 1:30 PM.', detail: 'Finds the relevant passage and answers from it.' },
   { tool: 'Agent with a tool', question: 'Has my train been delayed?', input: 'River Express · timetable lookup', result: 'New departure 14:20', detail: 'Asks the timetable tool for a fresh result.' },
 ];
 
 export default function TripRecap({ reveal }: { reveal: number }) {
   return <article className="beat trip-recap">
     <small>Putting it together</small>
-    <h1>One train trip. Three different jobs.</h1>
+    <h1>What did each system do?</h1>
     <div className="trip-jobs">
       {tripExamples.slice(0, reveal + 1).map(({ tool, question, input, result, detail }, i) => (
         <section key={tool}>
