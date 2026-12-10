@@ -4,7 +4,7 @@ Use the right arrow for the next reveal and the left arrow to revisit the eviden
 
 Begin with the three words in LLM. Count the learned numbers in Llama 3 8B, use the river and bank images to read a word in context, and invite the room to finish “two foxes”. Then let a model finish a passenger’s message. In the example ChatGPT conversation, pause on the request for a window seat before revealing the reply. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/)
 
-Ask where training text comes from. Reveal the book, code and web page individually. Follow one book line through the grinder to the model, then compare its guess with the word in the book. Advance through four groups of three model builders.
+Ask where training text comes from. Reveal the book, code and web page individually. Follow one book line through the grinder to the model, then compare its guess with the word in the book. Pause on OpenAI, Anthropic and Google. Advance once to pan down to 20 more providers, each paired with an example model.
 
 Introduce RAG with the folding bicycle question. Show section 4 of the passenger guide before sending the question and that passage to the model. Introduce an agent with a passenger who has already named the River Express. Ask the room which tool could supply its departure time. The next reveal shows the timetable result and the reply. Both scenarios use illustrative railway data.
 

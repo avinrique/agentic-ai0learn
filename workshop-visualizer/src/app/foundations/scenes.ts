@@ -1,11 +1,21 @@
 export type Frame = { title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
 export type Topic = { id: string; name: string; introductory?: boolean; frames: Frame[] };
 
-export const makerGroups = [
-  [['openai', 'OpenAI', 'GPT'], ['anthropic', 'Anthropic', 'Claude'], ['google', 'Google', 'Gemini']],
-  [['meta', 'Meta', 'Llama'], ['mistral', 'Mistral AI', 'Mistral Large'], ['cohere', 'Cohere', 'Command A']],
-  [['deepseek', 'DeepSeek', 'DeepSeek-R1'], ['alibabacloud', 'Alibaba Cloud', 'Qwen'], ['moonshot', 'Moonshot AI', 'Kimi K2']],
-  [['ibm', 'IBM', 'Granite'], ['aws', 'Amazon', 'Nova Micro'], ['ai21', 'AI21 Labs', 'Jamba']],
+export const featuredMakers = [
+  ['openai', 'OpenAI', 'GPT'], ['presenter/claude', 'Anthropic', 'Claude'], ['presenter/gemini', 'Google', 'Gemini'],
+] as const;
+
+export const moreMakers = [
+  ['meta', 'Meta', 'Llama'], ['mistral', 'Mistral AI', 'Mistral Large'],
+  ['deepseek', 'DeepSeek', 'DeepSeek-R1'], ['xai', 'xAI', 'Grok'],
+  ['alibabacloud', 'Alibaba Cloud', 'Qwen'], ['microsoft', 'Microsoft', 'Phi'],
+  ['aws', 'Amazon', 'Nova'], ['nvidia', 'NVIDIA', 'Nemotron'],
+  ['moonshot', 'Moonshot AI', 'Kimi'], ['cohere', 'Cohere', 'Command A'],
+  ['ibm', 'IBM', 'Granite'], ['zai', 'Z.ai', 'GLM'],
+  ['baidu', 'Baidu', 'ERNIE'], ['tencent', 'Tencent', 'Hunyuan'],
+  ['minimax', 'MiniMax', 'MiniMax M2'], ['bytedance', 'ByteDance', 'Seed-OSS'],
+  ['ai21', 'AI21 Labs', 'Jamba'], ['ai2', 'Ai2', 'OLMo'],
+  ['huggingface', 'Hugging Face', 'SmolLM'], ['liquid', 'Liquid AI', 'LFM2'],
 ] as const;
 
 export const learningBeats = [
@@ -26,7 +36,7 @@ export const topics: Topic[] = [
     { openingStep: 15, title: 'Ask ChatGPT for help.', reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
     { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
-    { openingStep: 4, title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
+    { openingStep: 4, title: 'Who builds these models?', reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 13, title: 'What is RAG?', reveals: 3, caption: '', label: '', items: [] },
     { openingStep: 14, title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
   ] },

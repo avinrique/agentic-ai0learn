@@ -1,19 +1,32 @@
 import type { CSSProperties } from 'react';
-import { makerGroups, type Frame } from './scenes';
+import { featuredMakers, moreMakers, type Frame } from './scenes';
 
 export default function WordReveal({step,frame,reveal}:{step:number;frame:Frame;reveal:number}){
   if (step === 4) return (
-    <article className="beat makers">
-      <small>Model builders · {reveal + 1} of {makerGroups.length}</small>
-      <h1>{frame.title}</h1>
-      <div className="maker-line" key={reveal}>
-        {makerGroups[reveal].map(([icon, maker, model], i) => (
-          <figure key={maker} style={{ '--i': i } as CSSProperties}>
-            <img src={'/logos/' + icon + '.svg'} alt="" />
-            <figcaption>{maker}<strong>{model}</strong></figcaption>
-          </figure>
-        ))}
-      </div>
+    <article className="beat makers maker-camera" data-overview={reveal === 1}>
+      <section className="maker-feature" aria-hidden={reveal === 1}>
+        <small>Model builders</small>
+        <h1>{frame.title}</h1>
+        <div className="maker-line">
+          {featuredMakers.map(([icon, maker, model], i) => (
+            <figure key={maker} style={{ '--i': i } as CSSProperties}>
+              <img src={'/logos/' + icon + '.svg'} alt="" />
+              <figcaption>{maker}<strong>{model}</strong></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section className="maker-overview" aria-hidden={reveal === 0}>
+        <h1>{moreMakers.length} more model builders</h1>
+        <div className="maker-wall">
+          {moreMakers.map(([icon, maker, model]) => (
+            <figure key={maker}>
+              <img src={'/logos/' + icon + '.svg'} alt="" />
+              <figcaption><strong>{maker}</strong><span>{model}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     </article>
   );
   return <article className={'beat acronym word-'+step}>
