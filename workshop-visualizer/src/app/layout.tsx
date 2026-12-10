@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Workshop Visualizer - Interactive AI Teaching",
-  description: "Learn OpenAI API concepts with 3Blue1Brown-style animations and program tracing",
+  title: "Workshop Visualiser",
+  description: "Explore Foundations, API Basics, and Agents in an interactive AI workshop.",
 };
 
 export default function RootLayout({

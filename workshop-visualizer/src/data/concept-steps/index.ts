@@ -167,11 +167,12 @@ export const whatIsLLMSteps: ConceptStep[] = [
 ];
 
 export const temperatureSteps: ConceptStep[] = [
+  { explanation: 'Think about the job first. A geography quiz needs a reliable fact. A café owner wants several names to choose from.', animationTrigger: 'whyTemperature', subtitle: 'Why change how a model samples?' },
   // Step 0: "What is Temperature?"
   {
-    explanation: 'For every next word, the model has a list of options with chances. Temperature is a setting that decides how boldly it picks from that list, like how adventurous a chef is.',
+    explanation: 'Keep the prompt fixed. Change T and watch the chance of each next token change.',
     animationTrigger: 'whatIsTemp',
-    subtitle: 'Temperature = the creativity dial.',
+    subtitle: 'Try the three settings on the same two tokens.',
   },
   // Step 1: "The Probability Distribution"
   {
@@ -181,13 +182,13 @@ export const temperatureSteps: ConceptStep[] = [
   },
   // Step 2: "The Math: Softmax Scaling"
   {
-    explanation: 'Under the hood, the model divides its raw scores by the temperature before turning them into chances. A low temperature makes the top word win big; a high one evens things out.',
+    explanation: 'Each next token has a score, or logit zᵢ. For T > 0, divide each logit by T and normalize with softmax. Raising T narrows the differences between the resulting probabilities.',
     animationTrigger: 'softmax',
-    subtitle: 'Low temperature sharpens the choice; high temperature flattens it.',
+    subtitle: 'P(i) = exp(zᵢ / T) / Σⱼ exp(zⱼ / T)',
   },
   // Step 3: "Temperature = 0: The Robot"
   {
-    explanation: 'At temperature 0, the model picks the most likely word every time, so answers are (almost) the same on each run. Use it for code, math, and facts.',
+    explanation: 'At T = 0 this simulator uses greedy decoding and selects the highest-scoring token. A model can still rank an incorrect answer first.',
     animationTrigger: 'temp0',
     subtitle: 'Temperature 0 = predictable and consistent.',
   },
@@ -263,7 +264,7 @@ export const contextMemorySteps: ConceptStep[] = [
   },
   // Step 1: "The Messages Array"
   {
-    explanation: 'Behind every chat is a simple list of messages, like the chat history on your screen. This list is the only "memory" the conversation has.',
+    explanation: 'In this example, the app keeps an ordered list of messages. The roles and content included in the next request become context for that reply.',
     animationTrigger: 'messagesArray',
     subtitle: 'The conversation is just a list of messages.',
   },
@@ -283,15 +284,15 @@ export const contextMemorySteps: ConceptStep[] = [
   },
   // Step 4: "The Response Comes Back"
   {
-    explanation: 'You add the reply to your list as an assistant message. But the model itself has already forgotten everything; only your list remembers.',
+    explanation: 'You add the reply to your list as an assistant message. In this stateless API example, the app stores that history between calls.',
     animationTrigger: 'responseBack',
-    subtitle: 'The model forgets right after it answers.',
+    subtitle: 'The app stores the assistant message.',
   },
   // Step 5: "The Second Call — The Trick"
   {
-    explanation: 'For a follow-up question, you send the WHOLE list again: every old message plus the new one. That replay is the whole trick behind chat memory.',
+    explanation: 'Compare the payload for a follow-up with and without the earlier turns. The model can use the history the application sends.',
     animationTrigger: 'secondCall',
-    subtitle: 'Every call re-sends the full history.',
+    subtitle: 'Inspect the messages included in call 2.',
   },
   // Step 6: "The Growing Cost"
   {
@@ -303,7 +304,7 @@ export const contextMemorySteps: ConceptStep[] = [
   // ===== ACT 3: THE LIMIT (Steps 7-9) =====
   // Step 7: "Hitting the Wall"
   {
-    explanation: 'The context window is like a desk that fits only so many pages. As the chat grows, the desk fills up, and eventually nothing more fits.',
+    explanation: 'A model has a token limit for a single request. Try budgeting space for the input and the maximum reply in this example.',
     animationTrigger: 'hittingWall',
     subtitle: 'The context window has a limit.',
   },
@@ -315,7 +316,7 @@ export const contextMemorySteps: ConceptStep[] = [
   },
   // Step 9: "Strategy 2: Summarize + Key Takeaways"
   {
-    explanation: 'A smarter fix: ask the model to summarize old messages into one short note, like condensing notes before an exam. Recap: the list is the memory, and you manage its size.',
+    explanation: 'Replace older turns with a shorter summary. The next request costs fewer input tokens, but a detail omitted from the summary can be lost.',
     animationTrigger: 'summarize',
     subtitle: 'Shrink old messages into a summary.',
   },

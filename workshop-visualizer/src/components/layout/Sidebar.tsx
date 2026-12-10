@@ -2,33 +2,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { lessons, partLabels, partColors, parts } from '@/data/lessons';
+import { workshopTopics } from '@/data/workshop-topics';
 import { useUIStore } from '@/stores/uiStore';
-import { usePartProgress } from '@/stores/progressStore';
-import LessonStatusBadge from '@/components/ui/LessonStatusBadge';
-
-function PartProgressBar({ part }: { part: number }) {
-  const { completed, total } = usePartProgress(part);
-  const color = partColors[part];
-  const pct = total > 0 ? (completed / total) * 100 : 0;
-
-  return (
-    <div className="px-3 pb-2 flex items-center gap-2">
-      <div className="flex-1 h-1 rounded-full bg-white/5 overflow-hidden">
-        <motion.div
-          className="h-full rounded-full"
-          style={{ backgroundColor: color }}
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-        />
-      </div>
-      <span className="text-[10px] text-white/30 font-mono whitespace-nowrap">
-        {completed}/{total}
-      </span>
-    </div>
-  );
-}
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -47,7 +22,7 @@ export default function Sidebar() {
             <span className="text-lg font-bold text-accent-blue">W</span>
           ) : (
             <>
-              <h1 className="text-lg font-bold text-accent-blue whitespace-nowrap">Workshop Visualizer</h1>
+              <h1 className="text-lg font-bold text-accent-blue whitespace-nowrap">Workshop Visualiser</h1>
               <p className="text-xs text-white/40 mt-1 whitespace-nowrap">OpenAI API Workshop</p>
             </>
           )}
@@ -69,54 +44,11 @@ export default function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 p-2 overflow-y-auto overflow-x-hidden">
-        {parts.map((part) => {
-          const partLessons = lessons.filter((l) => l.part === part);
-          if (partLessons.length === 0) return null;
-          return (
-            <div key={part} className="mb-4">
-              {!sidebarCollapsed && (
-                <>
-                  <h2 className="text-xs font-semibold text-white/30 uppercase tracking-wider px-3 py-2 whitespace-nowrap">
-                    {part === 0 ? 'Foundations' : `Part ${part}: ${partLabels[part]}`}
-                  </h2>
-                  <PartProgressBar part={part} />
-                </>
-              )}
-              {sidebarCollapsed && (
-                <div className="h-px bg-white/10 mx-2 my-2" />
-              )}
-              <ul className="space-y-0.5">
-                {partLessons.map((lesson) => {
-                  const isActive = pathname === lesson.route;
-                  const globalIdx = lessons.indexOf(lesson) + 1;
-                  return (
-                    <li key={lesson.id}>
-                      <Link
-                        href={lesson.route}
-                        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all ${
-                          isActive
-                            ? 'bg-accent-blue/20 text-accent-blue shadow-glow-blue'
-                            : 'text-white/60 hover:text-white/90 hover:bg-white/5'
-                        } ${sidebarCollapsed ? 'justify-center px-0' : ''}`}
-                        title={sidebarCollapsed ? lesson.shortTitle : undefined}
-                      >
-                        <LessonStatusBadge
-                          lessonId={lesson.id}
-                          globalIndex={globalIdx}
-                          isActive={isActive}
-                          color={partColors[lesson.part]}
-                        />
-                        {!sidebarCollapsed && (
-                          <span className="truncate">{lesson.shortTitle}</span>
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
+        {workshopTopics.map(topic => <details key={topic.id} open={!sidebarCollapsed && topic.lessons.some(l => l.href === pathname)}>
+          <summary className="cursor-pointer font-semibold py-2" onClick={sidebarCollapsed ? (event) => { event.preventDefault(); toggleSidebar(); event.currentTarget.parentElement?.setAttribute('open', ''); } : undefined} title={topic.name}>{sidebarCollapsed ? ({ foundations: 'Fdn', 'api-basics': 'API', agents: 'Agt' }[topic.id]) : topic.name}</summary>
+          <ul>{topic.lessons.map(lesson => <li key={lesson.href}><Link href={lesson.href} title={lesson.name} aria-current={pathname === lesson.href ? 'page' : undefined}
+            className="block py-2 px-2 text-sm text-white/80 hover:bg-white/10">{lesson.name}</Link></li>)}</ul>
+        </details>)}
       </nav>
       {!sidebarCollapsed && (
         <div className="p-4 border-t border-white/10 text-xs text-white/20 whitespace-nowrap">

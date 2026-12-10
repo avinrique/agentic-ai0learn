@@ -46,6 +46,10 @@ export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typ
   const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[slides]);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('lesson');
+    if (id === 'temperature' || id === 'context-memory') {
+      location.replace('/part0/' + id);
+      return;
+    }
     const initial=slides.findIndex(slide=>slide.topic.id===id || slide.topic.frames[slide.step]?.id===id);
     if(initial>=0)setPosition(initial);
     else if(id === 'agents' && deck !== 'agents'){
@@ -79,5 +83,6 @@ export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typ
         <TokenPlayground text={tokenText} onTextChange={setTokenText} onContinue={() => advance(1)}/> : frame.openingStep !== undefined ? <Opening reveal={reveal} story={story} chooseStory={setStory} frame={frame} step={frame.openingStep}/> : topic.id === 'agents' ? <AgentJourney frame={frame} step={step === 0 ? 0 : step-1} train={train} chooseTrain={setTrain}/> :
         <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
     </main>
+    {deck === 'opening' && position === slides.length - 1 && <nav className="workshop-handoff"><a href="/">Workshop</a><a href="/part0/temperature">Next lesson · Temperature →</a></nav>}
   </div>;
 }

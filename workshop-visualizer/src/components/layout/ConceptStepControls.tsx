@@ -43,7 +43,7 @@ export default function ConceptStepControls({ lessonId }: ConceptStepControlsPro
         steps={steps.map((s) => ({ explanation: s.explanation }))}
         onStepClick={(i) => { goToStep(i); setTimelineOpen(false); }}
       />
-      <div className="flex items-center gap-3 px-4 py-3 bg-navy-800 border-t border-white/10">
+      <div className="lesson-controls flex items-center gap-3 px-4 py-3 bg-navy-800 border-t border-white/10">
         {/* Prev lesson */}
         {prevLesson && (
           <Link

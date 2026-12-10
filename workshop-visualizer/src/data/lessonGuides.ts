@@ -67,13 +67,13 @@ export const lessonGuides: Record<string, LessonGuide> = {
 
   temperature: {
     lastTime: 'An LLM writes by guessing the next token, one at a time, from a list of chances.',
-    today: 'One dial, temperature, decides how boldly the AI picks words: steady robot or wild poet.',
+    today: 'Choose the amount of variation for the task, then trace how temperature changes token probabilities.',
     quiz: [
       {
-        q: 'You want the same correct answer every time for a math question. Which temperature fits best?',
+        q: 'You want the most likely next token on each step of a calculation. Which temperature fits best?',
         options: ['0', '0.7', '1.5'],
         answer: 0,
-        why: 'At temperature 0 the model picks the most likely word every time, so answers stay (almost) the same. Perfect for code, math and facts.',
+        why: 'At temperature 0 the model picks the most likely word every time, so answers stay (almost) the same. Check the result against the calculation.',
       },
       {
         q: 'What happens at a high temperature like 1.5?',
@@ -100,18 +100,18 @@ export const lessonGuides: Record<string, LessonGuide> = {
   },
 
   'context-memory': {
-    lastTime: 'Temperature decides how boldly the AI picks each next word: low is steady, high is creative.',
-    today: 'The AI forgets everything between calls, so we see how apps fake memory with a messages list.',
+    lastTime: 'Temperature changes the probabilities used to sample the next token.',
+    today: 'Follow Alex through two API calls. See how chat history or a saved profile can supply the same detail.',
     quiz: [
       {
-        q: 'Why do we re-send the whole messages list every turn?',
+        q: 'Why does this app include earlier turns in its next request?',
         options: [
           'The API loses messages unless you send them twice',
-          'The model remembers nothing, so the list is its only memory',
+          'Those messages supply context for the follow-up',
           'It makes the answer arrive faster',
         ],
         answer: 1,
-        why: 'Each call starts fresh. Sending every old message plus the new one is the whole trick behind chat memory.',
+        why: 'In this stateless example, each request supplies its own input. The app can include earlier turns, a summary, or a relevant saved detail.',
       },
       {
         q: 'In the messages list, what does the role "assistant" mean?',

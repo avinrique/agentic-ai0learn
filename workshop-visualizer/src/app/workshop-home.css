@@ -1,0 +1,16 @@
+.workshop-home { min-height:100svh; position:relative; padding:clamp(26px,5vw,84px) max(6vw,calc((100vw - 1320px)/2)); background:#faf3e6; color:#242a29; }
+.workshop-home header { padding-bottom:clamp(18px,3vh,40px); border-bottom:2px solid #253e37; }
+.workshop-home h1 { font-size:clamp(35px,5vw,84px);font-weight:720;letter-spacing:-.065em;line-height:1.05; }
+.workshop-home nav { display:flex;gap:clamp(16px,4vw,68px);border-bottom:1px solid #aaa797; }
+.workshop-home nav a { padding:1em 0 .8em;color:#575b54;font-size:clamp(17px,1.55vw,26px);border-bottom:3px solid transparent; }
+.workshop-home nav [aria-current] { color:#174c40;border-color:#174c40;font-weight:700; }
+.workshop-outline { display:grid;grid-template-columns:.95fr 1.3fr;gap:clamp(30px,6vw,100px);margin-top:clamp(24px,5vh,70px);align-items:start; }
+.workshop-intro { background:#203e37;color:#fff3d8;padding:clamp(22px,3.4vw,55px);border-radius:12px; }
+.workshop-intro h2 { font:500 clamp(40px,4.4vw,76px)/1.1 Georgia,serif;letter-spacing:-.045em; }
+.workshop-intro p { margin-top:.8em;font-size:clamp(17px,1.4vw,25px);max-width:30em; }
+.workshop-intro img { margin:2vh auto 0;width:min(100%,260px);height:clamp(110px,22vh,290px);object-fit:contain; }
+.workshop-outline ol {list-style:none;padding:0;margin:0}.workshop-outline li {border-bottom:1px solid #cbc6b6}
+.workshop-outline li a {display:grid;grid-template-columns:2em 1fr auto;gap:.6em;align-items:baseline;padding:.7em 0;font-size:clamp(19px,1.7vw,28px);font-weight:650}
+.workshop-outline li a:hover {color:#14604f}.workshop-outline small,.lesson-number {font:600 clamp(12px,.93vw,17px)/1.5 ui-monospace,monospace;color:#5d6055}.workshop-outline small{display:block}
+.workshop-home a:focus-visible{outline:3px solid #ac5d27;outline-offset:4px}
+@media(max-width:700px){.workshop-outline{grid-template-columns:1fr;gap:16px}.workshop-intro{position:relative;padding-right:28%}.workshop-intro img{position:absolute;right:4%;bottom:15%;width:21%;height:68%;margin:0}.workshop-intro h2{font-size:36px}}

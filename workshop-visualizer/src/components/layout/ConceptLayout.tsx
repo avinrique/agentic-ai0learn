@@ -53,10 +53,13 @@ export default function ConceptLayout({
     }
   }, [lessonId, currentStep, currentSteps.length, updateStep]);
 
+  const nativeWorkshopLesson = lessonId === 'temperature' || lessonId === 'context-memory';
+  const sceneExplainsItself = (lessonId === 'temperature' && currentStep < 2) ||
+    (lessonId === 'context-memory' && (currentStep < 6 || currentStep === 7));
   const currentConceptStep = currentSteps[currentStep];
 
   return (
-    <div ref={containerRef} className="flex h-screen overflow-hidden bg-navy-900">
+    <div ref={containerRef} data-lesson={lessonId} className="flex h-screen overflow-hidden bg-navy-900">
       {/* Sidebar — hidden in fullscreen */}
       {!isFullscreen && <Sidebar />}
 
@@ -73,8 +76,8 @@ export default function ConceptLayout({
                 className="px-6 py-2 border-b border-white/5 bg-navy-900/80 backdrop-blur-sm flex-shrink-0 flex items-center gap-4"
               >
                 <div className="flex-1 text-sm text-accent-blue">
-                  {currentConceptStep.explanation}
-                  {currentConceptStep.subtitle && (
+                  {sceneExplainsItself ? title : currentConceptStep.explanation}
+                  {!sceneExplainsItself && currentConceptStep.subtitle && (
                     <span className="text-xs text-accent-blue/50 ml-3">
                       {currentConceptStep.subtitle}
                     </span>
@@ -94,12 +97,13 @@ export default function ConceptLayout({
           <header className="px-6 py-3 border-b border-white/10 bg-navy-800/50 flex-shrink-0">
             <div className="flex items-center justify-between">
               <div>
+                <Link href="/" className="workshop-mobile-back">← Workshop</Link>
                 <LessonBadge lessonId={lessonId} />
                 <h1 className="text-xl font-bold text-white">{title}</h1>
                 <p className="text-sm text-white/40 mt-0.5">{description}</p>
               </div>
               <div className="flex items-center gap-3">
-                {lessons.some(lesson => lesson.id === lessonId && lesson.part === 0) && <Link className="rounded-lg px-3 py-2 bg-lime-200 text-black font-semibold" href={'/foundations?lesson=' + lessonId}>Present lesson</Link>}
+                {!nativeWorkshopLesson && lessons.some(lesson => lesson.id === lessonId && lesson.part === 0) && <Link className="rounded-lg px-3 py-2 bg-lime-200 text-black font-semibold" href={'/foundations?lesson=' + lessonId}>Present lesson</Link>}
               <button
                 onClick={toggleFullscreen}
                 className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/50 hover:text-white text-sm transition-all shrink-0"
@@ -109,8 +113,8 @@ export default function ConceptLayout({
               </button>
               </div>
             </div>
-            {currentStep === 0 && <JourneyStrip lessonId={lessonId} />}
-            {currentConceptStep && (
+            {!nativeWorkshopLesson && currentStep === 0 && <JourneyStrip lessonId={lessonId} />}
+            {currentConceptStep && !sceneExplainsItself && (
                 <motion.div
                   key={currentStep}
                   initial={{ opacity: 0, y: 5 }}

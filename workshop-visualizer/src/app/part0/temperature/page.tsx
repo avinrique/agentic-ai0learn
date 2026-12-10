@@ -6,8 +6,8 @@ import { temperatureSteps } from '@/data/concept-steps';
 export default function TemperaturePage() {
   return (
     <ConceptLayout
-      title="Temperature & Creativity"
-      description="How one number controls whether the AI is a robot or a poet."
+      title="Temperature"
+      description="Why we adjust sampling, and how it changes the next token."
       steps={temperatureSteps}
       animationPanel={<TemperatureAnim />}
       lessonId="temperature"

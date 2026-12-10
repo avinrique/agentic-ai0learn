@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useConceptStore } from '@/stores/conceptStore';
+import TemperatureOpening from './TemperatureOpening';
 import TemperaturePlayground from './playgrounds/TemperaturePlayground';
 import { TEMP_EXAMPLES, applyTemperature, pct } from './playgrounds/temperatureData';
 
@@ -20,7 +21,7 @@ const tempConfigs = [
   {
     temp: 0,
     label: 'Temp = 0',
-    desc: 'Always picks the #1 word. 100 runs → 100 identical answers.',
+    desc: 'In this simulation, each draw selects the highest-scoring token.',
     color: '#4a9eff',
     fillPct: 10,
     icon: '🤖',
@@ -51,7 +52,7 @@ const sideBySideResponses = [
     temp: '0',
     color: '#4a9eff',
     response: 'def sort_list(lst):\n    return sorted(lst)\n\n# Simple, correct, identical every run.',
-    style: 'Same output every time. Perfect for code.',
+    style: 'A focused example using the built-in sorting function.',
     isCode: true,
   },
   {
@@ -144,7 +145,7 @@ const useCases = [
 
 export default function TemperatureAnim() {
   const { currentStep, steps } = useConceptStore();
-  const s = currentStep;
+  const s = currentStep - 1;
   const trigger = steps[currentStep]?.animationTrigger;
   const isTakeaways = trigger === 'takeaways';
 
@@ -184,6 +185,8 @@ export default function TemperatureAnim() {
     }
   }, [s]);
 
+  if (s <= 0) return <TemperatureOpening key={s} purpose={s < 0} />;
+
   return (
     <div
       className="h-full w-full relative overflow-hidden"
@@ -192,83 +195,6 @@ export default function TemperatureAnim() {
         backgroundSize: '24px 24px',
       }}
     >
-      {/* Step 0: "What is Temperature?" — Dial visualization */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        animate={{ opacity: s === 0 ? 1 : 0 }}
-        transition={spring}
-      >
-        <div className="flex flex-col items-center gap-6">
-          {/* Big dial: a half-circle gauge; the needle swings around the centre (100, 120) */}
-          <div className="w-64">
-            <svg viewBox="0 0 200 150" className="w-full h-auto">
-              <defs>
-                <linearGradient id="dialGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#4a9eff" />
-                  <stop offset="50%" stopColor="#fbbf24" />
-                  <stop offset="100%" stopColor="#ef4444" />
-                </linearGradient>
-              </defs>
-              {/* Arc */}
-              <path
-                d="M 20 120 A 80 80 0 0 1 180 120"
-                fill="none"
-                stroke="url(#dialGrad)"
-                strokeWidth="8"
-                strokeLinecap="round"
-                opacity={0.5}
-              />
-              {/* Labels */}
-              <text x="20" y="143" textAnchor="middle" fill="#4a9eff" fontSize="14" fontFamily="monospace">0</text>
-              <text x="100" y="30" textAnchor="middle" fill="#fbbf24" fontSize="14" fontFamily="monospace">1.0</text>
-              <text x="180" y="143" textAnchor="middle" fill="#ef4444" fontSize="14" fontFamily="monospace">2.0</text>
-              {/* Needle. The invisible circle makes the group's box centred on the pivot, so it rotates around it. */}
-              <motion.g
-                initial={{ rotate: -80 }}
-                animate={{ rotate: s === 0 ? [-80, 0, 80, 0, -80] : -80 }}
-                transition={s === 0 ? { duration: 4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
-              >
-                <circle cx="100" cy="120" r="66" fill="transparent" stroke="none" />
-                <line x1="100" y1="120" x2="100" y2="58" stroke="rgba(255,255,255,0.75)" strokeWidth="4" strokeLinecap="round" />
-              </motion.g>
-              <circle cx="100" cy="120" r="7" fill="#ffffff" />
-            </svg>
-          </div>
-
-          <motion.p
-            className="text-lg font-bold text-white/80"
-            animate={{ opacity: s === 0 ? 1 : 0 }}
-            transition={{ ...spring, delay: 0.3 }}
-          >
-            temperature = <motion.span
-              className="font-mono"
-              animate={{ color: ['#4a9eff', '#fbbf24', '#ef4444', '#fbbf24', '#4a9eff'] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-            >
-              0.0 → 2.0
-            </motion.span>
-          </motion.p>
-
-          <div className="flex gap-6">
-            {[
-              { icon: '🤖', label: 'Predictable', color: '#4a9eff' },
-              { icon: '⚖️', label: 'Balanced', color: '#fbbf24' },
-              { icon: '🎲', label: 'Creative', color: '#ef4444' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.label}
-                className="flex flex-col items-center gap-1"
-                animate={{ opacity: s === 0 ? 1 : 0, y: s === 0 ? 0 : 15 }}
-                transition={{ ...spring, delay: 0.5 + i * 0.15 }}
-              >
-                <span className="text-2xl">{item.icon}</span>
-                <span className="text-sm" style={{ color: item.color }}>{item.label}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
       {/* Step 1: "The Probability Distribution" */}
       <motion.div
         className="absolute inset-0 flex items-center justify-center pointer-events-none px-6"

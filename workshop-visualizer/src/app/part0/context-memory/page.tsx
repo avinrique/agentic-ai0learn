@@ -7,7 +7,7 @@ export default function ContextMemoryPage() {
   return (
     <ConceptLayout
       title="Context & Memory"
-      description="LLMs don't remember — and the system prompt is just message[0]."
+      description="Trace the messages, tokens, and history available to each API call."
       steps={contextMemorySteps}
       animationPanel={<ContextMemoryAnim />}
       lessonId="context-memory"

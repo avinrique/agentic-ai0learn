@@ -182,7 +182,7 @@ export default function ContextMemoryPlayground() {
 
   return (
     <motion.div
-      className="absolute inset-0 flex flex-col px-6 py-4 gap-3"
+      className="context-playground absolute inset-0 flex flex-col px-6 py-4 gap-3"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}

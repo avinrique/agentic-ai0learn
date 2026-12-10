@@ -89,3 +89,12 @@ body::before {
   from { stroke-dashoffset: 0; }
   to { stroke-dashoffset: -20; }
 }
+
+.workshop-mobile-back { display: none; }
+@media(max-width:760px) {
+  [data-lesson] { height:100dvh; }
+  [data-lesson] > aside { display:none; }
+  [data-lesson] .workshop-mobile-back { display:inline-block; margin-right:12px; font-size:12px; color:#b8dcce; }
+  [data-lesson] header { padding:8px 12px; }
+  .lesson-controls { flex-wrap:wrap; gap:4px; padding:5px; }
+}
