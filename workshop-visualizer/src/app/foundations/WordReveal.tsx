@@ -32,7 +32,7 @@ export default function WordReveal({step,frame,reveal}:{step:number;frame:Frame;
   return <article className={'beat acronym word-'+step}>
     <div className="word-intro"><small>L · L · M</small><h1>{frame.title}<em>.</em></h1><p>{frame.caption}</p></div>
     {step === 1 && <section className="model-size">
-      <img className="size-object" src="/foundations/mini-network.webp" alt="" />
+      <img className="size-object" src="/logos/meta.svg" alt="Meta" />
       <div className="size-name">Llama 3 <b>8B</b></div>
       <div className="size-reveal" key={reveal}>
         <strong>{reveal === 0 ? '8 billion' : '250 years'}</strong>

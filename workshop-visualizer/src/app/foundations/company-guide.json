@@ -1,0 +1,21 @@
+{
+  "title": "Cedar Works order guide",
+  "pages": [
+    {
+      "title": "Custom desk orders",
+      "rows": [
+        "Each desk is made to order.",
+        "We send you a drawing. Once you approve it, we build your desk.",
+        "We check the finished desk before packing it."
+      ]
+    },
+    {
+      "title": "Delivery",
+      "rows": [
+        "We wrap each desk before it leaves the workshop.",
+        "Our delivery team emails you to arrange a delivery date.",
+        "Keep the doorway clear on delivery day."
+      ]
+    }
+  ]
+}

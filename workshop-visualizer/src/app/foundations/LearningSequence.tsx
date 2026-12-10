@@ -6,13 +6,11 @@ const books = [
   ['mini-storybook', 'Book'], ['laptop', 'Code'], ['web', 'Web page'],
 ];
 
-function ModelLayers() {
-  return (
-    <div className="learning-core">
-          <img className="network-object" src="/foundations/mini-network.webp" alt="" />
-          <strong>Language model</strong>
-        </div>
-  );
+function ModelIcon({ llama = false }: { llama?: boolean }) {
+  return <div className="learning-core">
+    <img className="network-object" src={llama ? '/logos/meta.svg' : '/logos/openai.svg'} alt="" />
+    <strong>{llama ? 'Llama · Meta' : 'LLM · OpenAI'}</strong>
+  </div>;
 }
 
 function GrinderFlow() {
@@ -42,7 +40,7 @@ function GrinderFlow() {
         ))}</div>
         <span>Tokens</span>
       </div>
-      <ModelLayers />
+      <ModelIcon />
     </div>
   );
 }
@@ -67,7 +65,7 @@ export default function LearningSequence({ reveal }: { reveal: number }) {
           )}
         </section>
         <div className="learning-link" aria-hidden="true"><i key={reveal} /></div>
-        <ModelLayers key={reveal} />
+        <ModelIcon key={reveal} llama={reveal === 3} />
         <div className="learning-link outgoing" aria-hidden="true"><i key={reveal} /></div>
         <section className="learning-result" key={reveal}>
           <small>{['Practice line', 'Model’s guess', 'Learning from this line', 'Inside Llama 3 8B', 'One possible next token'][reveal]}</small>

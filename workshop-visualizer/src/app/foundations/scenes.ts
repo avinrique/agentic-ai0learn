@@ -1,3 +1,4 @@
+export const practiceHeadings = ['Which page would you open?', 'Find the order process.', 'Answer from the guide.', 'How does delivery work?', 'Show where the answer came from.', 'Ask the guide another question.'];
 export type Frame = { id?: string; title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
 export type Topic = { id: string; name: string; introductory?: boolean; frames: Frame[] };
 
@@ -45,14 +46,7 @@ export const topics: Topic[] = [
     { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
     { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
   ] },
-  { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
-    { title: 'Which page gives the time?', caption: '', label: '', items: [] },
-    { title: 'Search the timetable and rules.', caption: '', label: '', items: [] },
-    { title: 'The timetable gives us the time.', caption: '', label: '', items: [] },
-    { title: 'Where can I eat lunch?', caption: '', label: '', items: [] },
-    { title: 'The rule gives us the place.', caption: '', label: '', items: [] },
-    { title: 'Try another lunch question.', caption: '', label: '', items: [] },
-  ] },
+  { id: 'rag', name: 'Retrieval-Augmented Generation', frames: practiceHeadings.map(title => ({ title, caption: '', label: '', items: [] })) },
   { id: 'agents', name: 'Agents & Tools', frames: [
     { title: 'What is an AI agent?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
     { openingStep: 11, title: 'When does my train actually leave?', caption: '', label: '', items: [] },

@@ -1,4 +1,4 @@
-import LunchRetrieval from './LunchRetrieval';
+import CompanyRetrieval from './CompanyRetrieval';
 import './intro-story.css';
 
 type Props = { kind: 'chat' | 'rag' | 'agent'; reveal: number };
@@ -15,7 +15,7 @@ function ChatExample({ reveal }: { reveal: number }) {
     <div className="intro-route training-bridge">
       <div className="intro-stop"><ObjectImage name="storybook"/><small>Training data</small><strong>Huge amounts of text</strong></div>
       <div className="intro-connector intro-send" aria-hidden="true"/>
-      <div className="intro-stop"><ObjectImage name="network"/><small>Language model</small><strong>Learns patterns in how people write</strong></div>
+      <div className="intro-stop"><img className="intro-object" src="/logos/openai.svg" alt=""/><small>LLM · OpenAI</small><strong>Learns patterns in how people write</strong></div>
     </div>
     <p>During training, the model practiced predicting missing pieces of text. Later, it could use those patterns to write a polite request for a window seat.</p>
   </article>;
@@ -33,25 +33,25 @@ function ChatExample({ reveal }: { reveal: number }) {
 }
 
 function AgentExample({ reveal }: { reveal: number }) {
-  const heading = ['What is an AI agent?', 'The model chooses a reminder tool.', 'The tool confirms the reminder.'][reveal];
+  const headings = ['Can it start the work?', 'LLM + task tool', 'The task is on the design board.'];
   return <article className="beat intro-scene intro-agent">
-    <header><small>AI agent · Simulated reminder</small><h1>{heading}</h1></header>
-    <div className="lunch-question"><small>Your next request</small><strong>“Remind me 10 minutes before lunch today.”</strong></div>
+    <header><small>AI agent · Simulated task board</small><h1>{headings[reveal]}</h1></header>
+    <div className="company-question"><small>Order manager</small><strong>“Start the first design task for desk order 104.”</strong></div>
     <div className="intro-route">
-      <div className="intro-stop"><ObjectImage name="handbook"/><small>From the conversation</small><strong>Lunch is at 1:00 PM.</strong></div>
+      <div className="intro-stop"><ObjectImage name="handbook"/><small>From the PDF</small><strong>Send the customer a drawing for approval.</strong></div>
       <div className="intro-connector" aria-hidden="true"/>
-      <div className="intro-stop"><ObjectImage name="network"/><small>Language model</small><strong>{reveal === 0 ? 'What action would help?' : 'Set a reminder for 12:50 PM.'}</strong></div>
+      <div className="intro-stop"><img className="intro-object" src="/logos/openai.svg" alt=""/><small>LLM · OpenAI</small><strong>{reveal === 0 ? 'The design team needs a task.' : 'Create a task to draw desk 104.'}</strong></div>
       {reveal > 0 && <><div className="intro-connector intro-send" aria-hidden="true"/><div className="intro-stop intro-delivered">
-        <div className="reminder-clock" aria-hidden="true"><span>12:50</span></div>
-        <small>{reveal === 1 ? 'Tool call' : 'Tool result'}</small><strong>{reveal === 1 ? 'Create reminder · Lunch' : '✓ Reminder saved'}</strong>
+        <div className="board-ticket" aria-hidden="true"><span>{reveal === 1 ? '+ 104' : '✓ 104'}</span></div>
+        <small>{reveal === 1 ? 'Task tool' : 'Tool result'}</small><strong>{reveal === 1 ? 'Add to design board' : 'Task created · Order 104'}</strong>
       </div></>}
     </div>
-    <p key={reveal}>{['The PDF helped the LLM answer. Now the user wants something done. An agent uses a model to choose the next action and a tool to carry it out.', 'The model uses the lunch time from the earlier answer and works out 12:50 PM. The app runs the reminder tool with that time.', 'The model reads the success result and replies, “Your lunch reminder is set for 12:50 PM today.”'][reveal]}</p>
+    <p key={reveal}>{['The PDF helped the LLM explain the process. Now the manager wants it to take the first step.', 'The LLM chooses the task tool. The app sends the order number and drawing instructions to the design board.', 'The board confirms that it saved the task. The agent can now tell the manager, “I added the drawing task for order 104.”'][reveal]}</p>
   </article>;
 }
 
 export default function IntroStory({ kind, reveal }: Props) {
   if (kind === 'chat') return <ChatExample reveal={reveal} />;
-  if (kind === 'rag') return <LunchRetrieval step={reveal} />;
+  if (kind === 'rag') return <CompanyRetrieval step={reveal} />;
   return <AgentExample reveal={reveal} />;
 }
