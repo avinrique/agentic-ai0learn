@@ -2,6 +2,10 @@
 
 Use the right arrow for the next reveal and the left arrow to revisit the evidence. F enters or exits fullscreen. Learners can discuss each checkpoint aloud or choose an answer to see feedback.
 
+The opening uses arrow-controlled reveals. Ask the class to finish “The puppy began to …” before advancing to the dial movement. The dials represent many parameters changing together during training. Llama 3 8B gives the word *large* a concrete scale. The next group of makers pairs Meta with Llama and Mistral AI with Mistral Large. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/) and [Mistral Large](https://mistral.ai/news/mistral-large/)
+
+Ask learners where training text could come from. Use one arrow press for each source, then one for selecting and preparing the examples. Only then follow the book line into tokenization.
+
 ## Teaching method
 
 Keep the example on screen while introducing its technical name. First let learners predict an outcome, then reveal the operation that produced it. On the next example, change one input and ask what should change. This applies the IES recommendations to pair graphics with explanation, connect concrete and abstract representations, and alternate worked examples with practice. The classroom examples are authored illustrations. Browser checks establish that the interactions work. Whether students can explain the mechanisms independently still calls for an audience trial. [IES practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)

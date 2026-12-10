@@ -10,8 +10,8 @@ function ArtworkRow({entries}:{entries:string[][]}){
   return <div className="art-row">{entries.map(([art,name],i)=><figure key={art} style={beat(i)}>
     <img src={'/foundations/'+art+'.webp'} alt=""/><figcaption>{name}</figcaption></figure>)}</div>;
 }
-type Props = {paused:boolean;step:number;agent:boolean;frame:Frame;story:number;train:number;chooseStory:(n:number)=>void;chooseTrain:(n:number)=>void};
-export default function Opening({step,agent,frame,story,train,chooseStory,chooseTrain}:Props) {
+type Props = {reveal:number;paused:boolean;step:number;agent:boolean;frame:Frame;story:number;train:number;chooseStory:(n:number)=>void;chooseTrain:(n:number)=>void};
+export default function Opening({step,agent,frame,reveal,story,train,chooseStory,chooseTrain}:Props) {
   const sentence=stories[story];
   const service=timetable[train];
   if(agent && step>0) return <article className="beat receipt">
@@ -25,8 +25,8 @@ export default function Opening({step,agent,frame,story,train,chooseStory,choose
   switch(step){
     case 0:return <article className="beat poster"><div className="portrait"/><div className="poster-copy"><small>Agentic AI workshop</small>
       <h1 aria-label="What is an LLM?"><span>What is an</span><strong>LLM<span>?</span></strong></h1></div></article>;
-    case 1:case 2:case 3:case 4:return <WordReveal step={step} frame={frame}/>;
-    case 5:case 6:case 7:case 8:return <Training step={step-5}/>;
+    case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;
+    case 5:case 6:case 7:case 8:return <Training reveal={reveal} step={step-5}/>;
     case 9:case 10:return <article className={'beat prediction '+(step===10?'answered':'')}><small>Predict the next token</small>
       {step===9 && <Picks label="Sentence example" options={stories.map(s=>s.genre)} choice={story} onPick={chooseStory}/>}
       <div className="context-clue"><small>What the model has read</small><strong>{sentence.clue}</strong></div>

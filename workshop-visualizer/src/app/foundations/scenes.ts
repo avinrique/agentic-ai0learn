@@ -1,14 +1,14 @@
-export type Frame = { title: string; caption: string; label: string; items: string[]; bars?: number[] };
+export type Frame = { title: string; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
 export type Topic = { id: string; name: string; frames: Frame[] };
 
 export const topics: Topic[] = [
   { id: 'what-is-llm', name: 'What is an LLM?', frames: [
     { title: 'What is an LLM?', caption: '', label: '', items: [] },
-    { title: 'Large', caption: 'Training adjusts numbers called weights. A large model can have billions of them. Imagine zooming out from just one.', label: '', items: [] },
+    { title: 'Large', reveals: 2, caption: 'Think of parameters as tiny dials inside the model. Training adjusts many of them together. Llama 3 8B has about eight billion.', label: '', items: [] },
     { title: 'Language', caption: 'The same word can mean two things. The words around it help the model choose a meaning.', label: '', items: [] },
-    { title: 'Model', caption: 'A model learns patterns it can apply to new text. Here, the earlier examples suggest that the next word should be a plural.', label: '', items: [] },
-    { title: 'Who builds these models?', caption: 'GPT, Claude, and Gemini are examples of model families. You may have used them through a chat app.', label: '', items: [] },
-    { title: 'Where does training text come from?', caption: '', label: '', items: [] },
+    { title: 'Model', caption: 'Put the three words together. A large language model uses what it learned from text to predict what comes next. Try finishing the last line.', label: '', items: [] },
+    { title: 'Who builds these models?', reveals: 2, caption: 'GPT, Claude, and Gemini are examples of model families. You may have used them through a chat app.', label: '', items: [] },
+    { title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
     { title: 'The grinder cuts text into tokens.', caption: '', label: '', items: [] },
     { title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
     { title: 'The next word teaches the model.', caption: '', label: '', items: [] },
