@@ -39,7 +39,7 @@ export const topics: Topic[] = [
     { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 4, title: 'Who builds these models?', reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 13, id: 'rag-intro', title: 'What is RAG?', reveals: 5, caption: '', label: '', items: [] },
-    { openingStep: 14, id: 'agent-intro', title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
+    { openingStep: 14, id: 'agent-intro', title: 'Can ChatGPT send my email?', reveals: 4, caption: '', label: '', items: [] },
   ] },
   { id: 'next-token', name: 'Next-token prediction', frames: [
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },

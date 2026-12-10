@@ -1,3 +1,4 @@
+import EmailAgent from './EmailAgent';
 import CompanyRetrieval from './CompanyRetrieval';
 import './intro-story.css';
 
@@ -32,26 +33,8 @@ function ChatExample({ reveal }: { reveal: number }) {
   </article>;
 }
 
-function AgentExample({ reveal }: { reveal: number }) {
-  const headings = ['Can it start the work?', 'LLM + task tool', 'The task is on the design board.'];
-  return <article className="beat intro-scene intro-agent">
-    <header><small>AI agent · Simulated task board</small><h1>{headings[reveal]}</h1></header>
-    <div className="company-question"><small>Order manager</small><strong>“Start the first design task for desk order 104.”</strong></div>
-    <div className="intro-route">
-      <div className="intro-stop"><ObjectImage name="handbook"/><small>From the PDF</small><strong>Send the customer a drawing for approval.</strong></div>
-      <div className="intro-connector" aria-hidden="true"/>
-      <div className="intro-stop"><img className="intro-object" src="/logos/openai.svg" alt=""/><small>LLM · OpenAI</small><strong>{reveal === 0 ? 'The design team needs a task.' : 'Create a task to draw desk 104.'}</strong></div>
-      {reveal > 0 && <><div className="intro-connector intro-send" aria-hidden="true"/><div className="intro-stop intro-delivered">
-        <div className="board-ticket" aria-hidden="true"><span>{reveal === 1 ? '+ 104' : '✓ 104'}</span></div>
-        <small>{reveal === 1 ? 'Task tool' : 'Tool result'}</small><strong>{reveal === 1 ? 'Add to design board' : 'Task created · Order 104'}</strong>
-      </div></>}
-    </div>
-    <p key={reveal}>{['The PDF helped the LLM explain the process. Now the manager wants it to take the first step.', 'The LLM chooses the task tool. The app sends the order number and drawing instructions to the design board.', 'The board confirms that it saved the task. The agent can now tell the manager, “I added the drawing task for order 104.”'][reveal]}</p>
-  </article>;
-}
-
 export default function IntroStory({ kind, reveal }: Props) {
   if (kind === 'chat') return <ChatExample reveal={reveal} />;
   if (kind === 'rag') return <CompanyRetrieval step={reveal} />;
-  return <AgentExample reveal={reveal} />;
+  return <EmailAgent reveal={reveal} />;
 }
