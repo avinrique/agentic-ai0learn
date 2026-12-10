@@ -15,7 +15,7 @@ const allSlides = topics.flatMap((topic, index) => {
   const frames = topic.frames.flatMap((frame, step) =>
     Array.from({ length: frame.reveals ?? 1 }, (_, reveal) => ({ topic, index, step, reveal }))
   );
-  if (topic.introductory) return frames;
+  if (topic.skipCheckpoint) return frames;
   const checkpoint = { topic, index, step: topic.frames.length, reveal: 0 };
   const recap = index === topics.length - 1
     ? tripExamples.map((_, reveal) => ({ topic, index, step: topic.frames.length + 1, reveal }))

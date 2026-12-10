@@ -1,6 +1,7 @@
 import { Picks, stories } from './Examples';
 import IntroStory from './IntroStory';
 import WordReveal from './WordReveal';
+import { TokenLesson, ModelSizes } from './TokenLesson';
 import LearningSequence from './LearningSequence';
 import Training from './Training';
 import './opening-story.css';
@@ -26,8 +27,9 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
     case 13:case 14:case 15:return <IntroStory kind={step === 13 ? 'rag' : step === 14 ? 'agent' : 'chat'} reveal={reveal}/>;
     case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;
     case 5:return <Training reveal={reveal}/>;
-    case 6:return <LearningSequence reveal={reveal === 0 ? 0 : 2}/>;
-    case 8:return <LearningSequence reveal={reveal+1}/>;
+    case 6:return <LearningSequence/>;
+    case 7:return <TokenLesson reveal={reveal}/>;
+    case 8:return <ModelSizes/>;
     case 9:case 10:return (
       <article className="beat prediction-phone">
         <div className="phone-photo" aria-hidden="true" />

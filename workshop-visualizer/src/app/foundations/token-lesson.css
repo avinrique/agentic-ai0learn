@@ -1,0 +1,56 @@
+.beat.token-lesson, .beat.model-comparison {
+  background: radial-gradient(ellipse at 65% 45%, #33354a, #191927 78%);
+}
+.token-demo {
+  position: relative;
+  padding: clamp(20px, 3.4vw, 64px);
+  margin: 2vh 0 1vh;
+  border: 1px solid #797185;
+  border-radius: 18px;
+  background: #242434;
+}
+.token-demo small, .model-family { color: #e0cae8; }
+.token-line {
+  display: flex;
+  align-items: center;
+  padding-block: .65em .35em;
+  font: 500 clamp(22px, 4.6vw, 80px)/1.28 Georgia, serif;
+}
+.token-line span {
+  --tint: #ffe3ae;
+  white-space: pre;
+  background: transparent;
+  border-radius: .12em;
+  transition: background-color .5s, color .5s, padding .62s, margin .62s;
+  transition-delay: calc(var(--order) * 85ms);
+}
+.token-line span:nth-child(2) { --tint: #d8c7f0; }
+.token-line span:nth-child(3) { --tint: #aee4d6; }
+.token-line span:nth-child(4) { --tint: #f6c4b4; }
+.token-line span:nth-child(5) { --tint: #c2dafa; }
+.is-split .token-line span {
+  color: #282332;
+  background-color: var(--tint);
+  padding: .08em .13em;
+  margin-inline-end: .09em;
+}
+.piece-count { color: #fff0d2; font: 600 clamp(15px, 1.5vw, 25px)/1.4 ui-monospace, monospace; animation: rise .45s .65s both; }
+.context-ending { margin-top: 2vh; padding-top: 2vh; border-top: 1px solid #726a80; animation: rise .45s both; }
+.context-ending > div { margin-top: .35em; font: 500 clamp(25px, 3.9vw, 68px)/1.2 Georgia, serif; }
+.context-ending strong { display: inline-block; border-radius: .15em; padding: .02em .25em .08em; background: #aee4d6; color: #282332; animation: word-land .55s .55s both; }
+.model-family { display: flex; align-items: center; gap: .65em; }
+.model-family img { width: 2.25em; }
+.size-scores { border-collapse: collapse; width: min(100%, 62em); margin: 3vh 0 0; text-align: left; }
+.size-scores th, .size-scores td { padding: .42em .35em .42em 0; border-bottom: 1px solid #706a80; }
+.size-scores thead th { font-size: clamp(15px, 1.5vw, 27px); color: #dfcde6; }
+.size-scores tbody th { width: 26%; font-size: clamp(22px, 2.7vw, 48px); }
+.benchmark-result { display: flex; align-items: center; gap: 1em; font-size: clamp(19px, 2.1vw, 38px); }
+.benchmark-result span { flex: 1; height: .5em; border-radius: 1em; background: #464254; }
+.benchmark-result i { display: block; height: 100%; border-radius: inherit; background: #aee4d6; transform-origin: left; animation: score-fill .85s ease-out both; }
+.benchmark-result b { min-width: 3.6em; font-variant-numeric: tabular-nums; }
+.model-comparison a { margin-top: 1em; align-self: flex-start; text-decoration: underline; color: #e0cae8; font-size: clamp(14px, 1.2vw, 22px); }
+@keyframes score-fill { from { transform: scaleX(0); } }
+@media (max-width: 600px) {
+  .token-demo { padding: 18px 12px; }
+  .token-lesson h1, .model-comparison h1 { font-size: clamp(36px, 9vw, 52px); }
+}

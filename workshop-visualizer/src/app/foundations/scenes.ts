@@ -1,6 +1,6 @@
 export const practiceHeadings = ['Which page would you open?', 'Find the order process.', 'Answer from the guide.', 'How does delivery work?', 'Show where the answer came from.', 'Ask the guide another question.'];
 export type Frame = { id?: string; title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
-export type Topic = { id: string; name: string; introductory?: boolean; frames: Frame[] };
+export type Topic = { id: string; name: string; skipCheckpoint?: boolean; frames: Frame[] };
 
 export const featuredMakers = [
   ['openai', 'OpenAI', 'GPT'], ['presenter/claude', 'Anthropic', 'Claude'], ['presenter/gemini', 'Google', 'Gemini'],
@@ -19,16 +19,8 @@ export const moreMakers = [
   ['huggingface', 'Hugging Face', 'SmolLM'], ['liquid', 'Liquid AI', 'LFM2'],
 ] as const;
 
-export const learningBeats = [
-  ['How does text reach the model?', 'The grinder splits text into pieces called tokens. We save “tea” to check its guess.'],
-  ['Can it guess the covered word?', 'The model sees “She poured a cup of”. Coffee would fit. What did the author actually write?'],
-  ['The book gives it feedback.', 'The model guessed “coffee”, but the book says “tea”. Training adjusts the model to give the word in the book a higher chance next time.'],
-  ['How big can a model be?', 'Huge collections of text supply the practice. The numbers adjusted during practice are called parameters. A large model can have billions of them.'],
-  ['What comes next?', 'After training, the model uses what it learned to predict the next piece of text. That piece is called a token.'],
-] as const;
-
 export const topics: Topic[] = [
-  { id: 'what-is-llm', name: 'What is an LLM?', introductory: true, frames: [
+  { id: 'what-is-llm', name: 'What is an LLM?', skipCheckpoint: true, frames: [
     { openingStep: 0, title: 'What is an LLM?', caption: '', label: '', items: [] },
     { openingStep: 1, title: 'Large', reveals: 2, caption: '“Large” tells you about size. During training, the model adjusts billions of numbers called parameters.', label: '', items: [] },
     { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
@@ -36,15 +28,16 @@ export const topics: Topic[] = [
     { openingStep: 12, id: 'autocomplete', title: 'You’ve seen this on your phone.', caption: '', label: '', items: [] },
     { openingStep: 15, title: 'Ask ChatGPT for help.', reveals: 3, caption: '', label: '', items: [] },
     { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
-    { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
+    { openingStep: 6, title: 'How does text reach the model?', caption: '', label: '', items: [] },
     { openingStep: 4, title: 'Who builds these models?', reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 13, id: 'rag-intro', title: 'What is RAG?', reveals: 6, caption: '', label: '', items: [] },
     { openingStep: 14, id: 'agent-intro', title: 'Can ChatGPT send my email?', reveals: 5, caption: '', label: '', items: [] },
   ] },
-  { id: 'next-token', name: 'Next-token prediction', frames: [
+  { id: 'next-token', name: 'Next-token prediction', skipCheckpoint: true, frames: [
+    { openingStep: 7, id: 'tokens', title: 'What is a token?', reveals: 4, caption: '', label: '', items: [] },
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },
     { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
-    { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
+    { openingStep: 8, id: 'model-sizes', title: 'How big can a model be?', caption: '', label: '', items: [] },
   ] },
   { id: 'rag', name: 'Retrieval-Augmented Generation', frames: practiceHeadings.map(title => ({ title, caption: '', label: '', items: [] })) },
   { id: 'agents', name: 'Agents & Tools', frames: [
