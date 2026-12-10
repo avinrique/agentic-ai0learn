@@ -19,6 +19,7 @@ export default function WordReveal({step,frame,reveal}:{step:number;frame:Frame;
   return <article className={'beat acronym word-'+step}>
     <div className="word-intro"><small>L · L · M</small><h1>{frame.title}<em>.</em></h1><p>{frame.caption}</p></div>
     {step === 1 && <section className="model-size">
+      <img className="size-object" src="/foundations/mini-network.webp" alt="" />
       <div className="size-name">Llama 3 <b>8B</b></div>
       <div className="size-reveal" key={reveal}>
         <strong>{reveal === 0 ? '8 billion' : '250 years'}</strong>
@@ -27,7 +28,18 @@ export default function WordReveal({step,frame,reveal}:{step:number;frame:Frame;
           : 'About how long it would take to count those numbers, one every second.'}</p>
       </div>
     </section>}
-    {step===2 && <div className="bank-examples"><div>I sat on the river <b>bank</b>.<small>Edge of a river</small></div><div>I deposited cash at the <b>bank</b>.<small>A financial institution</small></div></div>}
-    {step===3 && <div className="model-example"><small>Example pattern</small><div>One cat → two <b>cats</b></div><div>One dog → two <b>dogs</b></div><hr/><div>One fox → two <em>foxes</em></div></div>}
+    {step === 2 && <figure className="meaning-postcard" key={reveal}>
+      <img src={'/foundations/' + (reveal ? 'bank-building' : 'river-landscape') + '.webp'} alt="" />
+      <figcaption>{reveal ? <>I deposited <mark>cash</mark> at the <b>bank</b>.</> : <>I sat on the <mark>river</mark> <b>bank</b>.</>}
+        <small>{reveal ? 'A place to keep money' : 'The edge of a river'}</small>
+      </figcaption>
+    </figure>}
+    {step === 3 && <div className="plural-demo">
+      {['cat','dog','fox'].map((animal,i) => <div key={animal} className="plural-row">
+        <img src={'/foundations/'+animal+'.webp'} alt="" />
+        <span>One {animal}</span><i aria-hidden="true">→</i>
+        <b>Two <em key={i === 2 ? reveal : 0}>{i === 2 ? (reveal ? 'foxes' : '____') : animal+'s'}</em></b>
+      </div>)}
+    </div>}
   </article>;
 }

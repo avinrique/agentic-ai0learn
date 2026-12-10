@@ -1,5 +1,5 @@
-export type Frame = { title: string; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
-export type Topic = { id: string; name: string; frames: Frame[] };
+export type Frame = { title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
+export type Topic = { id: string; name: string; introductory?: boolean; frames: Frame[] };
 
 export const makerGroups = [
   [['openai', 'OpenAI', 'GPT'], ['anthropic', 'Anthropic', 'Claude'], ['google', 'Google', 'Gemini']],
@@ -17,22 +17,32 @@ export const learningBeats = [
 ] as const;
 
 export const topics: Topic[] = [
-  { id: 'what-is-llm', name: 'What is an LLM?', frames: [
-    { title: 'What is an LLM?', caption: '', label: '', items: [] },
-    { title: 'Large', reveals: 2, caption: 'A model learns by adjusting numbers inside it. A large model can have billions of these numbers.', label: '', items: [] },
-    { title: 'Language', caption: 'The same word can mean two things. The words around it help the model choose a meaning.', label: '', items: [] },
-    { title: 'Model', caption: 'Put the three words together. A large language model uses what it learned from text to predict what comes next. Try finishing the last line.', label: '', items: [] },
-    { title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
-    { title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
-    { title: learningBeats[0][0], caption: '', label: '', items: [] },
-    { title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
-    { title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
-    { title: 'Predict the missing piece.', caption: '', label: '', items: [] },
-    { title: 'Feed the new token back in.', caption: '', label: '', items: [] },
-    { title: 'When does my train actually leave?', caption: '', label: '', items: [] },
+  { id: 'what-is-llm', name: 'What is an LLM?', introductory: true, frames: [
+    { openingStep: 0, title: 'What is an LLM?', caption: '', label: '', items: [] },
+    { openingStep: 12, title: 'A model can finish your message.', caption: '', label: '', items: [] },
+    { openingStep: 13, title: 'RAG looks it up in a guide.', caption: '', label: '', items: [] },
+    { openingStep: 14, title: 'An agent can check for you.', caption: '', label: '', items: [] },
+  ] },
+  { id: 'next-token', name: 'Next-token prediction', frames: [
+    { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },
+    { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
+    { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
+    { openingStep: 6, title: learningBeats[0][0], caption: '', label: '', items: [] },
+    { openingStep: 7, title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
+    { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
+    { openingStep: 1, title: 'Large', reveals: 2, caption: 'A model learns by adjusting numbers inside it. A large model can have billions of these numbers.', label: '', items: [] },
+    { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
+    { openingStep: 3, title: 'Model', reveals: 2, caption: 'A model learns patterns from examples. Can you use this pattern on a word you haven’t seen yet?', label: '', items: [] },
+    { openingStep: 4, title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
+  ] },
+  { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
+    { title: 'What is RAG?', caption: 'A railway can give an assistant access to its handbook. A question starts a search for a relevant passage.', label: 'Passenger question', items: ['Can I bring a folding bike on board?'] },
+    { title: 'Open the handbook to the right page.', caption: 'Two sections mention luggage. The bicycle question needs section 4. The app sends that passage to the model along with the question.', label: 'Example handbook · §4', items: ['Can I bring a folding bike?', '§8 · Report lost luggage at the service desk.', '§4 · Folded bicycles may travel in the luggage area.'] },
+    { title: 'Where did that answer come from?', caption: 'Choose a question and follow its section number into the answer. Searching first and using what was found to write the reply is called RAG.', label: 'Grounded response', items: ['Yes. Fold it and use the luggage area.', 'Source: handbook §4'] }
   ] },
   { id: 'agents', name: 'Agents & Tools', frames: [
-    { title: 'What if it could act?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
+    { title: 'What is an AI agent?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
+    { openingStep: 11, title: 'When does my train actually leave?', caption: '', label: '', items: [] },
     { title: 'Look up the departure.', caption: 'A passenger asks for today’s departure. Choose a train. The model names it in a tool request, and the app runs the lookup.', label: 'Example tool request', items: ['River Express','lookup_departure'] },
     { title: 'Answer from the result.', caption: 'The timetable sends a record back through the app. The assistant can now answer using the updated departure.', label: 'Simulated timetable', items: ['River Express','14:20'] }
   ] },
@@ -60,10 +70,5 @@ export const topics: Topic[] = [
     { title: 'Would you board on this answer?', caption: 'The answer gives a precise platform number. What record would you want to see before walking to platform 7?', label: 'Example model output', items: ['“Your train leaves from platform 7.”'] },
     { title: 'Compare the claim with the source.', caption: 'Read the platform field. The board has a departure time but still lists the platform as pending.', label: 'Example station record', items: ['“Platform 7.”', 'River Express · 14:20 · Platform pending'] },
     { title: 'Which claim can you verify?', caption: 'Check the platform, then the time. The board supports the time. Claiming a platform as fact would introduce an unsupported detail.', label: 'Supported response', items: ['Departure is 14:20.', 'Check the board for the platform.'] }
-  ] },
-  { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
-    { title: 'Where is the bicycle policy?', caption: 'A railway can give an assistant access to its handbook. A question starts a search for a relevant passage.', label: 'Passenger question', items: ['Can I bring a folding bike on board?'] },
-    { title: 'Open the handbook to the right page.', caption: 'Two sections mention luggage. The bicycle question needs section 4. The app sends that passage to the model along with the question.', label: 'Example handbook · §4', items: ['Can I bring a folding bike?', '§8 · Report lost luggage at the service desk.', '§4 · Folded bicycles may travel in the luggage area.'] },
-    { title: 'Where did that answer come from?', caption: 'Choose a question and follow its section number into the answer. Searching first and using what was found to write the reply is called RAG.', label: 'Grounded response', items: ['Yes. Fold it and use the luggage area.', 'Source: handbook §4'] }
   ] }
 ];

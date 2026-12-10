@@ -3,15 +3,13 @@ import type { CSSProperties } from 'react';
 import { learningBeats } from './scenes';
 
 const books = [
-  ['dictionary', 'Book'], ['laptop', 'Code'], ['web', 'Web page'],
+  ['mini-storybook', 'Book'], ['laptop', 'Code'], ['web', 'Web page'],
 ];
 
 function ModelLayers() {
   return (
     <div className="learning-core">
-          <div className="layer-camera" aria-hidden="true"><div className="layer-stack">
-            {[0, 1, 2, 3].map(layer => <i key={layer} style={{ '--layer': layer } as CSSProperties} />)}
-          </div></div>
+          <img className="network-object" src="/foundations/mini-network.webp" alt="" />
           <strong>Language model</strong>
         </div>
   );
@@ -20,6 +18,10 @@ function ModelLayers() {
 function GrinderFlow() {
   return (
     <div className="grind-flow">
+      <div className="grind-motion" aria-hidden="true">
+        {books.map(([asset],i) => <img key={asset} src={'/foundations/'+asset+'.webp'} style={{'--source': i} as CSSProperties} alt="" />)}
+        <i>cup</i>
+      </div>
       <div className="grind-feed">
         <div className="grind-docs">{books.map(([image, label]) => (
           <figure key={label}><img src={'/foundations/' + image + '.webp'} alt="" /><figcaption>{label}</figcaption></figure>
@@ -29,8 +31,8 @@ function GrinderFlow() {
       <div className="grind-path" aria-hidden="true"><i /></div>
       <div className="grind-station">
         <div className="grind-machine" aria-hidden="true">
-          <i className="grind-sheet" /><i className="grind-mouth" />
-          <div className="grind-housing"><i /><i /></div>
+          <img src="/foundations/mini-grinder.webp" alt="" />
+
         </div>
         <strong>Text grinder</strong>
       </div>
@@ -69,6 +71,7 @@ export default function LearningSequence({ reveal }: { reveal: number }) {
         <div className="learning-link outgoing" aria-hidden="true"><i key={reveal} /></div>
         <section className="learning-result" key={reveal}>
           <small>{['Practice line', 'Model’s guess', 'Learning from this line', 'Inside Llama 3 8B', 'One possible next token'][reveal]}</small>
+          {reveal !== 3 && <img className="guess-object" src={'/foundations/'+['','coffee','tea','','door'][reveal]+'.webp'} alt="" />}
           {reveal === 1 ? <strong>coffee</strong>
             : reveal === 2 ? <><strong>tea ↑</strong><span>More likely next time</span></>
             : reveal === 3 ? <><strong>8 billion</strong><span>parameters</span></>
