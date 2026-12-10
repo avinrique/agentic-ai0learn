@@ -2,11 +2,13 @@
 
 Use the right arrow for the next reveal and the left arrow to revisit the evidence. F enters or exits fullscreen. Learners can discuss each checkpoint aloud or choose an answer to see feedback.
 
-In Llama 3 8B, “8B” means roughly eight billion learned numbers, called parameters. Ask how long it would take to count them. At one per second, it would take about 250 years. Advance through four groups of three model builders. Pause on each group and invite someone to name a model they recognize. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/)
+Begin with the three words in LLM. Count the learned numbers in Llama 3 8B, use the river and bank images to read a word in context, and invite the room to finish “two foxes”. Then let a model finish a passenger’s message. In the example ChatGPT conversation, pause on the request for a window seat before revealing the reply. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/)
 
-Ask learners where training text could come from. Use one arrow press for each source, then one for selecting and preparing the examples. Trace the book line through the animated grinder to the model. Zoom in on the token embeddings before showing the first guess. Compare the guess with “tea”, then connect repeated practice to the learned parameters. Finish with a fresh sentence and a possible next token.
+Ask where training text comes from. Reveal the book, code and web page individually. Follow one book line through the grinder to the model, then compare its guess with the word in the book. Advance through four groups of three model builders.
 
-The prediction exercise revisits the original deck’s “Once upon a …” phone scene. Hold on the blank for an audience answer, then advance to see the continuation grow. Try the rainstorm and email examples with the identical opening “I opened my”. In the final recap, advance once per job to compare prediction, answering from a guide, and checking a timetable tool.
+Introduce RAG with the folding bicycle question. Show section 4 of the passenger guide before sending the question and that passage to the model. Introduce an agent with a passenger who has already named the River Express. Ask the room which tool could supply its departure time. The next reveal shows the timetable result and the reply. Both scenarios use illustrative railway data.
+
+Now return to how an LLM works. Hold the original deck’s “Once upon a …” phone scene on the blank for an audience answer. Advance to see the completion grow. Try the rainstorm and email examples with the identical opening “I opened my”. Explore a token’s embedding, then revisit the training example in detail to compare a guess, feedback and a new prediction. In the final recap, compare prediction, answering from a guide and checking a timetable tool.
 
 The workshop deck supplies the phone and opening artwork. The animal, place and sampling cutouts come from Microsoft’s [Fluent Emoji collection](https://github.com/microsoft/fluentui-emoji). The asset license ships with the images.
 

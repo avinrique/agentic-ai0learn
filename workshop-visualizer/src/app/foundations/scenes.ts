@@ -11,7 +11,7 @@ export const makerGroups = [
 export const learningBeats = [
   ['How does text reach the model?', 'The grinder splits text into pieces called tokens. The model reads those pieces as numbers. We save “tea” to check its guess.'],
   ['Can it guess the covered word?', 'The model sees “She poured a cup of”. Coffee would fit. What did the author actually write?'],
-  ['The book gives it feedback.', 'The book says “tea”. Training adjusts numbers inside the model to make “tea” more likely after these words.'],
+  ['The book gives it feedback.', 'The model guessed “coffee”, but the book says “tea”. Training adjusts the model to give the word in the book a higher chance next time.'],
   ['How big can a model be?', 'Huge collections of text supply the practice. The numbers adjusted during practice are called parameters. A large model can have billions of them.'],
   ['What comes next?', 'After training, the model uses what it learned to predict the next piece of text. That piece is called a token.'],
 ] as const;
@@ -19,21 +19,22 @@ export const learningBeats = [
 export const topics: Topic[] = [
   { id: 'what-is-llm', name: 'What is an LLM?', introductory: true, frames: [
     { openingStep: 0, title: 'What is an LLM?', caption: '', label: '', items: [] },
+    { openingStep: 1, title: 'Large', reveals: 2, caption: '“Large” tells you about size. During training, the model adjusts billions of numbers called parameters.', label: '', items: [] },
+    { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
+    { openingStep: 3, title: 'Model', reveals: 2, caption: 'A model is a program that learns patterns from examples. What would it do with “fox”?', label: '', items: [] },
     { openingStep: 12, title: 'A model can finish your message.', caption: '', label: '', items: [] },
-    { openingStep: 13, title: 'RAG looks it up in a guide.', caption: '', label: '', items: [] },
-    { openingStep: 14, title: 'An agent can check for you.', caption: '', label: '', items: [] },
+    { openingStep: 15, title: 'Ask ChatGPT for help.', reveals: 2, caption: '', label: '', items: [] },
+    { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
+    { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
+    { openingStep: 4, title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
+    { openingStep: 13, title: 'What is RAG?', reveals: 3, caption: '', label: '', items: [] },
+    { openingStep: 14, title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
   ] },
   { id: 'next-token', name: 'Next-token prediction', frames: [
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },
     { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
-    { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
-    { openingStep: 6, title: learningBeats[0][0], caption: '', label: '', items: [] },
     { openingStep: 7, title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
     { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
-    { openingStep: 1, title: 'Large', reveals: 2, caption: 'A model learns by adjusting numbers inside it. A large model can have billions of these numbers.', label: '', items: [] },
-    { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
-    { openingStep: 3, title: 'Model', reveals: 2, caption: 'A model learns patterns from examples. Can you use this pattern on a word you haven’t seen yet?', label: '', items: [] },
-    { openingStep: 4, title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
   ] },
   { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
     { title: 'What is RAG?', caption: 'A railway can give an assistant access to its handbook. A question starts a search for a relevant passage.', label: 'Passenger question', items: ['Can I bring a folding bike on board?'] },

@@ -14,7 +14,7 @@ export default function Training({step,reveal}:{step:number;reveal:number}){
     {reveal>0 && <div className="source-gallery">{sources.slice(0,reveal).map(([asset,name,sample])=>
       <figure key={name}><img alt="" src={'/foundations/'+asset+'.webp'}/><figcaption><strong>{name}</strong><q>{sample}</q></figcaption></figure>
     )}</div>}
-    {reveal===4 && <p className="source-bridge">After choosing and cleaning the text, how does anyone teach a model with it?</p>}
+    {reveal===4 && <p className="source-bridge">Teams select and clean these examples. Follow the line from the book into the model.</p>}
   </article>;
   return <article className="beat factory embedding-focus">
     <small>Inside the language model</small>

@@ -1,4 +1,5 @@
 import { Picks, stories } from './Examples';
+import IntroStory from './IntroStory';
 import WordReveal from './WordReveal';
 import LearningSequence from './LearningSequence';
 import Training from './Training';
@@ -14,23 +15,12 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
       <div className="llm-example-art"><img src="/foundations/mini-traveler.webp" alt="A passenger holding her ticket" /></div>
       <div><small>Large language model</small><h1>{frame.title}</h1>
       <blockquote>I’m on the train. See you <b>soon!</b></blockquote>
-      <p>You write the first part. The model uses patterns it learned from text to suggest what could come next.</p></div>
+      <p>A large language model is a computer program trained on vast amounts of text. It writes by predicting the next piece of text, again and again.</p></div>
     </article>;
-    case 13:return <article className="beat foundation-primer primer-guide">
-      <div className="primer-copy"><small>RAG · retrieval-augmented generation</small><h1>{frame.title}</h1>
-        <blockquote>“Can I bring my folding bike?”</blockquote><p>The app finds the bike rule. The model uses it to answer.</p></div>
-      <div className="primer-set"><img className="primer-book" src="/foundations/mini-handbook.webp" alt="Open railway handbook" /><img className="primer-bike" src="/foundations/mini-bicycle.webp" alt="A folded bicycle" />
-        <div className="primer-note"><small>Handbook · §4</small><strong>Yes. Fold it and use the luggage area.</strong></div></div>
-    </article>;
-    case 14:return <article className="beat foundation-primer primer-agent">
-      <div className="primer-copy"><small>AI agent</small><h1>{frame.title}</h1>
-        <blockquote>“When does my train leave?”</blockquote><p>The agent chooses the timetable tool. The app runs it and the agent replies with the time it gets back.</p></div>
-      <div className="primer-set"><div className="primer-board"><small>River Express · timetable</small><strong>14:20</strong></div>
-        <div className="primer-track" aria-hidden="true"/><img className="primer-train" src="/foundations/mini-train.webp" alt="River Express arriving at the station" /></div>
-    </article>;
+    case 13:case 14:case 15:return <IntroStory kind={step === 13 ? 'rag' : step === 14 ? 'agent' : 'chat'} reveal={reveal}/>;
     case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;
     case 5:return <Training reveal={reveal} step={0}/>;
-    case 6:return <LearningSequence reveal={0}/>;
+    case 6:return <LearningSequence reveal={reveal === 0 ? 0 : 2}/>;
     case 7:return <Training reveal={0} step={1}/>;
     case 8:return <LearningSequence reveal={reveal+1}/>;
     case 9:case 10:return (
