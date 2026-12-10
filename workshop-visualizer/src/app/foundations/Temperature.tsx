@@ -39,6 +39,19 @@ function SentenceScene({ example, ending, drawNumber }: { example: number; endin
   </div>;
 }
 
+const lowTemperature = .45;
+const highTemperature = 1.65;
+
+function wordChances(weights: number[], temperature: number) {
+  const scaled = weights.map(weight => Math.pow(weight, 1 / temperature));
+  const total = scaled.reduce((a, b) => a + b, 0);
+  return scaled.map(weight => weight / total);
+}
+
+function selectEnding(odds: number[], sample: number) {
+  return sample < odds[0] ? 0 : sample < odds[0] + odds[1] ? 1 : 2;
+}
+
 function chanceLabel(p: number) {
   const percent = p * 100;
   if (percent < .1) return '<0.1%';
@@ -62,14 +75,44 @@ function Wheel({ odds, angle, drawn }: { odds: number[]; angle: number; drawn: b
   </div>;
 }
 
+function CompareTemperatures({ example }: { example: number }) {
+  const [samples, setSamples] = useState<number[]>([]);
+  const [run, setRun] = useState(0);
+  const { words, weights } = examples[example];
+
+  function compare() {
+    setSamples(Array.from({ length: 10 }, () => Math.random()));
+    setRun(n => n + 1);
+  }
+
+  return <section className="sw-instrument sw-comparison" aria-label="Compare ten completions at each temperature">
+    {[lowTemperature, highTemperature].map((temperature, i) => {
+      const odds = wordChances(weights, temperature);
+      return <section className="sw-trial" key={temperature}>
+        <h2>{i === 0 ? 'Low' : 'High'} temperature <span>{temperature}</span></h2>
+        <div className="sw-trial-chance">
+          <span aria-hidden="true"><i style={{ width: odds[0] * 100 + '%' }}/></span>
+          <b>{chanceLabel(odds[0])} chance of “{words[0]}”</b>
+        </div>
+        {samples.length > 0 && <ol key={run} aria-label="Ten sampled endings">
+          {samples.map((sample, index) => {
+            const word = selectEnding(odds, sample);
+            return <li key={index} style={{ '--sw-color': colors[word], animationDelay: index * 65 + 'ms' } as CSSProperties}>{words[word]}</li>;
+          })}
+        </ol>}
+      </section>;
+    })}
+    <button type="button" className="sw-draw" onClick={compare}>{samples.length ? 'Try ten more' : 'Run both 10 times'}</button>
+    <span role="status" className="sr-only">{run > 0 && 'Comparison ' + run + ' complete. Ten endings shown for each temperature.'}</span>
+  </section>;
+}
+
 export default function Temperature({ step, example, onExample, frame }: Props) {
-  const [value, setValue] = useState(step === 1 ? .45 : 1.65);
+  const [value, setValue] = useState(step === 1 ? lowTemperature : highTemperature);
   const [draws, setDraws] = useState<Draw[]>([]);
   const [guess, setGuess] = useState<number | null>(null);
   const { start, words, weights } = examples[example];
-  const scores = weights.map(weight => Math.pow(weight, 1 / value));
-  const total = scores.reduce((a, b) => a + b, 0);
-  const odds = scores.map(score => score / total);
+  const odds = wordChances(weights, value);
   const latest = draws[draws.length - 1];
   const ending = step === 0 ? guess : latest?.index;
 
@@ -78,7 +121,7 @@ export default function Temperature({ step, example, onExample, frame }: Props) 
     setDraws(prior => {
       const turns = Math.floor((prior[prior.length - 1]?.angle ?? 0) / 360);
       const batch = samples.map(sample => ({
-        index: sample < odds[0] ? 0 : sample < odds[0] + odds[1] ? 1 : 2,
+        index: selectEnding(odds, sample),
         angle: (turns + 1 + sample) * 360,
       }));
       return [...prior, ...batch];
@@ -93,7 +136,7 @@ export default function Temperature({ step, example, onExample, frame }: Props) 
       <div className="sw-sentence" aria-live="polite">{start}{' '}
         <em key={example + '-' + (step === 0 ? guess : draws.length)}>{ending == null ? '____' : words[ending] + '.'}</em>
       </div>
-      <p>{step === 0 ? frame.caption : value < .8 ? 'Lower temperature favors the leading word. Draw ten times. How often does it appear?' : value > 1.2 ? 'Higher temperature gives the other endings a bigger chance. Draw ten times and compare the mix.' : 'Each slice shows a word’s chance on one draw. Move the slider and watch the slices change.'}</p>
+      <p>{step === 0 ? frame.caption : step === 3 ? 'Run the same prompt ten times at each setting. Which ending repeats most? Try again to see how the mix varies.' : value < .8 ? 'Temperature changes the chances of the next token. At a low setting, the favorite takes up more of the wheel.' : value > 1.2 ? 'Turn up the temperature and the smaller slices grow. The model is more likely to pick a less common ending.' : 'Each slice shows a word’s chance on one draw. Move the slider and watch the slices change.'}</p>
     </div>
     {step === 0 ? <section className="sw-fork" aria-label="Finish the sentence">
       <div className="sw-fork-title">Which ending fits?</div>
@@ -102,8 +145,8 @@ export default function Temperature({ step, example, onExample, frame }: Props) 
         {words.map((word, index) => <button type="button" key={word} aria-pressed={guess === index}
           onClick={() => setGuess(index)} style={{ '--sw-color': colors[index] } as CSSProperties}><span aria-hidden="true"><EndingObject art={examples[example].objects[index]}/></span>{word}</button>)}
       </div>
-    </section> : <section className="sw-instrument" aria-label="Next-word sampling wheel">
-      <div className="sw-console-title">Next-word draw <span>Illustrative odds</span></div>
+    </section> : step === 3 ? <CompareTemperatures key={example} example={example}/> : <section className="sw-instrument" aria-label="Next-word sampling wheel">
+      <div className="sw-console-title">Draw the next word <span>Example probabilities</span></div>
       <div className="sw-readout">
         <Wheel odds={odds} angle={latest?.angle ?? 0} drawn={!!latest}/>
         <ul className="sw-odds" aria-label="Word probabilities">{words.map((word, i) =>

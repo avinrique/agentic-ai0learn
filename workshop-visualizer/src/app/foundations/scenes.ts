@@ -47,9 +47,10 @@ export const topics: Topic[] = [
     { title: 'Answer from the result.', caption: 'The timetable sends a record back through the app. The assistant can now answer using the updated departure.', label: 'Simulated timetable', items: ['River Express','14:20'] }
   ] },
   { id: 'temperature', part: 2, name: 'Temperature', frames: [
-    { title: 'How predictable is the next word?', caption: 'Say a word that fits. Could someone finish the exact same sentence a different way?', label: '', items: [] },
+    { title: 'How would you finish this?', caption: 'Pick an ending. Another person might pick a different one. A model also has several possible next tokens.', label: '', items: [] },
     { title: 'What happens at low temperature?', caption: '', label: '', items: [] },
-    { title: 'What changes when you turn it up?', caption: '', label: '', items: [] }
+    { title: 'What changes when you turn it up?', caption: '', label: '', items: [] },
+    { id: 'temperature-playground', title: 'Same sentence, two temperatures.', caption: '', label: '', items: [] }
   ] },
   { id: 'context-memory', part: 3, name: 'Context & Memory', frames: [
     { title: 'A passenger asks the station guide.', caption: 'Read their conversation from top to bottom. Notice how the passenger names the train only once.', label: 'Latest message', items: ['When does it leave?'] },
