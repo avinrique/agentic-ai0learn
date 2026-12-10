@@ -48,7 +48,7 @@ export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typ
   const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[slides]);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('lesson');
-    if (id === 'temperature' || id === 'context-memory') {
+    if (id && ['temperature','context-memory','system-prompts','prompt-writing','hallucination','rag'].includes(id)) {
       location.replace('/part0/' + id);
       return;
     }

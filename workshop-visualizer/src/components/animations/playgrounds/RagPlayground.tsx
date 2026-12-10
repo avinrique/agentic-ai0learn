@@ -46,7 +46,7 @@ const NOT_FOUND_ANSWER =
   'I couldn’t find that in the documents. You may want to ask HR directly.';
 
 // ---------------------------------------------------------------------------
-// Simple word-overlap scoring (real RAG uses embeddings).
+// Simple word-overlap scoring (keyword search in this demo).
 // ---------------------------------------------------------------------------
 const STOP = new Set([
   'a', 'an', 'the', 'is', 'are', 'am', 'was', 'be', 'do', 'does', 'did', 'i', 'my', 'me', 'we', 'our', 'you', 'your',
@@ -231,7 +231,7 @@ export default function RagPlayground() {
         <div className="w-[44%] flex flex-col min-h-0">
           <p className="text-xs text-white/45 mb-1 truncate">
             Scored by <span className="text-[#fbbf24]">simple word-overlap</span>{' '}
-            <span className="text-white/30">(real RAG uses embeddings)</span>
+            <span className="text-white/30">(keyword search in this demo)</span>
           </p>
           <div
             className="flex-1 min-h-0 flex flex-col gap-[3px] overflow-hidden"

@@ -143,7 +143,7 @@ export const lessonGuides: Record<string, LessonGuide> = {
     today: 'The system prompt, messages[0], is the job briefing that shapes how the AI talks and behaves.',
     quiz: [
       {
-        q: "Where does the system prompt go in OpenAI's messages list?",
+        q: "In the station example, which message carries the app’s clock format?",
         options: [
           'First, as messages[0] with role "system"',
           "Last, after the user's question",
@@ -151,7 +151,7 @@ export const lessonGuides: Record<string, LessonGuide> = {
           "Anywhere, because order doesn't matter",
         ],
         answer: 0,
-        why: 'OpenAI puts it first, with role "system". The model reads it first on every call, like a job briefing before work starts.',
+        why: 'The app includes the clock rule in a system message and the ticket question in a user message.',
       },
       {
         q: 'Why is a shorter system prompt usually better?',
@@ -195,11 +195,11 @@ export const lessonGuides: Record<string, LessonGuide> = {
         q: 'An AI gives you a paper title and author as its source. What should you do?',
         options: [
           'Trust it, because AI never invents sources',
-          "Check it yourself; if you can't find it, it's made up",
+          "Find the source and check whether it supports the claim",
           'Ask again at a higher temperature',
         ],
         answer: 1,
-        why: 'Models can invent papers, authors and even court cases. If you cannot find the source yourself, treat it as made up.',
+        why: 'Models can invent papers, authors and even court cases. If you cannot verify a source, treat the claim as unverified.',
       },
       {
         q: 'Which fix gives the model real facts to copy, like an open-book exam?',
@@ -229,12 +229,12 @@ export const lessonGuides: Record<string, LessonGuide> = {
         q: 'How does RAG choose which document chunks to add?',
         options: [
           'It picks chunks at random',
-          'It picks the chunks closest in meaning to the question',
+          'It searches for passages relevant to the question',
           'It always adds the whole handbook',
           'It picks the newest chunks',
         ],
         answer: 1,
-        why: 'The question and chunks become embeddings, those "meaning coordinates". The closest chunks win, and only the most useful ones fit on the desk.',
+        why: 'The app searches the guide for relevant text. A passage about scheduling delivery can answer a delivery-date question.',
       },
       {
         q: 'Does RAG change the model itself?',

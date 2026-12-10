@@ -1,0 +1,50 @@
+.applied-film{background:radial-gradient(ellipse at 10% 95%,#385053,transparent 72%),#192833}
+.applied-film.topic-prompt-writing{background:radial-gradient(ellipse at 12% 80%,#4e6244,transparent 68%),#223a33}
+.applied-film.topic-hallucination{background:radial-gradient(ellipse at 15% 85%,#51415d,transparent 70%),#252533}
+.applied-film.topic-rag{background:radial-gradient(ellipse at 10% 88%,#355752,transparent 68%),#172e31}
+.experiment,.pair-boards{display:grid;gap:clamp(12px,1.6cqw,26px)}.ex-grid,.attach-room{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,3cqw,52px)}
+.ex-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,.28fr) minmax(0,1fr);align-items:center}
+.ex-paper,.poster-board,.passage-copy,.clock-board,.claim-card,.departure-board{padding:clamp(16px,2.2cqw,36px);border-radius:9px;min-width:0}
+.ex-paper,.poster-board{background:#f8eedb;color:#273a35;box-shadow:3px 5px 0 #d2c1a45c}.ex-paper small,.poster-board small,.rail-ticket small{color:#4a6259}
+.applied-film blockquote,.ex-paper p,.rail-ticket strong,.customer-question strong{font:500 clamp(22px,2.35cqw,40px)/1.25 Georgia,serif;letter-spacing:-.035em;margin:.3em 0}
+.ex-paper code{font:650 clamp(12px,1.1cqw,19px) ui-monospace,monospace;color:#38544b}
+.ex-paper.message-stack>div{margin-top:.7em;padding:.55em .8em;background:#dccfe3;border-left:4px solid #9e84ac;animation:lift-note .45s backwards}
+.ex-paper.message-stack>div+div{background:#cee5d7;border-color:#528b73;animation-delay:.3s}.message-stack p{font:500 clamp(17px,1.6cqw,26px)/1.35 system-ui,sans-serif}
+.model-path{text-align:center;position:relative;display:grid;justify-items:center;gap:.3em}.model-path img{width:clamp(36px,4cqw,72px);order:-1}
+.model-path i{position:absolute;top:50%;left:0;width:16px;height:10px;background:#ffc77e;border-radius:3px;animation:send-note 1.1s .4s both}
+.clock-board,.claim-card,.departure-board,.passage-copy{border:1px solid #92afa45c;background:#203e3c}
+.clock-board strong,.departure-board strong{display:block;font:700 clamp(30px,4.5cqw,72px)/1.2 ui-monospace,monospace;letter-spacing:-.06em;color:#ffe1a0;animation:clock-flip .65s backwards;}
+.clock-board .json-time{font-size:clamp(17px,2.3cqw,36px);overflow-wrap:anywhere}.pair-boards .clock-board:nth-child(2) strong{animation-delay:.5s}
+.model-result,.passage-copy{animation:lift-note .5s 1.35s backwards}.prop-scene{position:relative;display:grid;place-content:center;justify-items:center}
+.prop-scene img,.attach-room>img{width:100%;height:clamp(155px,19cqw,310px);object-fit:contain;filter:drop-shadow(0 9px 7px #0004)}
+.rail-ticket{padding:.35em 1.2em;text-align:center;background:#f8e0b7;color:#283d39;transform:rotate(-4deg);margin-top:-.7em}
+.rail-ticket strong{display:block;margin:0}.film-actions,.experiment-tools,.source-check{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
+.film-actions a,.source-link{color:inherit;text-decoration:underline;text-underline-offset:.18em}.experiment-tools:empty{display:none}
+.poster-board{background:#f6ddaa;border:5px solid #cfad75}.field-note{padding:.8em;background:#d9e8cc;border-left:4px solid #79a15d;animation:lift-note .6s both}
+.field-note q,.source-check p{font-size:clamp(15px,1.45cqw,23px)}.ex-paper .format-slip{font-size:clamp(15px,1.5cqw,25px)}
+.plant-window{position:relative;height:clamp(75px,8cqw,150px);overflow:hidden;border-bottom:4px solid #9c653e;margin-bottom:.8em;background:linear-gradient(155deg,#a3cfc2,#f2e6bc 80%);border-radius:5px}
+.sun-pane{position:absolute;right:8%;top:.4em;width:2.7em;height:2.7em;border-radius:50%;background:#ffdf7c;box-shadow:0 0 22px #ffe39f}
+.seedlings{position:absolute;inset:0 22% 0 4%;display:flex;justify-content:space-around;align-items:end}.seedlings i{width:4px;height:62%;background:#367249;transform-origin:bottom;transform:rotate(18deg);animation:grow-bean 1.1s backwards}
+.seedlings b,.seedlings b:after{position:absolute;width:17px;height:9px;background:#518859;border-radius:100% 0 100% 0;top:20%;left:0}.seedlings b:after{content:'';top:9px;left:-15px;transform:scaleX(-1)}
+.poster-board dl{font-size:clamp(15px,1.5cqw,25px)}.poster-board dt{font-weight:750;margin-top:.3em}.poster-board dd{margin:0}
+.claim-card>img{width:clamp(36px,4cqw,64px);margin-bottom:1em}.rail-platform{border-bottom:6px double #bcb495}.rail-platform img{animation:train-enters 1.2s both}
+.platform-sign{position:absolute;right:5%;top:3%;background:#26423e;color:#ffdda1;border:2px solid #a8c3b3;padding:.1em .5em;font:bold 2em ui-monospace,monospace}
+.departure-board>div{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.6em;border-bottom:1px solid #6d8278}.departure-board strong{font-size:clamp(20px,3cqw,48px)}.read-field{background:#42523a;animation:read-field .7s both}
+.customer-question{display:flex;align-items:baseline;gap:1em;border-left:4px solid #ffc77e;padding-left:1em}.customer-question strong{font-size:clamp(19px,2cqw,32px)}.attach-room .ex-paper button{background:#295a4b;color:white;margin-top:1em}
+.pdf-file{display:block;padding:.9em;background:#e0ddd2;border-radius:5px;animation:lift-note .5s both}.pdf-file b{background:#984e3c;color:white;padding:.3em;border-radius:3px}
+.guide-scan section{margin-top:.5em}.guide-scan span{display:block;padding:.14em .4em;animation:scan-line .65s backwards;font-size:clamp(13px,1.15cqw,19px)}.guide-scan .matched{background:#b3dead;color:#243d2e;font-weight:650}
+.source-link{display:inline-block;margin-top:.6em}.film-actions{flex-shrink:0}
+@keyframes grow-bean{from{transform:rotate(0) scaleY(.2)}}
+@keyframes lift-note{from{transform:translateY(15px);opacity:0}}
+@keyframes clock-flip{from{transform:perspective(320px) rotateX(-74deg);opacity:0}}
+@keyframes send-note{0%{left:0;opacity:0}20%,78%{opacity:1}100%{left:95%;opacity:0}}
+@keyframes train-enters{from{opacity:0;transform:translateX(-18%)}}
+@keyframes read-field{from{background:#797248}}
+@keyframes scan-line{from{background:#d6c494}}
+@container(max-width:650px){.ex-grid,.ex-route,.attach-room{grid-template-columns:1fr;gap:12px}.pair-boards{grid-template-columns:1fr 1fr}.prop-scene img,.attach-room>img{height:105px}.model-path{grid-auto-flow:column;justify-content:center;align-items:center}.model-path img{width:28px}.model-path i{display:none}.customer-question{display:block}.model-result,.passage-copy{animation-delay:.5s}.film-actions{flex-shrink:1}.rail-ticket small{font-size:10px}}
+
+.reset-lesson-motion *,
+.reset-lesson-motion *::before,
+.reset-lesson-motion *::after {
+  animation: none !important;
+}

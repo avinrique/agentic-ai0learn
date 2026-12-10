@@ -22,6 +22,7 @@ interface ConceptLayoutProps {
   steps: ConceptStep[];
   animationPanel: ReactNode;
   lessonId: string;
+  illustrated?: boolean;
 }
 
 export default function ConceptLayout({
@@ -30,6 +31,7 @@ export default function ConceptLayout({
   steps,
   animationPanel,
   lessonId,
+  illustrated = false,
 }: ConceptLayoutProps) {
   const { setSteps, currentStep, steps: currentSteps } = useConceptStore();
   const updateStep = useProgressStore((s) => s.updateStep);
@@ -53,8 +55,8 @@ export default function ConceptLayout({
     }
   }, [lessonId, currentStep, currentSteps.length, updateStep]);
 
-  const nativeWorkshopLesson = lessonId === 'temperature' || lessonId === 'context-memory';
-  const sceneExplainsItself = (lessonId === 'temperature' && currentStep < 3) ||
+  const nativeWorkshopLesson = illustrated || lessonId === 'temperature' || lessonId === 'context-memory';
+  const sceneExplainsItself = illustrated || (lessonId === 'temperature' && currentStep < 3) ||
     (lessonId === 'context-memory' && currentStep < 10);
   const currentConceptStep = currentSteps[currentStep];
 
