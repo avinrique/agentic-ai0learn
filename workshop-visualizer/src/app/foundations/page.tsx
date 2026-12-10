@@ -3,11 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import WorkshopScene from './WorkshopScene';
 import { useFullscreen } from '@/hooks/useFullscreen';
 import { topics } from './scenes';
+import Checkpoint from './Check';
 import Opening from './Opening';
 import './stage.css';
 import './cinema.css';
 
-const slides = topics.flatMap((topic,index)=>topic.frames.map((frame,step)=>({topic,index,frame,step})));
+const slides = topics.flatMap((topic,index)=>Array.from({length:topic.frames.length+1},(_,step)=>({topic,index,step})));
 export default function Foundations(){
   const [position,setPosition]=useState(0);
   const [story,setStory]=useState(0);
@@ -15,7 +16,8 @@ export default function Foundations(){
   const [train,setTrain]=useState(0);
   const touch=useRef<{x:number;y:number}|null>(null);
   const {containerRef}=useFullscreen();
-  const {topic,index,frame,step}=slides[position];
+  const {topic,index,step}=slides[position];
+  const frame=topic.frames[step];
   const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[]);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('lesson');
@@ -40,7 +42,7 @@ export default function Foundations(){
       if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4)advance(dx<0?1:-1);
     }}>
     <main className="opening-film" key={position} aria-label={topic.name}>
-      {index<2 ? <Opening story={story} train={train} chooseStory={setStory} chooseTrain={setTrain} paused={false} frame={frame} step={step} agent={index===1}/> :
+      {step===topic.frames.length ? <Checkpoint id={topic.id}/> : index<2 ? <Opening story={story} train={train} chooseStory={setStory} chooseTrain={setTrain} paused={false} frame={frame} step={step} agent={index===1}/> :
         <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
     </main>
   </div>;

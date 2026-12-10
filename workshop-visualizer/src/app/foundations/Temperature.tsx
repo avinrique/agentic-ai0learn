@@ -35,6 +35,7 @@ export default function Temperature({step,example,onExample,frame}:{frame:Frame;
           <small>Illustrative odds for three possible endings</small>
         </div>
       </div>
+      {draws.length>0 && <div className="recent-draws"><small>Recent draws</small>{draws.slice(-5).map((w,i)=><span key={draws.length+'-'+i}>{w}</span>)}</div>}
       <p>{value<.8 ? 'The longest bar gets most of the draws. Try drawing three times with the sentence unchanged.' : value>1.2 ? 'The shorter bars now get more chances. A higher setting gives more variety. It does not grade which ending is better.' : 'Each bar shows the chance of drawing that word. Move the slider to see the odds change before you draw.'}</p>
     </>}
   </article>;
