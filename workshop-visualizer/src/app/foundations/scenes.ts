@@ -19,7 +19,7 @@ export const moreMakers = [
 ] as const;
 
 export const learningBeats = [
-  ['How does text reach the model?', 'The grinder splits text into pieces called tokens. The model reads those pieces as numbers. We save “tea” to check its guess.'],
+  ['How does text reach the model?', 'The grinder splits text into pieces called tokens. We save “tea” to check its guess.'],
   ['Can it guess the covered word?', 'The model sees “She poured a cup of”. Coffee would fit. What did the author actually write?'],
   ['The book gives it feedback.', 'The model guessed “coffee”, but the book says “tea”. Training adjusts the model to give the word in the book a higher chance next time.'],
   ['How big can a model be?', 'Huge collections of text supply the practice. The numbers adjusted during practice are called parameters. A large model can have billions of them.'],
@@ -43,7 +43,6 @@ export const topics: Topic[] = [
   { id: 'next-token', name: 'Next-token prediction', frames: [
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },
     { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
-    { openingStep: 7, title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
     { openingStep: 8, title: learningBeats[1][0], reveals: learningBeats.length - 1, caption: '', label: '', items: [] },
   ] },
   { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [

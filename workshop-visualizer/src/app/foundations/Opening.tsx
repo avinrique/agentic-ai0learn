@@ -25,9 +25,8 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
     </article>;
     case 13:case 14:case 15:return <IntroStory kind={step === 13 ? 'rag' : step === 14 ? 'agent' : 'chat'} reveal={reveal}/>;
     case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;
-    case 5:return <Training reveal={reveal} step={0}/>;
+    case 5:return <Training reveal={reveal}/>;
     case 6:return <LearningSequence reveal={reveal === 0 ? 0 : 2}/>;
-    case 7:return <Training reveal={0} step={1}/>;
     case 8:return <LearningSequence reveal={reveal+1}/>;
     case 9:case 10:return (
       <article className="beat prediction-phone">

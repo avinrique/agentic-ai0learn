@@ -32,16 +32,7 @@
 .plural-row img { width:clamp(45px,5vw,105px); }.plural-row i { color:#a6684f;font-style:normal; }
 .plural-row em { font-style:normal;color:#953d26;display:inline-block;animation:word-land .5s both; }
 .plural-row:last-child { background:#ffd4a6; }
-.token-selector { display:flex;flex-wrap:wrap;gap:8px;margin:2vh 0; }
-.foundation-stage .token-selector button { color:#33232b;background:#fff6df;border-color:#a69182;font:600 clamp(21px,2.2vw,42px) Georgia,serif;padding:.35em .7em; }
-.foundation-stage .token-selector button[aria-pressed=true] { color:#ffedcc;background:#493247;box-shadow:0 4px 0 #b98155; }
-.embedding-lookup { display:grid;grid-template-columns:1fr auto .8fr auto 1.5fr;align-items:center;gap:2vw;margin:4vh 0; }
-.embedding-lookup section { border-top:2px solid #9a7665;padding-top:1em;align-self:stretch;animation:rise .6s both; }
-.embedding-lookup section:nth-of-type(2) { animation-delay:.18s; }.embedding-lookup section:last-child { animation-delay:.36s; }
-.embedding-lookup strong { display:block;font-size:clamp(28px,4vw,80px);margin-top:.25em; }
-.embedding-lookup i { font-style:normal;color:#915542;font-size:clamp(22px,3vw,52px); }
-.embedding-lookup .embedding-pair { border-color:#985336;color:#813e2f; }
-@media(max-width:650px){.embedding-lookup {grid-template-columns:1fr;gap:8px;margin:2vh 0}.embedding-lookup i{display:none}.embedding-lookup section{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:.6em 0}.embedding-lookup strong{margin:0}.meaning-postcard{gap:10px;}.plural-row{gap:8px;}}
+@media(max-width:650px){.meaning-postcard{gap:10px;}.plural-row{gap:8px;}}
 
 .trip-recap { background:#191727; }
 .trip-recap h1 { font-size:clamp(36px,4.9vw,108px); }
