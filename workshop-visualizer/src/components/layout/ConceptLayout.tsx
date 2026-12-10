@@ -1,6 +1,8 @@
 'use client';
 import { ReactNode, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { lessons } from '@/data/lessons';
 import Sidebar from './Sidebar';
 import LessonBadge from '@/components/ui/LessonBadge';
 import JourneyStrip from '@/components/ui/JourneyStrip';
@@ -96,6 +98,8 @@ export default function ConceptLayout({
                 <h1 className="text-xl font-bold text-white">{title}</h1>
                 <p className="text-sm text-white/40 mt-0.5">{description}</p>
               </div>
+              <div className="flex items-center gap-3">
+                {lessons.some(lesson => lesson.id === lessonId && lesson.part === 0) && <Link className="rounded-lg px-3 py-2 bg-lime-200 text-black font-semibold" href={'/foundations?lesson=' + lessonId}>Present lesson</Link>}
               <button
                 onClick={toggleFullscreen}
                 className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/50 hover:text-white text-sm transition-all shrink-0"
@@ -103,6 +107,7 @@ export default function ConceptLayout({
               >
                 Fullscreen
               </button>
+              </div>
             </div>
             {currentStep === 0 && <JourneyStrip lessonId={lessonId} />}
             {currentConceptStep && (

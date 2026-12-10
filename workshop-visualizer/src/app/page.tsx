@@ -69,6 +69,7 @@ export default function HomePage() {
           Learn OpenAI API concepts with interactive animations and program tracing.
           From fundamentals to building autonomous agents.
         </p>
+        <Link href="/foundations" className="inline-block mt-6 rounded-lg px-6 py-3 font-bold bg-lime-200 text-black">Present Foundations →</Link>
       </motion.div>
 
       <OverallProgressHero />

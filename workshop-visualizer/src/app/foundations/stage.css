@@ -1,0 +1,32 @@
+.foundation-stage{--ink:#f6f8ef;--mint:#bbf582;background:#101a19;color:var(--ink);min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(18px,4.5vw,90px);font-family:system-ui,sans-serif}
+.foundation-stage:fullscreen{overflow:auto}
+.stage-top,.stage-controls,.stage-controls>div,.stage-demo header,.stage-kicker,.stage-brands,.stage-brands span,.stage-value{display:flex;align-items:center}
+.stage-top,.stage-controls,.stage-demo header,.stage-value{justify-content:space-between}
+.stage-top{gap:12px;border-bottom:1px solid #42514b;padding:18px 0;font-weight:600}
+.stage-top select,.foundation-stage button{border:1px solid #64746c;border-radius:8px;background:#1d2b27;color:var(--ink);padding:9px 14px;font-size:clamp(16px,1.25vw,24px)}
+.foundation-stage button:enabled:hover,.stage-top select:hover{border-color:var(--mint)}
+.foundation-stage :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.stage-main{flex:1;display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:clamp(24px,5vw,120px);padding:clamp(25px,4vh,70px) 0}
+.stage-kicker,.stage-demo header{font:650 clamp(15px,1.2vw,22px)/1.4 ui-monospace,monospace}
+.stage-kicker{gap:12px;color:#cae0d0}.stage-kicker b{color:#82998b}.stage-dot{height:12px;width:12px;border-radius:50%;background:var(--mint)}
+.stage-story h1{font-size:clamp(38px,5.2vw,108px);font-weight:680;line-height:1.03;letter-spacing:-.055em;margin:22px 0}
+.stage-story p{font-size:clamp(21px,1.85vw,42px);line-height:1.45;color:#d5dfd6;max-width:35em}
+.stage-brands{flex-wrap:wrap;gap:16px;margin-top:26px}.stage-brands span{gap:8px;font-size:clamp(16px,1.4vw,28px);font-weight:600}.stage-brands img{width:30px;height:30px}.stage-brands span:first-child img{filter:invert(1)}
+.stage-demo{color:#17271d;background-color:#f0f4dc;background-image:radial-gradient(#48664436 1px,transparent 1px);background-size:18px 18px;border-radius:20px;min-height:clamp(330px,47vh,650px);padding:clamp(20px,2.6vw,60px);display:flex;flex-direction:column;box-shadow:0 12px 35px #0003}
+.stage-demo header{gap:10px;color:#34513a;border-bottom:1px solid #a8b99c;padding-bottom:16px}
+.stage-example{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 0}
+.stage-item{font-size:clamp(24px,2.2vw,48px);font-weight:640;line-height:1.22;animation:stage-enter .55s both;overflow-wrap:anywhere;background:#fffef3;padding:.45em .6em;border:1px solid #adbe9f;border-radius:9px}
+.tokens{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:flex-start;gap:7px}.tokens .stage-item:last-child{background:#c4ee8d}
+.stage-value strong{font:600 .7em ui-monospace,monospace}.stage-track{height:10px;background:#dde4ca;margin-top:7px;border-radius:5px;overflow:hidden}.stage-track i{display:block;background:#37744e;height:100%;transform-origin:left;animation:stage-bar .85s both}
+.stage-segments{display:flex;gap:5px}.stage-segments i{flex:1;height:4px;background:#bdcba9}.stage-segments .lit{background:#38714c}
+.stage-controls{border-top:1px solid #42514b;padding:16px 0;gap:12px}.stage-controls>div{gap:8px}.stage-controls .stage-next{background:var(--mint);border-color:var(--mint);color:#142619;font-weight:700}.foundation-stage button:disabled{opacity:.45}
+@keyframes stage-enter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stage-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.stage-main{grid-template-columns:1fr}.stage-top{flex-wrap:wrap}.stage-top select{order:3;width:100%}.stage-controls{flex-wrap:wrap}.stage-demo{min-height:260px}.stage-story h1{margin:14px 0}}
+@media(prefers-reduced-motion:reduce){.stage-item,.stage-track i{animation:none}}
+.stage-film{width:100%;height:clamp(150px,25vh,355px);overflow:hidden;border-radius:9px;margin-top:12px;background:#142727}
+.stage-film canvas{display:block;width:100%;height:100%}
+.stage-example{gap:6px;padding:12px 0}
+.stage-item{font-size:clamp(20px,1.8vw,40px);padding:.3em .5em}
+@media (min-width:761px) and (max-height:760px){.stage-demo{padding:17px}.stage-film{height:22vh}.stage-main{padding:14px 0}.stage-demo header{padding-bottom:8px}}
+@media (max-width:760px){.stage-controls>div{flex-wrap:wrap}.stage-film{height:180px}}
