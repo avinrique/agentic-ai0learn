@@ -11,7 +11,7 @@ const examples = [
 ];
 
 
-const introHeadings = ['Ask the LLM about Cedar Works.', 'The LLM alone', 'LLM + PDF', 'Find the passage that answers the question.', 'Same LLM. Now it can answer.'];
+const introHeadings = ['Ask the LLM about Cedar Works.', 'The LLM alone', 'Add the PDF to ChatGPT.', 'Find the passage that answers the question.', 'Same LLM. Now it can answer.'];
 
 function DeskDrawing() {
   return <div className="desk-print" role="img" aria-label="A furniture drawing for a custom desk at Cedar Works">
@@ -27,23 +27,29 @@ export default function CompanyRetrieval({step, practice = false}:{step:number; 
   const source = 'p. ' + (example.page + 1);
   const searching = step === 3 || (practice && step === 1);
   const answering = step === 4 || explore || (practice && step === 2);
+  const attaching = !practice && step === 2;
   const heading = (practice ? practiceHeadings : introHeadings)[step];
 
   return <article className="beat company-lesson">
     <header><small>{practice || step === 4 ? 'RAG · Retrieval-augmented generation' : 'Cedar Works · Fictional furniture company'}</small><h1>{heading}</h1></header>
     {explore && <Picks label="Choose a company question" options={examples.map(item => item.label)} choice={choice} onPick={setChoice}/>}
-    {step === 0 ? <div className="company-opening"><DeskDrawing/><div><small>A customer asks</small><blockquote>{example.question}</blockquote></div></div> :
+    {step === 0 ? <div className="company-opening"><DeskDrawing/><div><small>A customer asks</small><blockquote>{example.question}</blockquote></div></div> : !attaching &&
       <div className="company-question"><small>Customer</small><strong>{example.question}</strong></div>}
     {!practice && step === 1 && <div className="company-evidence">
       <img src="/logos/openai.svg" alt="OpenAI"/>
       <section className="company-reply"><small>LLM · OpenAI</small><strong>“I don’t know how Cedar Works handles orders. Could you share their order guide?”</strong></section>
     </div>}
-    {!practice && step === 2 && <>
-      <div className="company-evidence"><img src="/foundations/mini-handbook.webp" alt="Company handbook"/>
-        <section className="company-paper"><small>Customer attaches a PDF</small><h2>{guide.title}</h2>{guide.pages.map((p, i) => <div key={p.title}>Page {i + 1} · {p.title}</div>)}
-          <a href="/foundations/cedar-works-order-guide.pdf" target="_blank" rel="noreferrer">Open the PDF ↗</a>
-        </section>
-      </div><p>The customer gives the app Cedar Works’ own guide. Now it has somewhere to look.</p>
+    {attaching && <>
+      <section className="guide-chat" aria-label="Example ChatGPT conversation">
+        <div className="guide-chat-name"><img src="/logos/openai.svg" alt=""/>ChatGPT</div>
+        <div className="guide-chat-message">
+          <a className="guide-chat-file" href="/foundations/cedar-works-order-guide.pdf" target="_blank" rel="noreferrer">
+            <b aria-hidden="true">PDF</b><span>{guide.title}.pdf</span>
+          </a>
+          <p>{example.question}</p>
+        </div>
+      </section>
+      <p>The guide explains how Cedar Works handles orders. Now ChatGPT can use it to answer your question.</p>
     </>}
     {searching && <>
       <div className="company-files">

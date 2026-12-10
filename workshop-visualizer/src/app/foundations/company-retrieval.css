@@ -11,7 +11,42 @@
 .desk-drawing { position:absolute; inset:30% 16% 23%; transform:skewY(-5deg); }
 .desk-drawing i { position:absolute; inset:0 0 53%; background:repeating-linear-gradient(0deg,#af8c69,#af8c69 4px,#967451 5px); transform:skewX(-28deg); border:2px solid #fff0ca; box-shadow:2px 5px #bc9471; }
 .desk-drawing b,.desk-drawing em { position:absolute; top:50%; left:1%; width:5%; height:51%; background:#ab8560; border:1px solid #ffe9c5; box-shadow:1.1vw -.7vw #bd9974; }.desk-drawing em{left:87%}
-.company-paper a { display:inline-block; margin-top:.75em; text-decoration:underline; font-size:clamp(16px,1.45vw,28px); }
+.guide-chat {
+  width: min(100%, 52em);
+  padding: clamp(18px, 2.2vw, 40px);
+  border: 1px solid #54706c;
+  border-radius: 18px;
+  background: #172b2e;
+}
+.guide-chat-name, .guide-chat-file { display: flex; align-items: center; gap: .65em; }
+.guide-chat-name { font-size: clamp(20px, 1.7vw, 34px); font-weight: 650; }
+.guide-chat-name img { width: 1.5em; height: 1.5em; }
+.guide-chat-message {
+  width: fit-content;
+  max-width: 90%;
+  margin: .9em 0 0 auto;
+  padding: .8em 1em;
+  border-radius: 18px 18px 3px 18px;
+  background: #f8ecd7;
+  color: #302b29;
+  font-size: clamp(20px, 2.1vw, 42px);
+}
+.guide-chat-file {
+  width: fit-content;
+  max-width: 100%;
+  padding: .5em .8em;
+  border: 1px solid #c5b59d;
+  border-radius: 10px;
+  background: #fff8ea;
+  color: inherit;
+  font-size: .83em;
+  text-underline-offset: .16em;
+  text-decoration: underline;
+}
+.guide-chat-file b { padding: .5em .35em; border-radius: 3px; background: #934632; color: white; font: 700 .72em monospace; }
+.guide-chat-file span { overflow-wrap: anywhere; }
+.guide-chat-message p { margin: .65em 0 0; font: 500 1em/1.32 Georgia, serif; }
+@media (max-width: 700px) { .guide-chat-message { max-width: 100%; } }
 .company-question { display:flex; align-items:center; gap:1em; border-left:4px solid #ffce82; padding-left:.8em; }
 .company-question strong { font:500 clamp(21px,2.5vw,52px)/1.2 Georgia,serif; }
 .company-files { display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; }
