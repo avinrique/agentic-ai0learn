@@ -1,0 +1,47 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import WorkshopScene from './WorkshopScene';
+import { useFullscreen } from '@/hooks/useFullscreen';
+import { topics } from './scenes';
+import Opening from './Opening';
+import './stage.css';
+import './cinema.css';
+
+const slides = topics.flatMap((topic,index)=>topic.frames.map((frame,step)=>({topic,index,frame,step})));
+export default function Foundations(){
+  const [position,setPosition]=useState(0);
+  const [story,setStory]=useState(0);
+  const [temperatureExample,setTemperatureExample]=useState(0);
+  const [train,setTrain]=useState(0);
+  const touch=useRef<{x:number;y:number}|null>(null);
+  const {containerRef}=useFullscreen();
+  const {topic,index,frame,step}=slides[position];
+  const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[]);
+  useEffect(()=>{
+    const id=new URLSearchParams(location.search).get('lesson');
+    const initial=slides.findIndex(slide=>slide.topic.id===id);
+    if(initial>=0)setPosition(initial);
+    const key=(event:KeyboardEvent)=>{
+      if(event.altKey||event.ctrlKey||event.metaKey)return;
+      if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+        event.preventDefault();advance(event.key==='ArrowRight'?1:-1);
+      } else if((event.key==='PageDown'||event.key==='PageUp')){
+        event.preventDefault();advance(event.key==='PageDown'?1:-1);
+      }
+    };
+    window.addEventListener('keydown',key);
+    return ()=>window.removeEventListener('keydown',key);
+  },[advance]);
+  return <div className="foundation-stage" ref={containerRef}
+    onTouchStart={e=>{touch.current=e.touches.length===1 && !(e.target as HTMLElement).closest('button,input,label') ? {x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}}
+    onTouchCancel={()=>{touch.current=null;}}
+    onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;
+      const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+      if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4)advance(dx<0?1:-1);
+    }}>
+    <main className="opening-film" key={position} aria-label={topic.name}>
+      {index<2 ? <Opening story={story} train={train} chooseStory={setStory} chooseTrain={setTrain} paused={false} frame={frame} step={step} agent={index===1}/> :
+        <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
+    </main>
+  </div>;
+}
