@@ -33,7 +33,7 @@ export default function Foundations(){
   const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[]);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('lesson');
-    const initial=slides.findIndex(slide=>slide.topic.id===id);
+    const initial=slides.findIndex(slide=>slide.topic.id===id || slide.topic.frames[slide.step]?.id===id);
     if(initial>=0)setPosition(initial);
     const key=(event:KeyboardEvent)=>{
       if(event.altKey||event.ctrlKey||event.metaKey)return;

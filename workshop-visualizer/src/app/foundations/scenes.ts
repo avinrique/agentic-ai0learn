@@ -1,4 +1,4 @@
-export type Frame = { title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
+export type Frame = { id?: string; title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
 export type Topic = { id: string; name: string; introductory?: boolean; frames: Frame[] };
 
 export const featuredMakers = [
@@ -32,13 +32,13 @@ export const topics: Topic[] = [
     { openingStep: 1, title: 'Large', reveals: 2, caption: '“Large” tells you about size. During training, the model adjusts billions of numbers called parameters.', label: '', items: [] },
     { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
     { openingStep: 3, title: 'Model', reveals: 2, caption: 'A model is a program that learns patterns from examples. What would it do with “fox”?', label: '', items: [] },
-    { openingStep: 12, title: 'A model can finish your message.', caption: '', label: '', items: [] },
-    { openingStep: 15, title: 'Ask ChatGPT for help.', reveals: 2, caption: '', label: '', items: [] },
+    { openingStep: 12, id: 'autocomplete', title: 'You’ve seen this on your phone.', caption: '', label: '', items: [] },
+    { openingStep: 15, title: 'Ask ChatGPT for help.', reveals: 3, caption: '', label: '', items: [] },
     { openingStep: 5, title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
     { openingStep: 6, title: learningBeats[0][0], reveals: 2, caption: '', label: '', items: [] },
     { openingStep: 4, title: 'Who builds these models?', reveals: 2, caption: '', label: '', items: [] },
-    { openingStep: 13, title: 'What is RAG?', reveals: 5, caption: '', label: '', items: [] },
-    { openingStep: 14, title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
+    { openingStep: 13, id: 'rag-intro', title: 'What is RAG?', reveals: 5, caption: '', label: '', items: [] },
+    { openingStep: 14, id: 'agent-intro', title: 'What is an AI agent?', reveals: 3, caption: '', label: '', items: [] },
   ] },
   { id: 'next-token', name: 'Next-token prediction', frames: [
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },

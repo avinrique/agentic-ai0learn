@@ -12,10 +12,16 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
     case 0:return <article className="beat poster"><div className="portrait"/><div className="poster-copy"><small>Agentic AI workshop</small>
       <h1 aria-label="What is an LLM?"><span>What is an</span><strong>LLM<span>?</span></strong></h1></div></article>;
     case 12:return <article className="beat llm-example">
-      <div className="llm-example-art"><img src="/foundations/mini-traveler.webp" alt="A passenger holding her ticket" /></div>
+      <div className="autocomplete-phone" aria-label="Phone keyboard suggesting soon">
+        <i className="phone-speaker" aria-hidden="true"/><small>Messages</small>
+        <div className="phone-draft">I’m on the train.<br/>See you <b>soon!</b></div>
+        <div className="phone-keyboard"><div className="phone-suggestions"><span>there</span><strong>soon</strong><span>later</span></div>
+          {['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(row=><div className="phone-keys" key={row} aria-hidden="true">{Array.from(row,key=><i key={key}>{key}</i>)}</div>)}
+        </div>
+      </div>
       <div><small>Large language model</small><h1>{frame.title}</h1>
-      <blockquote>I’m on the train. See you <b>soon!</b></blockquote>
-      <p>A large language model is a computer program trained on vast amounts of text. It writes by predicting the next piece of text, again and again.</p></div>
+      <blockquote>You type “See you …”<br/>Your phone suggests <b>“soon”.</b></blockquote>
+      <p>An LLM takes that idea further. It learns patterns from huge amounts of text and predicts the next piece over and over to write a whole reply.</p></div>
     </article>;
     case 13:case 14:case 15:return <IntroStory kind={step === 13 ? 'rag' : step === 14 ? 'agent' : 'chat'} reveal={reveal}/>;
     case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;

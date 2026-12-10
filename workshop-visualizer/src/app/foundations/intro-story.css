@@ -54,3 +54,21 @@
   .intro-answer, .intro-delivered, .intro-excerpt { animation: none; }
   .intro-send::before { display: none; }
 }
+
+.autocomplete-phone { width:min(100%,310px); justify-self:center; position:relative; display:flex; flex-direction:column; gap:16px; padding:18px 12px 12px; border:5px solid #838086; border-radius:32px; background:#192334; box-shadow:5px 9px 0 #0e1822; color:#fff2d6; transform:rotate(-3deg); }
+.phone-speaker { align-self:center; width:24%; height:6px; border-radius:8px; background:#070b12; }
+.autocomplete-phone > small { padding-left:.5em; }
+.phone-draft { padding:.7em; font:500 clamp(18px,2.2vw,36px)/1.25 Georgia,serif; background:#f8ead1; border-radius:14px 14px 2px 14px; color:#302932; }
+.phone-draft b { color:#81452c; animation:intro-receive .45s 1.3s both; }
+.phone-keyboard { background:#465261; border-radius:10px 10px 18px 18px; padding:6px; }
+.phone-suggestions,.phone-keys { display:flex; justify-content:center; gap:3px; margin:4px 0; }
+.phone-suggestions>* { flex:1; text-align:center; border-radius:4px; font-size:clamp(14px,1.3vw,22px); }
+.phone-suggestions strong { background:#ffdba1; color:#252432; }
+.phone-keys i { background:#e2e4e7; border-radius:3px; width:9.5%; text-align:center; padding:.3em 0; color:#283446; font:600 clamp(9px,1vw,14px)/1.1 system-ui; }
+.company-evidence { display:grid;grid-template-columns:.55fr 1.45fr;align-items:center;gap:3vw; }
+.company-evidence img { width:100%;height:clamp(110px,23vh,240px);object-fit:contain; }
+.company-evidence .lunch-paper h2 { font:600 clamp(24px,3vw,52px)/1.2 Georgia,serif;margin:.22em 0; }
+.company-evidence .lunch-paper div { font-size:clamp(17px,1.75vw,36px); }
+.reminder-clock { height:clamp(112px,23vh,320px);display:grid;place-items:center; }
+.reminder-clock span { border:5px solid #829596;background:#182b30;color:#ffda89;font:700 clamp(28px,3.5vw,65px)/1.4 monospace;padding:0 .28em;border-radius:.18em; }
+@media(max-width:700px){.autocomplete-phone{width:190px;align-self:center;gap:5px;padding:6px;border-radius:18px}.autocomplete-phone>small{font-size:11px}.phone-keys i{padding:.12em 0}.reminder-clock{grid-row:span 2;height:66px}.reminder-clock span{font-size:16px;border-width:2px}.company-evidence{grid-template-columns:1fr;gap:10px}}
