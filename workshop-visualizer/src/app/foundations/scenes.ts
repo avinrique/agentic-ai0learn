@@ -1,22 +1,40 @@
-export type Frame = { title: string; caption: string; label: string; items: string[]; bars?: number[] };
+export type Frame = { title: string; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
 export type Topic = { id: string; name: string; frames: Frame[] };
+
+export const makerGroups = [
+  [['openai', 'OpenAI', 'GPT'], ['anthropic', 'Anthropic', 'Claude'], ['google', 'Google', 'Gemini']],
+  [['meta', 'Meta', 'Llama'], ['mistral', 'Mistral AI', 'Mistral Large'], ['cohere', 'Cohere', 'Command A']],
+  [['deepseek', 'DeepSeek', 'DeepSeek-R1'], ['alibabacloud', 'Alibaba Cloud', 'Qwen'], ['moonshot', 'Moonshot AI', 'Kimi K2']],
+  [['ibm', 'IBM', 'Granite'], ['aws', 'Amazon', 'Nova Micro'], ['ai21', 'AI21 Labs', 'Jamba']],
+] as const;
+
+export const learningBeats = [
+  ['Text goes into the model.', 'Books, code and web pages supply practice text. Let’s follow one line from a book.'],
+  ['Can it guess the covered word?', 'The model sees “She poured a cup of”. Coffee would fit. What did the author actually write?'],
+  ['The book gives it feedback.', 'The book says “tea”. Training adjusts numbers inside the model to make “tea” more likely after these words.'],
+  ['How big can a model be?', 'Huge collections of text supply the practice. The numbers adjusted during practice are called parameters. A large model can have billions of them.'],
+  ['What comes next?', 'After training, the model uses what it learned to predict the next piece of text. That piece is called a token.'],
+] as const;
 
 export const topics: Topic[] = [
   { id: 'what-is-llm', name: 'What is an LLM?', frames: [
     { title: 'What is an LLM?', caption: '', label: '', items: [] },
-    { title: 'Large', caption: 'Training adjusts numbers called weights. A large model can have billions of them. Imagine zooming out from just one.', label: '', items: [] },
+    { title: 'Large', reveals: 2, caption: 'A model learns by adjusting numbers inside it. A large model can have billions of these numbers.', label: '', items: [] },
     { title: 'Language', caption: 'The same word can mean two things. The words around it help the model choose a meaning.', label: '', items: [] },
-    { title: 'Model', caption: 'A model learns patterns it can apply to new text. Here, the earlier examples suggest that the next word should be a plural.', label: '', items: [] },
-    { title: 'Who builds these models?', caption: 'GPT, Claude, and Gemini are examples of model families. You may have used them through a chat app.', label: '', items: [] },
-    { title: 'How does it learn?', caption: 'During training, predictions are compared with actual text. The model adjusts its weights, over and over.', label: 'Training examples', items: ['Books','Web pages','Code'] },
-    { title: 'Once upon a…', caption: 'What would you put in the blank?', label: 'Your prediction', items: [] },
-    { title: 'Once upon a time', caption: 'Read the longer phrase now. Each new piece of text gives the model another clue for predicting the next one.', label: 'One possible continuation', items: ['time','hill','winter'] },
-    { title: 'Can it check a timetable?', caption: '“The train leaves at two” sounds perfectly natural. How would we check whether two is actually the departure time today?', label: 'A question about the world', items: [] }
+    { title: 'Model', caption: 'Put the three words together. A large language model uses what it learned from text to predict what comes next. Try finishing the last line.', label: '', items: [] },
+    { title: 'Who builds these models?', reveals: makerGroups.length, caption: '', label: '', items: [] },
+    { title: 'Where does training text come from?', reveals: 5, caption: '', label: '', items: [] },
+    { title: learningBeats[0][0], reveals: learningBeats.length, caption: '', label: '', items: [] },
+    { title: 'The grinder cuts text into tokens.', caption: '', label: '', items: [] },
+    { title: 'Each token gets a list of numbers.', caption: '', label: '', items: [] },
+    { title: 'Predict the missing piece.', caption: '', label: '', items: [] },
+    { title: 'Feed the new token back in.', caption: '', label: '', items: [] },
+    { title: 'When does my train actually leave?', caption: '', label: '', items: [] },
   ] },
   { id: 'agents', name: 'Agents & Tools', frames: [
     { title: 'What if it could act?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
-    { title: 'Look up the departure.', caption: 'Pick a train. Its name travels with the request so the timetable knows which row to look up.', label: 'Example tool request', items: ['River Express','lookup_departure'] },
-    { title: 'Answer from the result.', caption: 'Follow the time from the timetable into the reply. Changing the train changes the record the tool returns.', label: 'Simulated timetable', items: ['River Express','14:20'] }
+    { title: 'Look up the departure.', caption: 'A passenger asks for today’s departure. Choose a train. The model names it in a tool request, and the app runs the lookup.', label: 'Example tool request', items: ['River Express','lookup_departure'] },
+    { title: 'Answer from the result.', caption: 'The timetable sends a record back through the app. The assistant can now answer using the updated departure.', label: 'Simulated timetable', items: ['River Express','14:20'] }
   ] },
   { id: 'temperature', name: 'Temperature', frames: [
     { title: 'How predictable is the next word?', caption: 'Say a word that fits. Could someone finish the exact same sentence a different way?', label: '', items: [] },
@@ -26,26 +44,26 @@ export const topics: Topic[] = [
   { id: 'context-memory', name: 'Context & Memory', frames: [
     { title: 'A passenger asks the station guide.', caption: 'Read their conversation from top to bottom. Notice how the passenger names the train only once.', label: 'Latest message', items: ['When does it leave?'] },
     { title: 'What does “it” refer to?', caption: 'Find the words in the earlier conversation that tell you what the passenger means. Could you tell from the last line alone?', label: 'Messages sent together', items: ['I’m taking the River Express.', 'When does it leave?'] },
-    { title: 'What changes when history is included?', caption: 'Keep the question fixed. Switch the earlier message on and off to see which train the assistant can identify.', label: 'One way to pack the next request', items: ['Summary: River Express trip', 'Recent turns', 'New question'] }
+    { title: 'What changes when history is included?', caption: 'Keep the question fixed. Include or omit the earlier message. The model can only use the messages and other information supplied for this reply.', label: 'One way to pack the next request', items: ['Summary: River Express trip', 'Recent turns', 'New question'] }
   ] },
   { id: 'system-prompts', name: 'System Prompts', frames: [
     { title: 'Who decides how the guide replies?', caption: 'A system prompt is an instruction the app gives the model. This station app asks it to write every departure in 24-hour time.', label: 'System instruction', items: ['You are a station guide. Use 24-hour time.'] },
     { title: 'What should the guide say?', caption: 'The passenger supplies the ticket time. The app has already told the guide how to write it. Try converting it before the next step.', label: 'User message', items: ['Use 24-hour time.', 'My ticket says 2:20 PM. What time is that?'] },
-    { title: 'Same ticket, different clock.', caption: 'Switch the clock format. Both replies describe the same afternoon departure.', label: 'Assistant response', items: ['2:20 PM', '14:20'] }
+    { title: 'Same ticket, different clock.', caption: 'Switch the clock format. Both replies describe the same afternoon departure. The app supplies the formatting instruction alongside the passenger’s message.', label: 'Assistant response', items: ['2:20 PM', '14:20'] }
   ] },
   { id: 'prompt-writing', name: 'Writing Good Prompts', frames: [
     { title: 'What would a good answer look like?', caption: 'Does the passenger need a platform, a departure time, or a refund? The assistant would have to guess.', label: 'First attempt', items: ['Help me with this train.'] },
     { title: 'Supply the task and the facts.', caption: 'Give the assistant the ticket to read. Then tell it which two details you need and how to display them.', label: 'Revised request', items: ['Ticket: River Express, 14:20, platform 3.', 'Extract departure and platform in one line.'] },
-    { title: 'Check the result against the request.', caption: 'Switch between the two requests. Which one produces an answer you could check against the ticket?', label: 'Example response', items: ['14:20 · Platform 3'] }
+    { title: 'Check the result against the request.', caption: 'Keep the ticket fixed and switch the request. The specific version tells the assistant exactly which details to extract.', label: 'Example response', items: ['14:20 · Platform 3'] }
   ] },
   { id: 'hallucination', name: 'Hallucination', frames: [
     { title: 'Would you board on this answer?', caption: 'The answer gives a precise platform number. What record would you want to see before walking to platform 7?', label: 'Example model output', items: ['“Your train leaves from platform 7.”'] },
-    { title: 'Compare the claim with the source.', caption: 'The timetable gives a departure time. It has no platform assignment.', label: 'Example station record', items: ['“Platform 7.”', 'River Express · 14:20 · Platform pending'] },
-    { title: 'Which claim can you verify?', caption: 'Check the platform, then the time. A model can produce a specific-sounding detail even when the source does not supply it. That is a hallucination.', label: 'Supported response', items: ['Departure is 14:20.', 'Check the board for the platform.'] }
+    { title: 'Compare the claim with the source.', caption: 'Read the platform field. The board has a departure time but still lists the platform as pending.', label: 'Example station record', items: ['“Platform 7.”', 'River Express · 14:20 · Platform pending'] },
+    { title: 'Which claim can you verify?', caption: 'Check the platform, then the time. The board supports the time. Claiming a platform as fact would introduce an unsupported detail.', label: 'Supported response', items: ['Departure is 14:20.', 'Check the board for the platform.'] }
   ] },
   { id: 'rag', name: 'Retrieval-Augmented Generation', frames: [
     { title: 'Where is the bicycle policy?', caption: 'A railway can give an assistant access to its handbook. A question starts a search for a relevant passage.', label: 'Passenger question', items: ['Can I bring a folding bike on board?'] },
-    { title: 'Open the handbook to the right page.', caption: 'The app finds the bicycle rule and sends that paragraph to the model along with the question. The model can now read the rule while answering.', label: 'Example handbook · §4', items: ['Can I bring a folding bike?', '“Folded bicycles may travel in the luggage area.”'] },
+    { title: 'Open the handbook to the right page.', caption: 'Two sections mention luggage. The bicycle question needs section 4. The app sends that passage to the model along with the question.', label: 'Example handbook · §4', items: ['Can I bring a folding bike?', '§8 · Report lost luggage at the service desk.', '§4 · Folded bicycles may travel in the luggage area.'] },
     { title: 'Where did that answer come from?', caption: 'Choose a question and follow its section number into the answer. Searching first and using what was found to write the reply is called RAG.', label: 'Grounded response', items: ['Yes. Fold it and use the luggage area.', 'Source: handbook §4'] }
   ] }
 ];

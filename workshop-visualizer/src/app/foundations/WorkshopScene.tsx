@@ -8,7 +8,7 @@ const paperLabels:Record<string,string[][]>={
   'system-prompts':[['System'],['App instruction','Passenger'],['Ticket time','Assistant']],
   'prompt-writing':[['First attempt'],['Source','Request'],['Response']],
   'hallucination':[['Claim'],['Claim to check','Station record'],['Confirmed','Still unknown']],
-  'rag':[['Passenger'],['Passenger question','Handbook · §4'],['Answer','Citation']]
+  'rag':[['Passenger'],['Passenger question','Other search result','Retrieved passage'],['Answer','Citation']]
 };
 export default function WorkshopScene({topic,step,frame,example,onExample}:{topic:Topic;step:number;frame:Frame;example:number;onExample:(i:number)=>void}){
   if(topic.id==='temperature') return <Temperature frame={frame} step={step} example={example} onExample={onExample}/>;

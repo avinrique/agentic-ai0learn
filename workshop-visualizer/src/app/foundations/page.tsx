@@ -3,11 +3,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import WorkshopScene from './WorkshopScene';
 import { useFullscreen } from '@/hooks/useFullscreen';
 import { topics } from './scenes';
+import Checkpoint from './Check';
 import Opening from './Opening';
 import './stage.css';
 import './cinema.css';
 
-const slides = topics.flatMap((topic,index)=>topic.frames.map((frame,step)=>({topic,index,frame,step})));
+const slides = topics.flatMap((topic, index) => {
+  const frames = topic.frames.flatMap((frame, step) =>
+    Array.from({ length: frame.reveals ?? 1 }, (_, reveal) => ({ topic, index, step, reveal }))
+  );
+  return [...frames, { topic, index, step: topic.frames.length, reveal: 0 }];
+});
 export default function Foundations(){
   const [position,setPosition]=useState(0);
   const [story,setStory]=useState(0);
@@ -15,7 +21,8 @@ export default function Foundations(){
   const [train,setTrain]=useState(0);
   const touch=useRef<{x:number;y:number}|null>(null);
   const {containerRef}=useFullscreen();
-  const {topic,index,frame,step}=slides[position];
+  const {topic,index,step,reveal}=slides[position];
+  const frame=topic.frames[step];
   const advance=useCallback((delta:number)=>setPosition(current=>Math.min(slides.length-1,Math.max(0,current+delta))),[]);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('lesson');
@@ -39,8 +46,8 @@ export default function Foundations(){
       const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
       if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4)advance(dx<0?1:-1);
     }}>
-    <main className="opening-film" key={position} aria-label={topic.name}>
-      {index<2 ? <Opening story={story} train={train} chooseStory={setStory} chooseTrain={setTrain} paused={false} frame={frame} step={step} agent={index===1}/> :
+    <main className="opening-film" key={topic.id + step} aria-label={topic.name}>
+      {step===topic.frames.length ? <Checkpoint id={topic.id}/> : index<2 ? <Opening reveal={reveal} story={story} train={train} chooseStory={setStory} chooseTrain={setTrain} paused={false} frame={frame} step={step} agent={index===1}/> :
         <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
     </main>
   </div>;
