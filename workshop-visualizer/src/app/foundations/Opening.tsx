@@ -28,8 +28,9 @@ export default function Opening({step,agent,frame,reveal,story,train,chooseStory
       <h1 aria-label="What is an LLM?"><span>What is an</span><strong>LLM<span>?</span></strong></h1></div></article>;
     case 1:case 2:case 3:case 4:return <WordReveal reveal={reveal} step={step} frame={frame}/>;
     case 5:return <Training reveal={reveal} step={0}/>;
-    case 6:return <LearningSequence reveal={reveal}/>;
-    case 7:case 8:return <Training reveal={reveal} step={step-6}/>;
+    case 6:return <LearningSequence reveal={0}/>;
+    case 7:return <Training reveal={0} step={1}/>;
+    case 8:return <LearningSequence reveal={reveal+1}/>;
     case 9:case 10:return <article className={'beat prediction '+(step===10?'answered':'')}><small>Predict the next token</small>
       {step===9 && <Picks label="Sentence example" options={stories.map(s=>s.genre)} choice={story} onPick={chooseStory}/>}
       <div className="context-clue"><small>What the model has read</small><strong>{sentence.clue}</strong></div>

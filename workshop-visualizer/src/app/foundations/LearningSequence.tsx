@@ -6,15 +6,54 @@ const books = [
   ['dictionary', 'Book'], ['laptop', 'Code'], ['web', 'Web page'],
 ];
 
+function ModelLayers() {
+  return (
+    <div className="learning-core">
+          <div className="layer-camera" aria-hidden="true"><div className="layer-stack">
+            {[0, 1, 2, 3].map(layer => <i key={layer} style={{ '--layer': layer } as CSSProperties} />)}
+          </div></div>
+          <strong>Language model</strong>
+        </div>
+  );
+}
+
+function GrinderFlow() {
+  return (
+    <div className="grind-flow">
+      <div className="grind-feed">
+        <div className="grind-docs">{books.map(([image, label]) => (
+          <figure key={label}><img src={'/foundations/' + image + '.webp'} alt="" /><figcaption>{label}</figcaption></figure>
+        ))}</div>
+        <q>She poured a cup of tea.</q>
+      </div>
+      <div className="grind-path" aria-hidden="true"><i /></div>
+      <div className="grind-station">
+        <div className="grind-machine" aria-hidden="true">
+          <i className="grind-sheet" /><i className="grind-mouth" />
+          <div className="grind-housing"><i /><i /></div>
+        </div>
+        <strong>Text grinder</strong>
+      </div>
+      <div className="grind-belt">
+        <div>{['She', 'poured', 'a', 'cup', 'of'].map((word, i) => (
+          <b key={word} style={{ '--piece': i } as CSSProperties}>{word}</b>
+        ))}</div>
+        <span>Tokens</span>
+      </div>
+      <ModelLayers />
+    </div>
+  );
+}
+
 export default function LearningSequence({ reveal }: { reveal: number }) {
   const [heading, caption] = learningBeats[reveal];
   return (
     <article className={'beat learning-sequence learning-phase-' + reveal}>
       <h1>{heading}</h1>
-      <div className="learning-stage">
+      {reveal === 0 ? <GrinderFlow /> : <div className="learning-stage">
         <section className="learning-input">
-          <small>{reveal === 4 ? 'New sentence' : reveal === 0 || reveal === 3 ? 'Practice text' : 'From the book'}</small>
-          {reveal === 0 || reveal === 3 ? (
+          <small>{reveal === 4 ? 'New sentence' : reveal === 3 ? 'Practice text' : 'From the book'}</small>
+          {reveal === 3 ? (
             <div className="learning-sources">{books.map(([image, label]) => (
               <figure key={label}><img src={'/foundations/' + image + '.webp'} alt="" /><figcaption>{label}</figcaption></figure>
             ))}</div>
@@ -26,22 +65,16 @@ export default function LearningSequence({ reveal }: { reveal: number }) {
           )}
         </section>
         <div className="learning-link" aria-hidden="true"><i key={reveal} /></div>
-        <div className="learning-core">
-          <div className="layer-camera" aria-hidden="true"><div className="layer-stack" key={reveal}>
-            {[0, 1, 2, 3].map(layer => <i key={layer} style={{ '--layer': layer } as CSSProperties} />)}
-          </div></div>
-          <strong>Language model</strong>
-        </div>
+        <ModelLayers key={reveal} />
         <div className="learning-link outgoing" aria-hidden="true"><i key={reveal} /></div>
         <section className="learning-result" key={reveal}>
           <small>{['Practice line', 'Model’s guess', 'Learning from this line', 'Inside Llama 3 8B', 'One possible next token'][reveal]}</small>
-          {reveal === 0 ? <blockquote>“She poured a cup of tea.”</blockquote>
-            : reveal === 1 ? <strong>coffee</strong>
+          {reveal === 1 ? <strong>coffee</strong>
             : reveal === 2 ? <><strong>tea ↑</strong><span>More likely next time</span></>
             : reveal === 3 ? <><strong>8 billion</strong><span>parameters</span></>
             : <strong>door</strong>}
         </section>
-      </div>
+      </div>}
       <p className="learning-caption" key={heading}>{caption}</p>
     </article>
   );

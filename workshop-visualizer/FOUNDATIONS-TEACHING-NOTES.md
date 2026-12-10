@@ -4,7 +4,7 @@ Use the right arrow for the next reveal and the left arrow to revisit the eviden
 
 In Llama 3 8B, “8B” means roughly eight billion learned numbers, called parameters. Ask how long it would take to count them. At one per second, it would take about 250 years. Advance through four groups of three model builders. Pause on each group and invite someone to name a model they recognize. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/)
 
-Ask learners where training text could come from. Use one arrow press for each source, then one for selecting and preparing the examples. Follow the book line through five reveals. Show the practice text, cover the ending, compare the model’s guess with “tea”, then connect repeated training to the learned parameters. Finish with a fresh sentence and a possible next token. The grinder and embedding scenes then show how the text enters the model as numbers.
+Ask learners where training text could come from. Use one arrow press for each source, then one for selecting and preparing the examples. Trace the book line through the animated grinder to the model. Zoom in on the token embeddings before showing the first guess. Compare the guess with “tea”, then connect repeated practice to the learned parameters. Finish with a fresh sentence and a possible next token.
 
 ## Teaching method
 
