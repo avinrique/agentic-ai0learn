@@ -2,7 +2,7 @@
 
 Use the right arrow for the next reveal and the left arrow to revisit the evidence. F enters or exits fullscreen. Learners can discuss each checkpoint aloud or choose an answer to see feedback.
 
-The opening uses arrow-controlled reveals. Ask the class to finish “The puppy began to …” before advancing to the dial movement. The dials represent many parameters changing together during training. Llama 3 8B gives the word *large* a concrete scale. The next group of makers pairs Meta with Llama and Mistral AI with Mistral Large. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/) and [Mistral Large](https://mistral.ai/news/mistral-large/)
+In Llama 3 8B, “8B” means roughly eight billion learned numbers, called parameters. Ask how long it would take to count them. At one per second, it would take about 250 years. Advance through four groups of three model builders. Pause on each group and invite someone to name a model they recognize. [Meta’s Llama 3 introduction](https://ai.meta.com/blog/meta-llama-3/)
 
 Ask learners where training text could come from. Use one arrow press for each source, then one for selecting and preparing the examples. Only then follow the book line into tokenization.
 

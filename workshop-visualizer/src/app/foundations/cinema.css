@@ -163,17 +163,17 @@
 .paper-feed span{display:inline-block;background:#fff9eb;box-shadow:2px 3px 0 #a69b90;border-top:3px solid #bc886c;padding:.6em .4em;font:500 clamp(14px,1.1vw,24px) Georgia,serif;animation:into-hopper 1.3s .25s both}
 @keyframes into-hopper{0%{transform:translateY(-75%) rotate(-12deg);opacity:0}30%{opacity:1}100%{transform:translateY(110%) rotate(8deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){.paper-feed span{animation:none}}
-.dial-example{background:#261e32;border:1px solid #816a84;padding:clamp(20px,3vw,60px);border-radius:16px}
-.dial-bank{display:flex;justify-content:space-between;margin:3vh 0;gap:10px}
-.dial-bank i{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 35% 30%,#ffcea5,#ce866d 65%,#754e55);border:3px solid #432f40;box-shadow:0 3px 0 #110d1a;position:relative;transform:rotate(var(--turn));transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.dial-bank i::after{content:'';position:absolute;top:9%;left:47%;width:6%;height:35%;background:#462c3e;border-radius:2px}
-.dial-learned .dial-bank i{transform:rotate(calc(var(--turn) + var(--change)))}
-.dial-sentence{font:500 clamp(25px,3vw,60px)/1.25 Georgia,serif}.dial-sentence b{display:inline-block;animation:word-land .7s both;color:#ffc59d}
-.dial-example p{font-size:clamp(18px,1.65vw,34px)}
+.model-size{border-left:2px solid #a587ac;padding-left:clamp(22px,3vw,54px)}
+.size-name{font-size:clamp(21px,2.4vw,48px);font-weight:600}
+.size-name b{border-radius:.2em;background:#ffc8a4;color:#2f2233;padding:0 .2em}
+.size-reveal{animation:rise .6s ease-out both}
+.size-reveal strong{display:block;color:#ffc8a4;font-size:clamp(48px,6.4vw,132px);line-height:1.1;letter-spacing:-.055em;margin:2vh 0 0}
+.size-reveal p{animation:none;max-width:24em}
+@media(max-width:600px){.maker-line{flex-direction:column}.maker-line figure{display:flex;align-items:center;text-align:left;gap:20px}.maker-line img{margin:0}.makers h1{font-size:clamp(36px,10vw,55px)}}
+@media(prefers-reduced-motion:reduce){.size-reveal{animation:none}}
 .source-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;margin:4vh 0}
 .source-gallery figure{margin:0;border-top:2px solid #a88570;padding:2vh 0;animation:prop-in .65s both}
 .source-gallery img{display:block;height:clamp(85px,17vh,220px);max-width:90%;object-fit:contain;margin-bottom:1vh}
 .source-gallery strong,.source-gallery q{display:block}.source-gallery strong{font-size:clamp(22px,2.4vw,50px)}.source-gallery q{font-size:clamp(17px,1.6vw,34px)}
 .source-bridge{border-left:4px solid #ab6045;padding-left:.7em}
-@media(max-width:760px){.source-gallery{grid-template-columns:1fr;gap:8px;margin:8px 0}.source-gallery figure{display:flex;gap:14px;align-items:center;padding:8px 0}.source-gallery img{height:52px;width:65px;margin:0}.dial-example{padding:16px}}
-@media(prefers-reduced-motion:reduce){.dial-bank i{transition:none}}
+@media(max-width:760px){.source-gallery{grid-template-columns:1fr;gap:8px;margin:8px 0}.source-gallery figure{display:flex;gap:14px;align-items:center;padding:8px 0}.source-gallery img{height:52px;width:65px;margin:0}}
