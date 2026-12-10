@@ -1,18 +1,19 @@
 import { useState } from 'react';
+import SourceIllustration from './SourceIllustration';
 
 const tokens=['She','poured','a','cup','of'];
 const vectors=['0.2, −0.4','0.8, 0.1','−0.3, 0.5','0.6, 0.2','−0.1, 0.7'];
 const sources = [
-  ['mini-storybook','Book','She poured a cup of tea.'],
-  ['laptop','Code','print("Hello")'],
+  ['book','Book','She poured a cup of tea.'],
+  ['code','Code','print("Hello")'],
   ['web','Web page','Rain is expected today.']
-];
+] as const;
 export default function Training({step,reveal}:{step:number;reveal:number}){
   const [selected,select] = useState(3);
   if(step===0) return <article className="beat factory source-reveal">
     <h1>Where does training text come from?</h1>
     {reveal>0 && <div className="source-gallery">{sources.slice(0,reveal).map(([asset,name,sample])=>
-      <figure key={name}><img alt="" src={'/foundations/'+asset+'.webp'}/><figcaption><strong>{name}</strong><q>{sample}</q></figcaption></figure>
+      <figure key={name}><SourceIllustration source={asset}/><figcaption><strong>{name}</strong><q>{sample}</q></figcaption></figure>
     )}</div>}
     {reveal===4 && <p className="source-bridge">Teams select and clean these examples. Follow the line from the book into the model.</p>}
   </article>;

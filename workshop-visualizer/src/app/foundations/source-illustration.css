@@ -1,0 +1,13 @@
+.source-gallery .source-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 15 / 8;
+  border-radius: 12px;
+  margin-bottom: 1.2vh;
+}
+.source-art-book { background: radial-gradient(ellipse at 45% 33%, #ffefca, #e6c99d); }
+.source-art-code { background: radial-gradient(ellipse at 45% 33%, #ecedf0, #c7c8d5); }
+.source-art-web { background: radial-gradient(ellipse at 48% 40%, #f0f3de, #c3dfd5); }
+@media (max-width: 760px) {
+  .source-gallery .source-art { width: min(34vw, 160px); flex: none; margin: 0; border-radius: 7px; }
+}
