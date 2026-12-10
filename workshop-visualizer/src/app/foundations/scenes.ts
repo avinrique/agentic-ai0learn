@@ -3,15 +3,17 @@ export type Topic = { id: string; name: string; frames: Frame[] };
 
 export const topics: Topic[] = [
   { id: 'what-is-llm', name: 'What is an LLM?', frames: [
-    { title: 'What is an LLM?', caption: 'A large language model learns patterns in text. Give it some words and it predicts what could come next.', label: 'Finish the sentence', items: ['The train leaves at', '…'] },
-    { title: 'Text becomes tokens.', caption: 'The tokenizer splits text into pieces the model can process. A piece can be a word, part of a word, or punctuation.', label: 'Illustrative token split', items: ['The', ' train', ' leaves', ' at'] },
-    { title: 'Which token comes next?', caption: 'The model assigns probabilities to possible next tokens. Ask the room which one they would choose.', label: 'Illustrative probabilities', items: ['noon', 'six', 'dawn'], bars: [55, 30, 15] },
-    { title: 'Add a token. Predict again.', caption: 'The chosen token joins the input for the next prediction. This can produce a fluent timetable even when the model has never seen today’s schedule.', label: 'One possible completion', items: ['The train leaves at', 'noon', '.'] }
+    { title: 'What is an LLM?', caption: '', label: '', items: [] },
+    { title: 'Large language model', caption: 'A model trained to find patterns in language.', label: 'Models you may have used', items: ['ChatGPT','Claude','Gemini'] },
+    { title: 'How does it learn?', caption: 'During training, predictions are compared with actual text. The model adjusts its weights, over and over.', label: 'Training examples', items: ['Books','Web pages','Code'] },
+    { title: 'Once upon a…', caption: 'What would you put in the blank?', label: 'Your prediction', items: [] },
+    { title: 'Once upon a time', caption: 'The model scores possible next tokens, selects one, then uses it to predict again.', label: 'One possible continuation', items: ['time','hill','winter'] },
+    { title: 'Can it check a timetable?', caption: 'A model can generate a convincing departure time from patterns in text. A current timetable requires a source.', label: 'A question about the world', items: [] }
   ] },
   { id: 'agents', name: 'Agents & Tools', frames: [
-    { title: 'When does my train leave?', caption: 'A current departure time lives outside the model. Give an agent a timetable tool and watch how the answer changes.', label: 'Passenger request', items: ['When does the River Express leave today?'] },
-    { title: 'The model requests a lookup.', caption: 'The model selects a tool and supplies its arguments. The application runs the lookup.', label: 'Example tool call', items: ['Model', 'lookup_departure', 'River Express · today'] },
-    { title: 'The result becomes context.', caption: 'The application sends the tool result back to the model. The answer can now cite the departure returned by the timetable.', label: 'Simulated timetable', items: ['Timetable returns 14:20', 'Model reads result', '“It leaves at 14:20.”'] }
+    { title: 'What if it could act?', caption: 'An agent can ask its application to run tools. Each result becomes input for its next decision.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
+    { title: 'Look up the departure.', caption: 'The model requests a timetable lookup. The application calls the tool with the train name.', label: 'Example tool request', items: ['River Express','lookup_departure'] },
+    { title: 'Answer from the result.', caption: 'The model receives the departure time from the tool and uses it in its answer.', label: 'Simulated timetable', items: ['River Express','14:20'] }
   ] },
   { id: 'temperature', name: 'Temperature', frames: [
     { title: 'How predictable is the next word?', caption: 'Try finishing “The train rolled into the …”. Temperature changes the spread of probabilities before sampling.', label: 'Same prompt each time', items: ['The train rolled into the', '…'] },
