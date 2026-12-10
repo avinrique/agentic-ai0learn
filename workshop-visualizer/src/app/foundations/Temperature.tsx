@@ -73,24 +73,27 @@ export default function Temperature({ step, example, onExample, frame }: Props) 
   const latest = draws[draws.length - 1];
   const ending = step === 0 ? guess : latest?.index;
 
-  function draw() {
-    const sample = Math.random();
-    const index = sample < odds[0] ? 0 : sample < odds[0] + odds[1] ? 1 : 2;
+  function draw(count: number) {
+    const samples = Array.from({ length: count }, () => Math.random());
     setDraws(prior => {
       const turns = Math.floor((prior[prior.length - 1]?.angle ?? 0) / 360);
-      return [...prior, { index, angle: (turns + 1 + sample) * 360 }];
+      const batch = samples.map(sample => ({
+        index: sample < odds[0] ? 0 : sample < odds[0] + odds[1] ? 1 : 2,
+        angle: (turns + 1 + sample) * 360,
+      }));
+      return [...prior, ...batch];
     });
   }
 
   return <article className={'beat sw-lesson sw-phase-' + step}>
     <div className="sw-copy">
-      <small>Temperature</small><h1>{frame.title}</h1>
+      <small>Part 2 · Temperature</small><h1>{frame.title}</h1>
       <Picks label="Choose a sentence" choice={example} options={examples.map(e => e.name)} onPick={i => { onExample(i); setGuess(null); setDraws([]); }}/>
       <SentenceScene example={example} ending={ending} drawNumber={draws.length}/>
       <div className="sw-sentence" aria-live="polite">{start}{' '}
         <em key={example + '-' + (step === 0 ? guess : draws.length)}>{ending == null ? '____' : words[ending] + '.'}</em>
       </div>
-      <p>{step === 0 ? frame.caption : value < .8 ? 'The most likely word takes up most of the wheel. Draw a few times and see where the pointer lands.' : value > 1.2 ? 'The smaller slices have grown. Those words now have a better chance on every draw.' : 'Each slice shows a word’s chance on one draw. Move the slider and watch the slices change.'}</p>
+      <p>{step === 0 ? frame.caption : value < .8 ? 'Lower temperature favors the leading word. Draw ten times. How often does it appear?' : value > 1.2 ? 'Higher temperature gives the other endings a bigger chance. Draw ten times and compare the mix.' : 'Each slice shows a word’s chance on one draw. Move the slider and watch the slices change.'}</p>
     </div>
     {step === 0 ? <section className="sw-fork" aria-label="Finish the sentence">
       <div className="sw-fork-title">Which ending fits?</div>
@@ -115,11 +118,18 @@ export default function Temperature({ step, example, onExample, frame }: Props) 
             onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(event.key)) event.stopPropagation(); }}
             onChange={event => { setValue(Number(event.target.value)); setDraws([]); }}/>
         </label>
-        <button type="button" className="sw-draw" onClick={draw}>Draw next word <span aria-hidden="true">↻</span></button>
+        <div className="sw-actions">
+          <button type="button" className="sw-draw" onClick={() => draw(1)}>Draw next word</button>
+          <button type="button" onClick={() => draw(10)}>Draw 10 times</button>
+        </div>
       </div>
-      <div className="sw-history" role="status"><span>Recent draws</span>
+      <div className="sw-history" role="status"><span>{draws.length ? 'Latest words' : 'Recent draws'}</span>
         {latest ? <ol>{draws.slice(-5).map((item, i) => <li key={draws.length - Math.min(5, draws.length) + i}>{words[item.index]}</li>)}</ol> : <i>Awaiting first draw</i>}
       </div>
+      {draws.length > 0 && <div className="sw-totals" role="status">
+        <b>{draws.length} {draws.length === 1 ? 'draw' : 'draws'}</b>
+        {words.map((word, i) => <span key={word}>{word} × {draws.filter(item => item.index === i).length}</span>)}
+      </div>}
     </section>}
   </article>;
 }

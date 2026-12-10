@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { topics } from './foundations/scenes';
 import { motion } from 'framer-motion';
 import { lessons, partLabels, partColors, parts } from '@/data/lessons';
 import { useOverallProgress, usePartProgress } from '@/stores/progressStore';
@@ -70,7 +71,12 @@ export default function HomePage() {
           From fundamentals to building autonomous agents.
         </p>
         <Link href="/foundations" className="inline-block mt-6 rounded-lg px-6 py-3 font-bold bg-lime-200 text-black">Present Foundations Part 1 →</Link>
-        <Link href="/foundations/additional" className="inline-block px-4 py-3 text-white/70 underline underline-offset-4">Additional Foundations lessons</Link>
+        <nav aria-label="Foundations workshop parts" className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2">
+          {topics.filter(topic => (topic.part ?? 0) > 1).map(topic =>
+            <Link key={topic.id} href={'/foundations/additional?lesson=' + topic.id} className="text-white/80 underline underline-offset-4">Part {topic.part} · {topic.name}</Link>
+          )}
+        </nav>
+        <Link href="/foundations/agents" className="inline-block mt-3 text-sm text-white/60 underline underline-offset-4">Extra practice · Agents &amp; Tools</Link>
       </motion.div>
 
       <OverallProgressHero />

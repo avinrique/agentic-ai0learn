@@ -34,6 +34,21 @@ function Context({ step }: { step: number }) {
   </div></>;
 }
 
+function SavedMemory() {
+  const [include, setInclude] = useState(0);
+  return <div className="cl-demo cl-memory-demo">
+    <div className="cl-saved-detail"><span className="cl-label">Saved from yesterday</span><strong>“I prefer a window seat.”</strong></div>
+    <Picks label="What goes into the new chat" options={['Question only', 'Use saved detail']} choice={include} onPick={setInclude}/>
+    <div className="cl-thread">
+      {include === 1 && <div className="cl-memory-insert">From memory · Prefers a window seat</div>}
+      <Message speaker="Passenger">Aisle or window for my trip?</Message>
+    </div>
+    <div className="cl-resolution" aria-live="polite"><span className="cl-label">Example guide reply</span>
+      <strong key={include}>{include ? 'Window, please. That’s the seat you prefer.' : 'Which seat do you prefer?'}</strong>
+    </div>
+  </div>;
+}
+
 function Ticket() {
   return <div className="cl-boarding-pass">
     <div><span className="cl-label">Passenger ticket</span><strong>River Express</strong></div>
@@ -50,7 +65,7 @@ function SystemClock({ step }: { step: number }) {
     {step === 0 && <div className="cl-station-board"><div><span className="cl-label">Departure format</span>
       <span className="cl-display" aria-label="Two digits for the hour and two digits for the minute">HH:MM</span></div></div>}
     {step > 0 && <Ticket/>}
-    {step === 1 && <blockquote className="cl-ticket-question">“My ticket says 2:20 PM. What time is that?”</blockquote>}
+    {step > 0 && <blockquote className="cl-ticket-question">“My ticket says 2:20 PM. What time is that?”</blockquote>}
     {step === 2 && <div className="cl-station-board" aria-live="polite">
       <div><span className="cl-label">Guide’s reply · departure</span>
         <time key={format}>{twelveHour ? <>2:20 <em>PM</em></> : '14:20'}</time></div>
@@ -76,7 +91,7 @@ function Prompt({ step }: { step: number }) {
     {step === 2 && <Picks label="Passenger request" options={['Vague request', 'Specific request']} choice={request} onPick={setRequest}/>}
     {step > 0 && <TicketText extract={specific}/>}
     <div className="cl-handwritten"><span className="cl-label">Passenger prompt</span><blockquote>
-      {specific ? 'Extract the time and platform in one line.' : 'Help me with my train.'}
+      {specific ? 'What time does my train leave, and from which platform? Answer in one line.' : 'Help me with my train.'}
     </blockquote></div>
     {step === 0 && <div className="cl-possibilities" aria-label="Possible passenger needs"><span>Departure?</span><span>Platform?</span><span>Refund?</span></div>}
     {step === 2 && <div aria-live="polite" className="cl-extraction"><span className="cl-label">Example reply</span>
@@ -86,14 +101,14 @@ function Prompt({ step }: { step: number }) {
 }
 
 const captions: Record<string, string[]> = {
-  'context-memory': ['Read this exchange from top to bottom.', 'Follow “it” back to the train named in the first message.', 'Keep the question fixed. Change which earlier messages the model receives for this reply.'],
-  'system-prompts': ['Before the passenger speaks, the app gives the guide a rule.', 'How would the guide write the time on this ticket?', 'Change the app’s instruction and watch the same departure appear in a different format.'],
-  'prompt-writing': ['What detail does this passenger need?', 'Give the guide the source text, the fields to extract and the answer format.', 'Keep the ticket fixed. Change the request and check the reply against the source.'],
+  'context-memory': ['Read this exchange from top to bottom.', 'Follow “it” back to the train named in the first message.', 'Context is the text available for this reply. Try including the earlier message.'],
+  'system-prompts': ['A system prompt gives the model instructions for this chat. Here the station app sets the clock format.', 'How would the guide write the time on this ticket?', 'Change the app’s instruction and watch the same departure appear in a different format.'],
+  'prompt-writing': ['What detail does this passenger need?', 'Show the ticket, ask for the time and platform, and say how you want the answer.', 'Keep the ticket fixed. Change the request and check the reply against the source.'],
 };
 
 export default function ConversationLessons({ topic, step, frame }: { topic: Topic; step: number; frame: Frame }) {
   return <article className={`beat cl-lesson cl-${topic.id}`} data-conversation-step={step}>
-    <div className="cl-copy"><span className="cl-label">{topic.name}</span><h1>{frame.title}</h1><p>{captions[topic.id]?.[step] ?? frame.caption}</p></div>
-    {topic.id === 'context-memory' ? <Context step={step}/> : topic.id === 'system-prompts' ? <SystemClock step={step}/> : <Prompt step={step}/>}
+    <div className="cl-copy"><span className="cl-label">Part {topic.part} · {topic.name}</span><h1>{frame.title}</h1><p>{captions[topic.id]?.[step] ?? frame.caption}</p></div>
+    {topic.id === 'context-memory' && step === 3 ? <SavedMemory/> : topic.id === 'context-memory' ? <Context step={step}/> : topic.id === 'system-prompts' ? <SystemClock step={step}/> : <Prompt step={step}/>}
   </article>;
 }

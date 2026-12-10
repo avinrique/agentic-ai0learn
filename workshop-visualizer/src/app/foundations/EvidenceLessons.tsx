@@ -57,13 +57,13 @@ function Hallucination({ step }: { step: number }) {
 const captions = [
     'What would you check before walking to platform 7?',
     'The model supplied a platform number the board never gave it. Inventing a detail like this is called a hallucination.',
-    'Pick a claim. Which field on the board would you use to check it?',
+    'A reply the board supports would be “Your train leaves at 14:20. The platform hasn’t been announced yet.”',
 
 ];
 
 export default function EvidenceLessons({ step, frame }: { step: number; frame: Frame }) {
   return <article className="beat ev-lesson ev-hallucination">
-    <header><small>Hallucination</small><h1>{frame.title}</h1></header>
+    <header><small>Part 6 · Hallucination</small><h1>{frame.title}</h1></header>
     <Hallucination step={step}/>
     <p className="ev-caption">{captions[step]}</p>
   </article>;

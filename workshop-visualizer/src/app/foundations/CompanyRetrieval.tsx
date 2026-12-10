@@ -22,7 +22,8 @@ function DeskDrawing() {
 export default function CompanyRetrieval({step, practice = false}:{step:number; practice?:boolean}) {
   const [choice,setChoice] = useState(0);
   const explore = practice && step === 5;
-  const example = examples[explore ? choice : Number(practice && step >= 3)];
+  const missingFee = explore && choice === examples.length;
+  const example = examples[explore && !missingFee ? choice : Number(practice && step >= 3)];
   const page = guide.pages[example.page];
   const source = 'p. ' + (example.page + 1);
   const searching = step === 3 || (practice && step === 1);
@@ -42,10 +43,10 @@ export default function CompanyRetrieval({step, practice = false}:{step:number; 
   }
 
   return <article className="beat company-lesson">
-    <header><small>{practice || step === 4 ? 'RAG · Retrieval-augmented generation' : 'Cedar Works · Fictional furniture company'}</small><h1>{heading}</h1></header>
-    {explore && <Picks label="Choose a company question" options={examples.map(item => item.label)} choice={choice} onPick={setChoice}/>}
+    <header><small>{practice ? 'Part 7 · RAG' : step === 4 ? 'RAG · Retrieval-augmented generation' : 'Cedar Works · Fictional furniture company'}</small><h1>{heading}</h1></header>
+    {explore && <Picks label="Choose a company question" options={[...examples.map(item => item.label), 'Delivery fee']} choice={choice} onPick={setChoice}/>}
     {step === 0 ? <div className="company-opening"><DeskDrawing/><div><small>A customer asks</small><blockquote>{example.question}</blockquote></div></div> : !attaching &&
-      <div className="company-question"><small>Customer</small><strong>{example.question}</strong></div>}
+      <div className="company-question"><small>Customer</small><strong>{missingFee ? 'How much does delivery cost?' : example.question}</strong></div>}
     {!practice && step === 1 && <div className="company-evidence">
       <img src="/logos/openai.svg" alt="OpenAI"/>
       <section className="company-reply"><small>LLM · OpenAI</small><strong>“I don’t know how Cedar Works handles orders. Could you share their order guide?”</strong></section>
@@ -70,7 +71,12 @@ export default function CompanyRetrieval({step, practice = false}:{step:number; 
         </section>)}
       </div><p>The app finds the passage that answers this customer’s question and sends both to the LLM.</p>
     </>}
-    {answering && <>
+    {missingFee && <div className="company-delivery" aria-live="polite">
+      <section className="company-paper"><small>Searched the order guide</small><h2>Delivery · p. 2</h2><p>This page covers wrapping, dates and access. It gives no price.</p></section>
+      <div className="company-transfer"><img src="/logos/openai.svg" alt=""/><strong>Same LLM</strong></div>
+      <section className="company-reply"><small>Answer</small><strong>The guide doesn’t list a delivery fee. Ask Cedar Works for a quote.</strong></section>
+    </div>}
+    {answering && !missingFee && <>
       <div className="company-delivery" key={example.label} aria-live="polite">
         <section className="company-paper"><small>{page.title} · {source}</small><q>{page.rows[example.line]}</q></section>
         <div className="company-transfer"><span aria-hidden="true">→</span><img src="/logos/openai.svg" alt=""/><strong>Same LLM · OpenAI</strong></div>

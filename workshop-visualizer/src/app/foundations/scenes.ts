@@ -1,6 +1,6 @@
 export const practiceHeadings = ['Which page would you open?', 'Find the order process.', 'Answer from the guide.', 'How does delivery work?', 'Show where the answer came from.', 'Ask the guide another question.'];
 export type Frame = { id?: string; title: string; openingStep?: number; reveals?: number; caption: string; label: string; items: string[]; bars?: number[] };
-export type Topic = { id: string; name: string; skipCheckpoint?: boolean; frames: Frame[] };
+export type Topic = { id: string; name: string; skipCheckpoint?: boolean; part?: number; frames: Frame[] };
 
 export const featuredMakers = [
   ['openai', 'OpenAI', 'GPT'], ['presenter/claude', 'Anthropic', 'Claude'], ['presenter/gemini', 'Google', 'Gemini'],
@@ -20,7 +20,7 @@ export const moreMakers = [
 ] as const;
 
 export const topics: Topic[] = [
-  { id: 'what-is-llm', name: 'What is an LLM?', skipCheckpoint: true, frames: [
+  { id: 'what-is-llm', part: 1, name: 'What is an LLM?', skipCheckpoint: true, frames: [
     { openingStep: 0, title: 'What is an LLM?', caption: '', label: '', items: [] },
     { openingStep: 1, title: 'Large', reveals: 2, caption: '“Large” tells you about size. During training, the model adjusts billions of numbers called parameters.', label: '', items: [] },
     { openingStep: 2, title: 'Language', reveals: 2, caption: 'What does “bank” mean here? Look at the words around it.', label: '', items: [] },
@@ -33,42 +33,44 @@ export const topics: Topic[] = [
     { openingStep: 13, id: 'rag-intro', title: 'What is RAG?', reveals: 6, caption: '', label: '', items: [] },
     { openingStep: 14, id: 'agent-intro', title: 'Can ChatGPT send my email?', reveals: 5, caption: '', label: '', items: [] },
   ] },
-  { id: 'next-token', name: 'Next-token prediction', skipCheckpoint: true, frames: [
+  { id: 'next-token', part: 1, name: 'Next-token prediction', skipCheckpoint: true, frames: [
     { openingStep: 7, id: 'tokens', title: 'What is a token?', reveals: 4, caption: '', label: '', items: [] },
+    { id: 'token-playground', title: 'Token playground', caption: '', label: '', items: [] },
     { openingStep: 9, title: 'Predict the missing piece.', caption: '', label: '', items: [] },
     { openingStep: 10, title: 'Feed the new token back in.', caption: '', label: '', items: [] },
     { openingStep: 8, id: 'model-sizes', title: 'How big can a model be?', caption: '', label: '', items: [] },
   ] },
-  { id: 'rag', name: 'Retrieval-Augmented Generation', frames: practiceHeadings.map(title => ({ title, caption: '', label: '', items: [] })) },
   { id: 'agents', name: 'Agents & Tools', frames: [
     { title: 'What is an AI agent?', caption: 'Give the model a timetable tool. It can now ask for a train, read the result, and decide whether it has enough information to answer.', label: 'Tools an application can offer', items: ['Run code','Browse','Call APIs'] },
     { openingStep: 11, title: 'When does my train actually leave?', caption: '', label: '', items: [] },
     { title: 'Look up the departure.', caption: 'A passenger asks for today’s departure. Choose a train. The model names it in a tool request, and the app runs the lookup.', label: 'Example tool request', items: ['River Express','lookup_departure'] },
     { title: 'Answer from the result.', caption: 'The timetable sends a record back through the app. The assistant can now answer using the updated departure.', label: 'Simulated timetable', items: ['River Express','14:20'] }
   ] },
-  { id: 'temperature', name: 'Temperature', frames: [
+  { id: 'temperature', part: 2, name: 'Temperature', frames: [
     { title: 'How predictable is the next word?', caption: 'Say a word that fits. Could someone finish the exact same sentence a different way?', label: '', items: [] },
     { title: 'What happens at low temperature?', caption: '', label: '', items: [] },
     { title: 'What changes when you turn it up?', caption: '', label: '', items: [] }
   ] },
-  { id: 'context-memory', name: 'Context & Memory', frames: [
+  { id: 'context-memory', part: 3, name: 'Context & Memory', frames: [
     { title: 'A passenger asks the station guide.', caption: 'Read their conversation from top to bottom. Notice how the passenger names the train only once.', label: 'Latest message', items: ['When does it leave?'] },
     { title: 'What does “it” refer to?', caption: 'Find the words in the earlier conversation that tell you what the passenger means. Could you tell from the last line alone?', label: 'Messages sent together', items: ['I’m taking the River Express.', 'When does it leave?'] },
-    { title: 'What changes when history is included?', caption: 'Keep the question fixed. Include or omit the earlier message. The model can only use the messages and other information supplied for this reply.', label: 'One way to pack the next request', items: ['Summary: River Express trip', 'Recent turns', 'New question'] }
+    { title: 'What changes when history is included?', caption: 'Keep the question fixed. Include or omit the earlier message. The model can only use the messages and other information supplied for this reply.', label: 'One way to pack the next request', items: ['Summary: River Express trip', 'Recent turns', 'New question'] },
+    { title: 'What carries into a new chat?', caption: 'Memory lets an app save a detail and bring it back as context in a later chat.', label: '', items: [] }
   ] },
-  { id: 'system-prompts', name: 'System Prompts', frames: [
+  { id: 'system-prompts', part: 4, name: 'System Prompts', frames: [
     { title: 'Who decides how the guide replies?', caption: 'A system prompt is an instruction the app gives the model. This station app asks it to write every departure in 24-hour time.', label: 'System instruction', items: ['You are a station guide. Use 24-hour time.'] },
     { title: 'What should the guide say?', caption: 'The passenger supplies the ticket time. The app has already told the guide how to write it. Try converting it before the next step.', label: 'User message', items: ['Use 24-hour time.', 'My ticket says 2:20 PM. What time is that?'] },
     { title: 'Same ticket, different clock.', caption: 'Switch the clock format. Both replies describe the same afternoon departure. The app supplies the formatting instruction alongside the passenger’s message.', label: 'Assistant response', items: ['2:20 PM', '14:20'] }
   ] },
-  { id: 'prompt-writing', name: 'Writing Good Prompts', frames: [
+  { id: 'prompt-writing', part: 5, name: 'Good Prompts', frames: [
     { title: 'What would a good answer look like?', caption: 'Does the passenger need a platform, a departure time, or a refund? The assistant would have to guess.', label: 'First attempt', items: ['Help me with this train.'] },
     { title: 'Supply the task and the facts.', caption: 'Give the assistant the ticket to read. Then tell it which two details you need and how to display them.', label: 'Revised request', items: ['Ticket: River Express, 14:20, platform 3.', 'Extract departure and platform in one line.'] },
     { title: 'Check the result against the request.', caption: 'Keep the ticket fixed and switch the request. The specific version tells the assistant exactly which details to extract.', label: 'Example response', items: ['14:20 · Platform 3'] }
   ] },
-  { id: 'hallucination', name: 'Hallucination', frames: [
+  { id: 'hallucination', part: 6, name: 'Hallucination', frames: [
     { title: 'Would you board on this answer?', caption: 'The answer gives a precise platform number. What record would you want to see before walking to platform 7?', label: 'Example model output', items: ['“Your train leaves from platform 7.”'] },
     { title: 'Compare the claim with the source.', caption: 'Read the platform field. The board has a departure time but still lists the platform as pending.', label: 'Example station record', items: ['“Platform 7.”', 'River Express · 14:20 · Platform pending'] },
     { title: 'Which claim can you verify?', caption: 'Check the platform, then the time. The board supports the time. Claiming a platform as fact would introduce an unsupported detail.', label: 'Supported response', items: ['Departure is 14:20.', 'Check the board for the platform.'] }
-  ] }
+  ] },
+  { id: 'rag', part: 7, name: 'RAG', frames: practiceHeadings.map(title => ({ title, caption: '', label: '', items: [] })) }
 ];

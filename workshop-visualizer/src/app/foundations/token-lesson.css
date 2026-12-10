@@ -35,9 +35,6 @@
   margin-inline-end: .09em;
 }
 .piece-count { color: #fff0d2; font: 600 clamp(15px, 1.5vw, 25px)/1.4 ui-monospace, monospace; animation: rise .45s .65s both; }
-.context-ending { margin-top: 2vh; padding-top: 2vh; border-top: 1px solid #726a80; animation: rise .45s both; }
-.context-ending > div { margin-top: .35em; font: 500 clamp(25px, 3.9vw, 68px)/1.2 Georgia, serif; }
-.context-ending strong { display: inline-block; border-radius: .15em; padding: .02em .25em .08em; background: #aee4d6; color: #282332; animation: word-land .55s .55s both; }
 .model-family { display: flex; align-items: center; gap: .65em; }
 .model-family img { width: 2.25em; }
 .size-scores { border-collapse: collapse; width: min(100%, 62em); margin: 3vh 0 0; text-align: left; }
@@ -53,4 +50,26 @@
 @media (max-width: 600px) {
   .token-demo { padding: 18px 12px; }
   .token-lesson h1, .model-comparison h1 { font-size: clamp(36px, 9vw, 52px); }
+}
+
+.token-repeat span { animation: word-land .38s calc(var(--order) * 65ms) both; }
+.token-playground .playground-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7em, .28fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  margin-block: 1.5vh;
+}
+.playground-panel label { display: block; margin-bottom: .5em; font-size: clamp(17px, 1.4vw, 26px); }
+.playground-panel textarea {
+  display: block; width: 100%; padding: .6em .75em; border-radius: .3em; border: 1px solid #ac9cae;
+  resize: vertical; color: #282332; background: #fff2dc; font: 500 clamp(23px, 2.7vw, 48px)/1.25 Georgia, serif;
+}
+.playground-panel output { display: grid; text-align: center; color: #aee4d6; }
+.playground-panel output b { font: 650 clamp(48px, 7vw, 115px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; animation: rise .22s both; }
+.playground-examples { display: flex; gap: .55em; flex-wrap: wrap; }
+.token-playground .playground-continue { margin-top: 2vh; align-self: flex-start; }
+@media (max-width: 600px) {
+  .token-playground .playground-panel { grid-template-columns: 1fr; }
+  .playground-panel output { display: flex; gap: .6em; align-items: baseline; }
 }
