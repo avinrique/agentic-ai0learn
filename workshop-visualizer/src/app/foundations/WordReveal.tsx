@@ -33,6 +33,7 @@ export default function WordReveal({step,frame,reveal}:{step:number;frame:Frame;
     <div className="word-intro"><small>L · L · M</small><h1>{frame.title}<em>.</em></h1><p>{frame.caption}</p></div>
     {step === 1 && <section className="model-size">
       <img className="size-object" src="/logos/meta.svg" alt="Meta" />
+      <div className="parameter-grid" aria-hidden="true">{Array.from({length:32},(_,i)=><i key={i} style={{'--i':i} as CSSProperties}/>)}</div>
       <div className="size-name">Llama 3 <b>8B</b></div>
       <div className="size-reveal" key={reveal}>
         <strong>{reveal === 0 ? '8 billion' : '250 years'}</strong>

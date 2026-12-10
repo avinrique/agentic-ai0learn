@@ -54,8 +54,8 @@ export default function ConceptLayout({
   }, [lessonId, currentStep, currentSteps.length, updateStep]);
 
   const nativeWorkshopLesson = lessonId === 'temperature' || lessonId === 'context-memory';
-  const sceneExplainsItself = (lessonId === 'temperature' && currentStep < 2) ||
-    (lessonId === 'context-memory' && (currentStep < 6 || currentStep === 7));
+  const sceneExplainsItself = (lessonId === 'temperature' && currentStep < 3) ||
+    (lessonId === 'context-memory' && currentStep < 10);
   const currentConceptStep = currentSteps[currentStep];
 
   return (

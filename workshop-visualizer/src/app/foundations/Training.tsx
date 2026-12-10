@@ -8,6 +8,7 @@ const sources = [
 export default function Training({reveal}:{reveal:number}){
   return <article className="beat factory source-reveal">
     <h1>Where does training text come from?</h1>
+    {reveal===0 && <div className="source-preview" aria-hidden="true"><SourceIllustration source="book"/><SourceIllustration source="code"/><SourceIllustration source="web"/></div>}
     {reveal>0 && <div className="source-gallery">{sources.slice(0,reveal).map(([asset,name,sample])=>
       <figure key={name}><SourceIllustration source={asset}/><figcaption><strong>{name}</strong><q>{sample}</q></figcaption></figure>
     )}</div>}

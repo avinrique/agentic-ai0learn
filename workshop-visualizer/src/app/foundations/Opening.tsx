@@ -15,7 +15,7 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
     case 12:return <article className="beat llm-example">
       <div className="autocomplete-phone" aria-label="Phone keyboard suggesting soon">
         <i className="phone-speaker" aria-hidden="true"/><small>Messages</small>
-        <div className="phone-draft">I’m on the train.<br/>See you <b>soon!</b></div>
+        <div className="phone-draft">I’m on the train.<br/>See you <b className="insert-suggestion">soon!</b></div>
         <div className="phone-keyboard"><div className="phone-suggestions"><span>there</span><strong>soon</strong><span>later</span></div>
           {['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(row=><div className="phone-keys" key={row} aria-hidden="true">{Array.from(row,key=><i key={key}>{key}</i>)}</div>)}
         </div>
@@ -37,11 +37,12 @@ export default function Opening({step,frame,reveal,story,chooseStory}:Props) {
           <small>Predict the next token</small>
           {step === 9 && <Picks label="Sentence example" options={stories.map(s => s.genre)} choice={story} onPick={chooseStory} />}
           <div className="context-clue" key={sentence.clue}><small>Clue</small><strong>{sentence.clue}</strong></div>
-          <h1 key={story}>{sentence.prompt} <em>{step === 10 ? sentence.token : '____'}</em></h1>
+          {step === 9 ? <h1 key={story}>{sentence.prompt} <em>____</em></h1> :
+            <h1 className="growing-sentence">{sentence.prompt}{[sentence.token,...sentence.rest].map((token,i)=>
+              <span key={i} style={{animationDelay:(.3+i*.65)+'s'}}>{/^[.,]$/.test(token)?'':' '}{token}</span>)}</h1>}
           {step === 9
             ? <p>Which would you pick next? <b>{sentence.token}</b> or <b>{sentence.other}</b>?</p>
-            : <><div className="generated-tail" aria-label="One possible continuation">{[sentence.token,...sentence.rest].map((word,i)=><span style={{animationDelay:(.35+i*.4)+'s'}} key={i}>{word}</span>)}</div>
-              <p>A token is a piece of text. After adding one, the model predicts again using the longer sentence.</p></>}
+            : <p>Each new token joins the sentence. The model uses the longer sentence to predict the next token.</p>}
         </div>
       </article>
     );

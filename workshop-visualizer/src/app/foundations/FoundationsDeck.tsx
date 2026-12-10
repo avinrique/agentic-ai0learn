@@ -10,6 +10,7 @@ import Checkpoint from './Check';
 import Opening from './Opening';
 import './stage.css';
 import './cinema.css';
+import './llm-motion.css';
 
 const TokenPlayground = dynamic(() => import('./TokenPlayground'), {
   loading: () => <article className="beat token-lesson"><h1>Token playground</h1><p role="status">Loading the tokenizer…</p></article>,
@@ -34,6 +35,7 @@ const decks = {
 
 export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typeof decks }){
   const slides = decks[deck];
+  const [replay,setReplay]=useState(0);
   const [position,setPosition]=useState(0);
   const [tokenText, setTokenText] = useState('I hear chirping.');
   const [story,setStory]=useState(0);
@@ -71,18 +73,24 @@ export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typ
     window.addEventListener('keydown',key);
     return ()=>window.removeEventListener('keydown',key);
   },[advance,deck,slides]);
-  return <div className="foundation-stage" ref={containerRef}
+  return <div className="foundation-stage" data-opening={deck === 'opening'} ref={containerRef}
     onTouchStart={e=>{touch.current=e.touches.length===1 && !(e.target as HTMLElement).closest('button,input,textarea,label,a') ? {x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}}
     onTouchCancel={()=>{touch.current=null;}}
     onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;
       const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
       if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4)advance(dx<0?1:-1);
     }}>
-    <main className="opening-film" key={topic.id + step} aria-label={topic.name}>
+    <main className="opening-film" key={topic.id + step + ':' + replay} aria-label={topic.name}>
       {step>topic.frames.length ? <TripRecap reveal={reveal}/> : step===topic.frames.length ? <Checkpoint id={topic.id}/> : frame.id === 'token-playground' ?
         <TokenPlayground text={tokenText} onTextChange={setTokenText} onContinue={() => advance(1)}/> : frame.openingStep !== undefined ? <Opening reveal={reveal} story={story} chooseStory={setStory} frame={frame} step={frame.openingStep}/> : topic.id === 'agents' ? <AgentJourney frame={frame} step={step === 0 ? 0 : step-1} train={train} chooseTrain={setTrain}/> :
         <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
     </main>
-    {deck === 'opening' && position === slides.length - 1 && <nav className="workshop-handoff"><a href="/">Workshop</a><a href="/part0/temperature">Next lesson · Temperature →</a></nav>}
+    {deck === 'opening' && <nav className="llm-navigation" aria-label="Presentation controls">
+      <a href="/">Workshop</a>
+      <div><button onClick={()=>advance(-1)} disabled={!position} aria-label="Previous reveal">←</button>
+        <span aria-label="Presentation progress">{position+1} / {slides.length}</span>
+        <button onClick={()=>setReplay(v=>v+1)} aria-label="Replay this scene">↻ Replay</button>
+        {position < slides.length-1 ? <button onClick={()=>advance(1)} aria-label="Next reveal">Next →</button> : <a href="/part0/temperature">Temperature →</a>}
+      </div></nav>}
   </div>;
 }

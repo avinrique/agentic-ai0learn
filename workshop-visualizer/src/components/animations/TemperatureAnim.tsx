@@ -9,14 +9,6 @@ import { TEMP_EXAMPLES, applyTemperature, pct } from './playgrounds/temperatureD
 const spring = { type: 'spring' as const, damping: 25, stiffness: 120 };
 const smooth = { duration: 0.6, ease: 'easeInOut' as const };
 
-const probWords = [
-  { label: 'Paris', pct: 92, color: '#4ade80' },
-  { label: 'Lyon', pct: 3, color: '#fbbf24' },
-  { label: 'Marseille', pct: 2, color: '#f472b6' },
-  { label: 'the', pct: 1.5, color: '#a78bfa' },
-  { label: 'known', pct: 1.5, color: '#4a9eff' },
-];
-
 const tempConfigs = [
   {
     temp: 0,
@@ -155,16 +147,6 @@ export default function TemperatureAnim() {
   // Which prompt the side-by-side scene shows.
   const [sideSet, setSideSet] = useState(0);
 
-  // Cycling temperature index for step 1 (prob distribution)
-  const [probHighlight, setProbHighlight] = useState(0);
-  useEffect(() => {
-    if (s === 1) {
-      setProbHighlight(0);
-      const timer = setInterval(() => setProbHighlight((p) => (p + 1) % probWords.length), 800);
-      return () => clearInterval(timer);
-    }
-  }, [s]);
-
   // Cycling for side-by-side step
   const [sideIdx, setSideIdx] = useState(0);
   useEffect(() => {
@@ -185,7 +167,7 @@ export default function TemperatureAnim() {
     }
   }, [s]);
 
-  if (s <= 0) return <TemperatureOpening key={s} purpose={s < 0} />;
+  if (s <= 1) return <TemperatureOpening key={s} step={currentStep} />;
 
   return (
     <div
@@ -195,81 +177,6 @@ export default function TemperatureAnim() {
         backgroundSize: '24px 24px',
       }}
     >
-      {/* Step 1: "The Probability Distribution" */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none px-6"
-        animate={{ opacity: s === 1 ? 1 : 0 }}
-        transition={spring}
-      >
-        <div className="max-w-lg w-full">
-          <motion.p
-            className="text-sm text-white/40 mb-2 text-center"
-            animate={{ opacity: s === 1 ? 1 : 0 }}
-            transition={spring}
-          >
-            &quot;The capital of France is ___&quot;
-          </motion.p>
-          <motion.p
-            className="text-xs text-white/30 mb-4 text-center"
-            animate={{ opacity: s === 1 ? 1 : 0 }}
-            transition={{ ...spring, delay: 0.2 }}
-          >
-            Model outputs probabilities for every possible next word:
-          </motion.p>
-
-          <div className="space-y-2.5">
-            {probWords.map((p, i) => (
-              <motion.div
-                key={p.label}
-                className="flex items-center gap-3"
-                animate={{
-                  opacity: s === 1 ? 1 : 0,
-                  x: s === 1 ? 0 : -20,
-                }}
-                transition={{ ...spring, delay: 0.3 + i * 0.1 }}
-              >
-                <span className="w-20 text-right text-sm font-mono font-bold" style={{ color: p.color }}>
-                  {p.label}
-                </span>
-                <div className="flex-1 bg-white/5 rounded-full h-8 overflow-hidden relative border border-white/5">
-                  <motion.div
-                    className="h-full rounded-full flex items-center px-3"
-                    style={{ backgroundColor: `${p.color}25` }}
-                    animate={{
-                      width: s === 1 ? `${p.pct}%` : '0%',
-                      boxShadow: probHighlight === i ? `0 0 15px ${p.color}40` : '0 0 0px transparent',
-                    }}
-                    transition={{ ...smooth, delay: 0.4 + i * 0.1 }}
-                  >
-                    <span className="text-xs font-bold" style={{ color: p.color }}>
-                      {p.pct}%
-                    </span>
-                  </motion.div>
-                </div>
-                {probHighlight === i && (
-                  <motion.span
-                    className="text-lg"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={spring}
-                  >
-                    👈
-                  </motion.span>
-                )}
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.p
-            className="text-xs text-accent-blue text-center mt-4"
-            animate={{ opacity: s === 1 ? 1 : 0 }}
-            transition={{ ...spring, delay: 1 }}
-          >
-            Temperature decides HOW to pick from these probabilities
-          </motion.p>
-        </div>
-      </motion.div>
-
       {/* Step 2: "The Math: Softmax Scaling" */}
       <motion.div
         className="absolute inset-0 flex items-center justify-center pointer-events-none px-6"
@@ -593,9 +500,9 @@ export default function TemperatureAnim() {
           </motion.p>
 
           <div className="space-y-2.5 relative">
-            {probWords.map((p, i) => {
-              const cumulative = probWords.slice(0, i + 1).reduce((sum, w) => sum + w.pct, 0);
-              const included = cumulative <= 92;
+            {TEMP_EXAMPLES[0].tokens.map((p, i) => {
+              const cumulative = TEMP_EXAMPLES[0].tokens.slice(0, i).reduce((sum, w) => sum + w.base, 0);
+              const included = cumulative < 90;
               return (
                 <motion.div
                   key={p.label}
@@ -614,12 +521,12 @@ export default function TemperatureAnim() {
                       className="h-full rounded-full flex items-center px-3"
                       style={{ backgroundColor: included ? `${p.color}25` : 'rgba(255,255,255,0.03)' }}
                       animate={{
-                        width: s === 7 ? `${p.pct}%` : '0%',
+                        width: s === 7 ? `${p.base}%` : '0%',
                       }}
                       transition={{ ...smooth, delay: 0.4 + i * 0.1 }}
                     >
                       <span className="text-xs font-bold" style={{ color: included ? p.color : 'rgba(255,255,255,0.2)' }}>
-                        {p.pct}%
+                        {p.base}%
                       </span>
                     </motion.div>
                   </div>

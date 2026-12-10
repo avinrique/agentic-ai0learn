@@ -1,8 +1,8 @@
 export const stories = [
-  { genre: 'Fairy tale', clue: 'The story begins with a familiar phrase.', prompt: 'Once upon a', token: 'time', rest: [',', 'there', 'lived', 'a', 'fox.'], other: 'clock' },
-  { genre: 'Rainstorm', clue: 'The rain was soaking my shirt.', prompt: 'I opened my', token: 'umbrella', rest: ['and', 'kept', 'walking.'], other: 'laptop' },
-  { genre: 'Email', clue: 'I needed to send an email.', prompt: 'I opened my', token: 'laptop', rest: ['and', 'started', 'typing.'], other: 'umbrella' },
-  { genre: 'Recipe', clue: 'The soup tasted bland.', prompt: 'I added a pinch of', token: 'salt', rest: ['and', 'stirred', 'again.'], other: 'pepper' }
+  { genre: 'Fairy tale', clue: 'The story begins with a familiar phrase.', prompt: 'Once upon a', token: 'time', rest: [',', 'there', 'lived', 'a', 'fox', '.'], other: 'clock' },
+  { genre: 'Rainstorm', clue: 'The rain was soaking my shirt.', prompt: 'I opened my', token: 'umbrella', rest: ['and', 'kept', 'walking', '.'], other: 'laptop' },
+  { genre: 'Email', clue: 'I needed to send an email.', prompt: 'I opened my', token: 'laptop', rest: ['and', 'started', 'typing', '.'], other: 'umbrella' },
+  { genre: 'Recipe', clue: 'The soup tasted bland.', prompt: 'I added a pinch of', token: 'salt', rest: ['and', 'stirred', 'again', '.'], other: 'pepper' }
 ];
 export const timetable = [
   { name: 'River Express', time: '14:20' },
