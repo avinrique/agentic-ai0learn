@@ -513,7 +513,7 @@ export const lessonGuides: Record<string, LessonGuide> = {
 
   // ===== PART 2: Agents =====
   'simple-agent': {
-    lastTime: 'We combined a system prompt, a clear user prompt and JSON mode into a restaurant recommender.',
+    lastTime: 'The model chose a tool and the app carried out the action.',
     today: 'Our first agent: the AI can ask OUR code to run a Python function called add.',
     quiz: [
       {
@@ -652,7 +652,7 @@ export const lessonGuides: Record<string, LessonGuide> = {
   },
 
   'terminal-assistant': {
-    lastTime: 'We turned documents into embeddings and answered from the closest ones, not exact matching words.',
+    lastTime: 'The math tutor chose among four tools and used their results to finish a calculation.',
     today: 'An assistant that runs real commands and reads and writes files, with two loops working together.',
     quiz: [
       {

@@ -9,7 +9,7 @@ export interface Lesson {
   type: 'concept' | 'tracer';
 }
 
-export const lessons: Lesson[] = [
+export const lessonCatalog: Lesson[] = [
   // PART 0: Foundations (7 concept lessons)
   {
     id: 'what-is-llm',
@@ -247,7 +247,7 @@ export const lessons: Lesson[] = [
   {
     id: 'terminal-assistant',
     title: 'Terminal Assistant',
-    shortTitle: 'Terminal',
+    shortTitle: 'Terminal Agent',
     route: '/part3/terminal-assistant',
     part: 3,
     description: 'A fully autonomous agent that can run commands, read, and write files.',
@@ -347,6 +347,18 @@ export const lessons: Lesson[] = [
   },
 ];
 
+const agentLessonIds = ['agents', 'simple-agent', 'multi-function', 'terminal-assistant', 'guardrails'];
+const agentLessons = agentLessonIds.map(id => {
+  const lesson = lessonCatalog.find(item => item.id === id);
+  if (!lesson) throw new Error('Missing Agents lesson: ' + id);
+  return { ...lesson, part: 2, route: id === 'agents' ? '/foundations/agents' : lesson.route };
+});
+
+export const lessons = [
+  ...lessonCatalog.filter(lesson => lesson.part < 2 && lesson.id !== 'agents'),
+  ...agentLessons,
+];
+
 export const partLabels: Record<number, string> = {
   0: 'Foundations',
   1: 'API Basics',
@@ -363,4 +375,4 @@ export const partColors: Record<number, string> = {
   4: '#22d3ee',
 };
 
-export const parts = Object.keys(partLabels).map(Number);
+export const parts = Array.from(new Set(lessons.map(lesson => lesson.part)));

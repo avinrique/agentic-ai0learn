@@ -3,7 +3,7 @@
 // src/app/code/ai-course-code.zip/route.ts (everything, zipped) and
 // src/app/code/[...path]/route.ts (one file at a time).
 import { runInfos, kitCode } from '@/data/runRegistry';
-import { lessons, partLabels } from '@/data/lessons';
+import { lessonCatalog, partLabels } from '@/data/lessons';
 import { extraFiles } from '@/data/kit/extraFiles';
 import { checkSetupPy, envExample, gitignore, requirementsTxt, runPy } from '@/data/kit/scripts';
 
@@ -16,7 +16,7 @@ export interface KitFile {
 function readme(): string {
   const byPart = new Map<number, string[]>();
   for (const r of runInfos) {
-    const lesson = lessons.find((l) => l.id === r.lessonId);
+    const lesson = lessonCatalog.find((l) => l.id === r.lessonId);
     const part = lesson?.part ?? 0;
     const note = r.needsInput ? ' (asks you to type)' : '';
     const line = `- \`${r.fileName}\`: ${lesson?.title ?? r.lessonId}${note}`;

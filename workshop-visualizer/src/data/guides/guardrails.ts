@@ -2,7 +2,7 @@ import type { LessonGuide } from '@/data/lessonGuides';
 
 // Lesson 33 (the last lesson): guardrails, human approval, and a little course wrap-up.
 export const guide: LessonGuide = {
-  lastTime: 'Agents shared a whiteboard: each one read all the notes, then added its own.',
+  lastTime: 'The terminal agent could run commands and read or write files. Which actions should require approval?',
   today: 'Brakes for an agent that acts: check what goes in, ask a human, check what comes out.',
   quiz: [
     {

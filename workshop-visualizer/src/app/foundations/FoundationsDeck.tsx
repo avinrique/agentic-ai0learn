@@ -85,12 +85,12 @@ export default function FoundationsDeck({ deck = 'opening' }: { deck?: keyof typ
         <TokenPlayground text={tokenText} onTextChange={setTokenText} onContinue={() => advance(1)}/> : frame.openingStep !== undefined ? <Opening reveal={reveal} story={story} chooseStory={setStory} frame={frame} step={frame.openingStep}/> : topic.id === 'agents' ? <AgentJourney frame={frame} step={step === 0 ? 0 : step-1} train={train} chooseTrain={setTrain}/> :
         <WorkshopScene example={temperatureExample} onExample={setTemperatureExample} topic={topic} frame={frame} step={step}/>}
     </main>
-    {deck === 'opening' && <nav className="llm-navigation" aria-label="Presentation controls">
-      <a href="/">Workshop</a>
+    {deck !== 'additional' && <nav className="llm-navigation" aria-label="Presentation controls">
+      <a href={deck === 'agents' ? '/?topic=agents' : '/'}>Workshop</a>
       <div><button onClick={()=>advance(-1)} disabled={!position} aria-label="Previous reveal">←</button>
         <span aria-label="Presentation progress">{position+1} / {slides.length}</span>
         <button onClick={()=>setReplay(v=>v+1)} aria-label="Replay this scene">↻ Replay</button>
-        {position < slides.length-1 ? <button onClick={()=>advance(1)} aria-label="Next reveal">Next →</button> : <a href="/part0/temperature">Temperature →</a>}
+        {position < slides.length-1 ? <button onClick={()=>advance(1)} aria-label="Next reveal">Next →</button> : deck === 'agents' ? <a href="/part2/simple-agent">Simple Agent →</a> : <a href="/part0/temperature">Temperature →</a>}
       </div></nav>}
   </div>;
 }
